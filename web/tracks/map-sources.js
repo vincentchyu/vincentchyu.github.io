@@ -17,8 +17,8 @@
       STADIA: "map-token-stadia",
       MAPBOX: "map-token-mapbox",
       CUSTOM_SOURCES: "map-custom-sources",
-      ACTIVE_THEME: "map-active-theme",
-      OVERLAYS_CONFIG: "map-overlays-config",
+      ACTIVE_THEME: "map-active-theme-v2",
+      OVERLAYS_CONFIG: "map-overlays-config-v2",
     },
 
     get(key) {
@@ -429,10 +429,9 @@
 
     /**
      * 默认首选底图计算规则：
-     * 1. 优先读取 localStorage 中的上次选择；
-     * 2. 若当前为本地开发环境，使用 dark-topo；
-     * 3. 若在生产静态 GitHub Pages 环境且未配置 Thunderforest Token，则平滑首选无需 Token 的 openfreemap 或 opentopomap；
-     * 4. 否则默认 dark-topo。
+     * 1. 优先读取 localStorage (map-active-theme-v2) 中的上次选择；
+     * 2. 若缓存为无 Token 的旧版 dark-topo，平滑升级至零依赖的 ofm-dark；
+     * 3. 默认首选 OpenFreeMap 原生深空暗黑矢量底图 (ofm-dark)。
      */
     getDefaultThemeId() {
       const saved = CredentialStore.get(CredentialStore.KEYS.ACTIVE_THEME);
