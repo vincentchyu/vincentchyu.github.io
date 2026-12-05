@@ -122,6 +122,7 @@
           providerId: "thunderforest",
           icon: "🌙",
           type: "raster",
+          isDarkCanvas: true,
           category: "outdoor",
           tiles: ["https://tile.thunderforest.com/transport-dark/{z}/{x}/{y}@2x.png?apikey={apikey}"],
           localProxyTiles: ["/api/tiles/transport-dark/{z}/{x}/{y}@2x.png"],
@@ -140,6 +141,7 @@
           providerId: "thunderforest",
           icon: "⛰️",
           type: "raster",
+          isDarkCanvas: false,
           category: "outdoor",
           tiles: ["https://tile.thunderforest.com/outdoors/{z}/{x}/{y}@2x.png?apikey={apikey}"],
           localProxyTiles: ["/api/tiles/outdoors/{z}/{x}/{y}@2x.png"],
@@ -158,6 +160,7 @@
           providerId: "thunderforest",
           icon: "🚲",
           type: "raster",
+          isDarkCanvas: false,
           category: "cycling",
           tiles: ["https://tile.thunderforest.com/cycle/{z}/{x}/{y}@2x.png?apikey={apikey}"],
           localProxyTiles: ["/api/tiles/cycle/{z}/{x}/{y}@2x.png"],
@@ -176,6 +179,7 @@
           providerId: "thunderforest",
           icon: "🌲",
           type: "raster",
+          isDarkCanvas: false,
           category: "outdoor",
           tiles: ["https://tile.thunderforest.com/landscape/{z}/{x}/{y}@2x.png?apikey={apikey}"],
           localProxyTiles: ["/api/tiles/landscape/{z}/{x}/{y}@2x.png"],
@@ -197,12 +201,39 @@
       auth: null,
       styles: [
         {
+          id: "ofm-dark",
+          alias: "dark-vector",
+          name: "深空暗黑",
+          providerId: "openfreemap",
+          icon: "🌌",
+          type: "vector",
+          isDarkCanvas: true,
+          category: "dark",
+          styleUrl: "https://tiles.openfreemap.org/styles/dark",
+          attribution:
+            '&copy; <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>',
+        },
+        {
+          id: "ofm-fiord",
+          alias: "fiord-vector",
+          name: "北欧暗蓝",
+          providerId: "openfreemap",
+          icon: "🧭",
+          type: "vector",
+          isDarkCanvas: true,
+          category: "dark",
+          styleUrl: "https://tiles.openfreemap.org/styles/fiord",
+          attribution:
+            '&copy; <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>',
+        },
+        {
           id: "openfreemap",
           alias: "ofm-liberty",
-          name: "OpenFreeMap",
+          name: "开源街道",
           providerId: "openfreemap",
           icon: "🗺️",
           type: "raster",
+          isDarkCanvas: false,
           category: "street",
           tiles: [
             "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -231,6 +262,7 @@
           providerId: "opentopomap",
           icon: "🏔️",
           type: "raster",
+          isDarkCanvas: false,
           category: "topographic",
           tiles: [
             "https://a.tile.opentopomap.org/{z}/{x}/{y}.png",
@@ -262,6 +294,7 @@
           providerId: "esri",
           icon: "🛰️",
           type: "raster",
+          isDarkCanvas: true,
           category: "satellite",
           tiles: [
             "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
@@ -358,6 +391,7 @@
      */
     resolveTiles(style) {
       if (!style) return [];
+      if (style.type === "vector" || !Array.isArray(style.tiles)) return [];
 
       // 1. 如果是本地环境，且该源配置了 localProxyTiles
       if (isLocalHost() && style.localProxyTiles && style.localProxyTiles.length > 0) {
@@ -402,21 +436,18 @@
      */
     getDefaultThemeId() {
       const saved = CredentialStore.get(CredentialStore.KEYS.ACTIVE_THEME);
+      const hasTfToken = CredentialStore.get(CredentialStore.KEYS.THUNDERFOREST);
+
       if (saved && this.getStyle(saved)) {
+        // 若本地历史缓存为无 Token 的旧版 dark-topo，平滑升级至零依赖的原生深空暗黑矢量底图
+        if (saved === "dark-topo" && !hasTfToken) {
+          return "ofm-dark";
+        }
         return saved;
       }
 
-      if (isLocalHost()) {
-        return "dark-topo";
-      }
-
-      const hasTfToken = CredentialStore.get(CredentialStore.KEYS.THUNDERFOREST);
-      if (hasTfToken) {
-        return "dark-topo";
-      }
-
-      // 生产环境无 Token 时首选开放地形或开源地图
-      return "opentopomap";
+      // 无论本地或线上，默认首选 OpenFreeMap 原生深空暗黑矢量底图（免 Token 且航电质感最佳）
+      return "ofm-dark";
     },
 
     /**

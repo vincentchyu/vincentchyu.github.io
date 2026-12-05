@@ -24,7 +24,7 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 
   <!-- Page Styles -->
-  <link rel="stylesheet" href="tracks.css" />
+  <link rel="stylesheet" href="tracks.css?v=20261205_v18" />
   <script defer src="../shared/scripts/site-shell.js?v=2026071750"></script>
 </head>
 <body class="footprint-page site-shell-page">
@@ -117,42 +117,26 @@
         <!-- Base Map Dropdown Selector (Grouped by Provider) -->
         <div class="dropdown-wrapper">
           <button id="btn_toggle_basemap" class="toolbar-btn active-basemap-btn" type="button" title="切换底图">
-            <span id="active_basemap_icon">🌙</span>
-            <span id="active_basemap_name" class="btn-text">暗黑地形</span>
+            <span id="active_basemap_icon">🌌</span>
+            <span id="active_basemap_name" class="btn-text">深空暗黑</span>
             <span class="dropdown-arrow">▾</span>
           </button>
           <div id="basemap_dropdown" class="dropdown-menu basemap-menu" style="display: none;">
-            <!-- Provider: Thunderforest -->
-            <div class="dropdown-group-title">
-              <span>Thunderforest</span>
-              <span class="group-tag">专业户外</span>
-            </div>
-            <button class="menu-item theme-btn" data-theme="dark-topo" type="button">
-              <span class="item-icon">🌙</span>
-              <span class="item-name">暗黑地形</span>
-              <span class="item-check">✓</span>
-            </button>
-            <button class="menu-item theme-btn" data-theme="outdoor-topo" type="button">
-              <span class="item-icon">⛰️</span>
-              <span class="item-name">等高线</span>
-              <span class="item-check">✓</span>
-            </button>
-            <button class="menu-item theme-btn" data-theme="cycling" type="button">
-              <span class="item-icon">🚲</span>
-              <span class="item-name">骑行脉络</span>
-              <span class="item-check">✓</span>
-            </button>
-            <button class="menu-item theme-btn" data-theme="landscape" type="button">
-              <span class="item-icon">🌲</span>
-              <span class="item-name">自然地貌</span>
-              <span class="item-check">✓</span>
-            </button>
-
             <!-- Provider: OpenFreeMap -->
             <div class="dropdown-group-title">
               <span>OpenFreeMap</span>
               <span class="group-tag free">免费开源</span>
             </div>
+            <button class="menu-item theme-btn" data-theme="ofm-dark" type="button">
+              <span class="item-icon">🌌</span>
+              <span class="item-name">深空暗黑</span>
+              <span class="item-check">✓</span>
+            </button>
+            <button class="menu-item theme-btn" data-theme="ofm-fiord" type="button">
+              <span class="item-icon">🧭</span>
+              <span class="item-name">北欧暗蓝</span>
+              <span class="item-check">✓</span>
+            </button>
             <button class="menu-item theme-btn" data-theme="openfreemap" type="button">
               <span class="item-icon">🗺️</span>
               <span class="item-name">开源街道</span>
@@ -178,6 +162,32 @@
             <button class="menu-item theme-btn" data-theme="satellite" type="button">
               <span class="item-icon">🛰️</span>
               <span class="item-name">卫星影像</span>
+              <span class="item-check">✓</span>
+            </button>
+
+            <!-- Provider: Thunderforest -->
+            <div class="dropdown-group-title">
+              <span>Thunderforest</span>
+              <span class="group-tag">专业户外</span>
+            </div>
+            <button class="menu-item theme-btn" data-theme="dark-topo" type="button">
+              <span class="item-icon">🌙</span>
+              <span class="item-name">暗黑地形</span>
+              <span class="item-check">✓</span>
+            </button>
+            <button class="menu-item theme-btn" data-theme="outdoor-topo" type="button">
+              <span class="item-icon">⛰️</span>
+              <span class="item-name">等高线</span>
+              <span class="item-check">✓</span>
+            </button>
+            <button class="menu-item theme-btn" data-theme="cycling" type="button">
+              <span class="item-icon">🚲</span>
+              <span class="item-name">骑行脉络</span>
+              <span class="item-check">✓</span>
+            </button>
+            <button class="menu-item theme-btn" data-theme="landscape" type="button">
+              <span class="item-icon">🌲</span>
+              <span class="item-name">自然地貌</span>
               <span class="item-check">✓</span>
             </button>
           </div>
@@ -241,6 +251,14 @@
             <span class="btn-text">探索迷雾</span>
           </button>
         </div>
+      </div>
+
+      <!-- Contextual Basemap Recommendation Tip (shown on hiking / driving track details) -->
+      <div id="basemap_recommend_tip" class="basemap-recommend-tip" role="status" aria-live="polite" style="display: none;">
+        <span id="basemap_tip_icon" class="basemap-tip-icon">🏔️</span>
+        <span id="basemap_tip_text" class="basemap-tip-text"></span>
+        <button id="btn_basemap_tip_action" class="basemap-tip-action" type="button"></button>
+        <button id="btn_basemap_tip_close" class="basemap-tip-close" type="button" aria-label="关闭提示">✕</button>
       </div>
 
       <!-- Sidebar Backdrop for Mobile Bottom Sheet -->
@@ -430,7 +448,7 @@
   <!-- Shared Core Utilities -->
   <script src="/web/shared/scripts/photo-source.js?v=20260901_v15"></script>
   <!-- Footprint Logic (Map Sources Abstraction & App Controller) -->
-  <script src="map-sources.js?v=20260901_v15"></script>
-  <script src="tracks.js?v=20260901_v15"></script>
+  <script src="map-sources.js?v=20261205_v18"></script>
+  <script src="tracks.js?v=20261205_v18"></script>
 </body>
 </html>

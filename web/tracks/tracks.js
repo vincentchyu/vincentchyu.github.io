@@ -16,8 +16,13 @@
   let isPlaying = false;
   let isFullscreen = false;
   let playAnimationId = null;
-  let currentTheme = "dark-topo";
+  let currentTheme = "ofm-dark";
+  let baseTheme = "ofm-dark";
+  let isTemporaryDetailTheme = false;
+  let currentTipTargetTheme = null;
   let mapLayersReady = false;
+  let preserveCameraOnStyleLoad = false;
+  let isRestoringLayers = false;
 
   // 图层显隐状态配置
   let overlayConfig = {
@@ -40,6 +45,123 @@
   let startMarker = null;
   let endMarker = null;
   let photoMarkers = [];
+  let anchorHoverPopup = null;
+  let clusterPickerPopup = null;
+  let hoverRequestSeq = 0;
+
+  const ANCHOR_LAYER_IDS = [
+    "track-anchor-glow",
+    "track-anchor-core",
+    "track-cluster-glow",
+    "track-cluster-circle",
+    "track-cluster-count",
+  ];
+
+  const PROVINCE_GLOW_STYLE = {
+    darkCanvasHighlightFillOpacity: 0.08,
+    lightCanvasHighlightFillOpacity: 0.36,
+    outerWidth: 10,
+    outerBlur: 8,
+    outerOpacityDark: 0.24,
+    outerOpacityLight: 0.20,
+    middleWidth: 3.2,
+    middleBlur: 1.8,
+    middleOpacityDark: 0.52,
+    middleOpacityLight: 0.44,
+    coreWidth: 1.0,
+    coreOpacity: 0.68,
+  };
+
+  const FOG_SEAM_COLOR = "#050914";
+
+  function isDarkBasemap(themeKey = currentTheme) {
+    const style = window.MapSourceRegistry ? window.MapSourceRegistry.getStyle(themeKey) : null;
+    return Boolean(style && style.isDarkCanvas);
+  }
+
+  function getUnlockedProvinceFillPaint(type = currentFilterType) {
+    if (isDarkBasemap()) {
+      return {
+        color: getActiveProvinceColor(type),
+        opacity: PROVINCE_GLOW_STYLE.darkCanvasHighlightFillOpacity,
+      };
+    }
+    return {
+      color: "#0b1322",
+      opacity: PROVINCE_GLOW_STYLE.lightCanvasHighlightFillOpacity,
+    };
+  }
+
+  function syncWorkspaceCockpitTheme() {
+    const workspace = document.getElementById("footprint_workspace");
+    if (!workspace) return;
+    const shouldUseCockpitDark = isDarkBasemap(currentTheme) || (!activeTrackId && Boolean(overlayConfig.provinces));
+    workspace.classList.toggle("cockpit-dark", shouldUseCockpitDark);
+  }
+
+  function getAnchorGlowOpacityExpr() {
+    return ["interpolate", ["linear"], ["zoom"], 1, 0.55, 9.5, 0.5, 11.5, 0.14, 13, 0];
+  }
+
+  function getAnchorCoreOpacityExpr() {
+    return ["interpolate", ["linear"], ["zoom"], 1, 0.96, 9.5, 0.92, 11.5, 0.28, 13, 0];
+  }
+
+  function getClusterColorExpr(filterType) {
+    if (filterType && activityColors[filterType]) {
+      return activityColors[filterType];
+    }
+    return ["step", ["get", "point_count"], "#38bdf8", 5, "#22d3ee", 15, "#f59e0b", 40, "#ff7a00"];
+  }
+
+  function registerClusterCountImage(imageId) {
+    if (!map || !imageId || !imageId.startsWith("cluster-count-") || map.hasImage(imageId)) return;
+    const text = imageId.slice("cluster-count-".length);
+    if (!text) return;
+
+    const size = 72;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const fontSize = text.length <= 2 ? 24 : text.length === 3 ? 20 : 17;
+    ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "rgba(2, 6, 23, 0.9)";
+    ctx.shadowColor = "rgba(2, 6, 23, 0.85)";
+    ctx.shadowBlur = 4;
+    ctx.strokeText(text, size / 2, size / 2 + 1);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(text, size / 2, size / 2 + 1);
+
+    const imgData = ctx.getImageData(0, 0, size, size);
+    map.addImage(
+      imageId,
+      { width: size, height: size, data: imgData.data },
+      { pixelRatio: 2 }
+    );
+  }
+
+  function hideAnchorHoverPopup() {
+    hoverRequestSeq++;
+    if (anchorHoverPopup) {
+      anchorHoverPopup.remove();
+      anchorHoverPopup = null;
+    }
+  }
+
+  function hideClusterPickerPopup() {
+    if (clusterPickerPopup) {
+      clusterPickerPopup.remove();
+      clusterPickerPopup = null;
+    }
+  }
 
   // 高饱和度、高对比度的户外荧光色系 (符合全球户外运动标准最佳实践)
   const activityColors = {
@@ -68,19 +190,44 @@
     transit: "旅行",
   };
 
-  // 运动与交通场景推荐底图映射
-  const activitySuggestedTheme = {
-    all: "opentopomap",           // 全部：开放等高线地形
-    hiking: "opentopomap",        // 徒步：OpenTopoMap 开放等高线地形
-    trail_running: "opentopomap", // 越野跑：OpenTopoMap 开放等高线地形
-    running: "openfreemap",       // 路跑：OpenFreeMap 开源街区路网
-    cycling: "openfreemap",       // 骑行：OpenFreeMap 开源公路路网
-    walking: "openfreemap",       // 行走：OpenFreeMap 开源街区
-    skateboarding: "openfreemap", // 滑板：OpenFreeMap 开源街区
-    driving: "satellite",         // 驾车：Esri 高清卫星影像
-    train: "satellite",           // 火车：Esri 高清卫星影像
-    flight: "satellite",          // 飞机：Esri 高清卫星影像
-    transit: "satellite",         // 兼容旅行：Esri 高清卫星影像
+  // 单轨详情底图推荐映射（全景保持全局底图统一，进入对应详情时提供非侵入式一键切换建议）
+  const detailBasemapRecommendations = {
+    hiking: {
+      theme: "opentopomap",
+      icon: "🏔️",
+      text: "OpenTopoMap 等高线地形更适合查看徒步山脊与海拔起伏",
+      actionLabel: "切换等高线",
+    },
+    trail_running: {
+      theme: "opentopomap",
+      icon: "🏔️",
+      text: "OpenTopoMap 等高线地形更适合查看越野跑山脊与海拔起伏",
+      actionLabel: "切换等高线",
+    },
+    driving: {
+      theme: "satellite",
+      icon: "🛰️",
+      text: "卫星影像更适合查看驾车沿途真实地貌",
+      actionLabel: "切换卫星影像",
+    },
+    train: {
+      theme: "satellite",
+      icon: "🛰️",
+      text: "卫星影像更适合查看铁路沿线真实地貌",
+      actionLabel: "切换卫星影像",
+    },
+    flight: {
+      theme: "satellite",
+      icon: "🛰️",
+      text: "卫星影像更适合查看航线俯瞰地貌",
+      actionLabel: "切换卫星影像",
+    },
+    transit: {
+      theme: "satellite",
+      icon: "🛰️",
+      text: "卫星影像更适合查看长途沿线真实地貌",
+      actionLabel: "切换卫星影像",
+    },
   };
 
   function normalizeProvince(p) {
@@ -110,10 +257,12 @@
     if (window.CredentialStore) {
       overlayConfig = window.CredentialStore.getOverlayConfig();
       currentTheme = window.MapSourceRegistry.getDefaultThemeId();
+      baseTheme = currentTheme;
     }
 
     initMap();
     updateActiveBasemapUI(currentTheme);
+    syncWorkspaceCockpitTheme();
     bindUIEvents();
     bindSettingsEvents();
     initLayoutObserver();
@@ -189,6 +338,10 @@
 
   function getMapStyleForTheme(themeKey) {
     const style = window.MapSourceRegistry ? window.MapSourceRegistry.getStyle(themeKey) : null;
+    if (style && style.type === "vector" && style.styleUrl) {
+      return style.styleUrl;
+    }
+
     const tiles = style && window.MapSourceRegistry ? window.MapSourceRegistry.resolveTiles(style) : ["/api/tiles/transport-dark/{z}/{x}/{y}@2x.png"];
     const attribution = style ? style.attribution : "";
     const paint = style && style.paint ? style.paint : { "raster-brightness-max": 0.95 };
@@ -205,6 +358,13 @@
         },
       },
       layers: [
+        {
+          id: "base-bg-layer",
+          type: "background",
+          paint: {
+            "background-color": style && style.isDarkCanvas ? "#070b14" : "#cbd5e1",
+          },
+        },
         {
           id: "base-raster-layer",
           type: "raster",
@@ -248,30 +408,107 @@
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
     map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-right");
 
-    // 初始样式加载完毕后，创建 GeoJSON 图层并灌入已有数据
+    // 初始样式加载及切换后的幂等业务图层重建（style.load + styledata 双保险）
     map.on("style.load", () => {
-      initMapLayers();
-      mapLayersReady = true;
-      renderMapTracks();
-      applyOverlayVisibility();
-      renderWorldLabels();
-        if (activeTrackDetail || pendingSelectedTrackDetail) {
-            const detailToRender = activeTrackDetail || pendingSelectedTrackDetail;
-            renderSelectedTrackOnMap(detailToRender);
-        applyFocusDimming(true);
-      } else if (currentFilterType === "all" && !searchQuery) {
-        fitWorldView(false);
+      mapLayersReady = false;
+      restoreBusinessLayersAfterStyleLoad();
+    });
+
+    map.on("styledata", () => {
+      if (!mapLayersReady && typeof map.isStyleLoaded === "function" && map.isStyleLoaded()) {
+        restoreBusinessLayersAfterStyleLoad();
+      }
+    });
+
+    // 按需生成 2x Retina Canvas 聚合数字徽章纹理（纯栅格底图无 glyphs 依赖）
+    map.on("styleimagemissing", (e) => {
+      if (e && e.id) {
+        registerClusterCountImage(e.id);
       }
     });
 
     // 缩放级别变化时实时更新大洲与国家注记的层级显隐
     map.on("zoom", updateWorldLabelsVisibility);
+    map.on("movestart", hideAnchorHoverPopup);
+    map.on("zoomstart", hideAnchorHoverPopup);
+    map.getCanvas().addEventListener("mouseleave", hideAnchorHoverPopup);
 
-    // 点击事件代理
-    map.on("click", (e) => {
+    // 点击事件代理（优先处理聚合簇与单轨信标）
+    map.on("click", async (e) => {
+      hideClusterPickerPopup();
+
+      if (!activeTrackId && overlayConfig.tracks) {
+        try {
+          const clusterLayers = ["track-cluster-circle"].filter((id) => map.getLayer(id));
+          if (clusterLayers.length > 0) {
+            const clusterHits = map.queryRenderedFeatures(e.point, { layers: clusterLayers });
+            if (clusterHits && clusterHits.length > 0) {
+              const feat = clusterHits[0];
+              const clusterId = feat.properties && feat.properties.cluster_id;
+              const pointCount = (feat.properties && feat.properties.point_count) || 0;
+              const coords = feat.geometry && feat.geometry.coordinates;
+              const anchorSource = map.getSource("track-anchors");
+              if (anchorSource && clusterId !== undefined && coords) {
+                hideAnchorHoverPopup();
+                const [expansionZoom, leaves] = await Promise.all([
+                  anchorSource.getClusterExpansionZoom(clusterId),
+                  anchorSource.getClusterLeaves(clusterId, 30, 0),
+                ]);
+
+                let minLon = 180, maxLon = -180, minLat = 90, maxLat = -90;
+                (leaves || []).forEach((leaf) => {
+                  const c = leaf.geometry && leaf.geometry.coordinates;
+                  if (c && c.length >= 2) {
+                    if (c[0] < minLon) minLon = c[0];
+                    if (c[0] > maxLon) maxLon = c[0];
+                    if (c[1] < minLat) minLat = c[1];
+                    if (c[1] > maxLat) maxLat = c[1];
+                  }
+                });
+                const spanTight = (maxLon - minLon) < 0.015 && (maxLat - minLat) < 0.015;
+                const currentZoom = map.getZoom();
+                const cannotSplit = currentZoom >= 10.5 || expansionZoom > 14 || spanTight;
+
+                if (!cannotSplit && expansionZoom > currentZoom + 0.3) {
+                  map.easeTo({
+                    center: coords,
+                    zoom: Math.min(expansionZoom + 0.6, 13.5),
+                    duration: 750,
+                  });
+                } else {
+                  if (currentZoom < 11) {
+                    map.easeTo({
+                      center: coords,
+                      zoom: Math.max(currentZoom, 11),
+                      duration: 600,
+                    });
+                  }
+                  openClusterPickerPopup(coords, leaves || [], pointCount);
+                }
+                return;
+              }
+            }
+          }
+
+          const anchorLayers = ["track-anchor-core", "track-anchor-glow"].filter((id) => map.getLayer(id));
+          if (anchorLayers.length > 0) {
+            const anchorHits = map.queryRenderedFeatures(e.point, { layers: anchorLayers });
+            if (anchorHits && anchorHits.length > 0) {
+              const id = anchorHits[0].properties && anchorHits[0].properties.id;
+              if (id) {
+                hideAnchorHoverPopup();
+                selectTrack(id);
+                return;
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
       if (!map.getLayer("all-tracks-core")) return;
       try {
-        const features = map.queryRenderedFeatures(e.point, { layers: ["all-tracks-core", "selected-track-core"] });
+        const lineLayers = ["all-tracks-core", "selected-track-core"].filter((id) => map.getLayer(id));
+        const features = lineLayers.length > 0 ? map.queryRenderedFeatures(e.point, { layers: lineLayers }) : [];
         if (features && features.length > 0) {
           const id = features[0].properties.id;
           if (id) selectTrack(id);
@@ -281,11 +518,86 @@
       } catch (_) {}
     });
 
-    map.on("mousemove", (e) => {
-      if (!map.getLayer("all-tracks-core")) return;
+    map.on("mousemove", async (e) => {
+      if (activeTrackId || !overlayConfig.tracks) {
+        hideAnchorHoverPopup();
+        if (map.getLayer("all-tracks-core")) {
+          try {
+            const features = map.queryRenderedFeatures(e.point, { layers: ["all-tracks-core"] });
+            map.getCanvas().style.cursor = features && features.length > 0 ? "pointer" : "";
+          } catch (_) {}
+        }
+        return;
+      }
+
       try {
-        const features = map.queryRenderedFeatures(e.point, { layers: ["all-tracks-core"] });
-        map.getCanvas().style.cursor = features && features.length > 0 ? "pointer" : "";
+        const queryLayers = [
+          "track-cluster-circle",
+          "track-anchor-core",
+          "track-anchor-glow",
+          "all-tracks-core",
+        ].filter((id) => map.getLayer(id));
+
+        if (queryLayers.length === 0) {
+          map.getCanvas().style.cursor = "";
+          hideAnchorHoverPopup();
+          return;
+        }
+
+        const features = map.queryRenderedFeatures(e.point, { layers: queryLayers });
+        if (!features || features.length === 0) {
+          map.getCanvas().style.cursor = "";
+          hideAnchorHoverPopup();
+          return;
+        }
+
+        const priority = {
+          "track-cluster-circle": 0,
+          "track-anchor-core": 1,
+          "track-anchor-glow": 2,
+          "all-tracks-core": 3,
+        };
+        features.sort((a, b) => (priority[a.layer.id] ?? 9) - (priority[b.layer.id] ?? 9));
+        const hit = features[0];
+        map.getCanvas().style.cursor = "pointer";
+
+        if (hit.layer.id === "track-cluster-circle") {
+          const props = hit.properties || {};
+          const coords = hit.geometry && hit.geometry.coordinates;
+          const clusterId = props.cluster_id;
+          const pointCount = Number(props.point_count) || 0;
+          const totalDist = Number(props.total_dist) || 0;
+          if (!coords) return;
+
+          const seq = ++hoverRequestSeq;
+          const baseHtml = renderClusterHoverHtml(pointCount, totalDist, "", []);
+          showAnchorHoverPopup(coords, baseHtml);
+
+          const anchorSource = map.getSource("track-anchors");
+          if (anchorSource && clusterId !== undefined) {
+            const leaves = await anchorSource.getClusterLeaves(clusterId, 4, 0);
+            if (seq !== hoverRequestSeq || activeTrackId || !anchorHoverPopup) return;
+            const regionLabel = summarizeClusterRegion(leaves || []);
+            const sampleNames = (leaves || [])
+              .map((l) => l.properties && l.properties.title)
+              .filter(Boolean)
+              .slice(0, 2);
+            showAnchorHoverPopup(coords, renderClusterHoverHtml(pointCount, totalDist, regionLabel, sampleNames));
+          }
+          return;
+        }
+
+        if (hit.layer.id === "track-anchor-core" || hit.layer.id === "track-anchor-glow") {
+          hoverRequestSeq++;
+          const props = hit.properties || {};
+          const coords = hit.geometry && hit.geometry.coordinates;
+          if (coords) {
+            showAnchorHoverPopup(coords, renderSingleAnchorHoverHtml(props));
+          }
+          return;
+        }
+
+        hideAnchorHoverPopup();
       } catch (_) {}
     });
   }
@@ -308,7 +620,144 @@
     });
   }
 
-  function switchTheme(themeKey, promptForAuth = true) {
+  function enhanceDarkVectorStyle() {
+    if (!map || currentTheme !== "ofm-dark") return;
+    const paintOverrides = [
+      ["background", "background-color", "#0d1526"],
+      ["water", "fill-color", "#070c17"],
+      ["waterway", "line-color", "#132238"],
+      ["landuse_park", "fill-color", "#10212b"],
+      ["landcover_wood", "fill-color", "#11222c"],
+      ["building", "fill-color", "#162236"],
+      ["building", "fill-outline-color", "#22334f"],
+      ["highway_path", "line-color", "#2c3e59"],
+      ["highway_minor", "line-color", "#27364e"],
+      ["highway_major_subtle", "line-color", "#344866"],
+      ["highway_major_casing", "line-color", "#3e5478"],
+      ["highway_major_inner", "line-color", "#1d2a3f"],
+      ["highway_motorway_casing", "line-color", "#4c6791"],
+      ["highway_motorway_inner", "line-color", "#243550"],
+      ["highway_name_other", "text-color", "#94a3b8"],
+      ["highway_name_other", "text-halo-color", "rgba(7, 12, 23, 0.9)"],
+      ["highway_name_motorway", "text-color", "#94a3b8"],
+      ["highway_name_motorway", "text-halo-color", "rgba(7, 12, 23, 0.9)"],
+      ["place_other", "text-color", "#94a3b8"],
+      ["place_other", "text-halo-color", "rgba(7, 12, 23, 0.9)"],
+      ["place_suburb", "text-color", "#94a3b8"],
+      ["place_suburb", "text-halo-color", "rgba(7, 12, 23, 0.9)"],
+      ["place_village", "text-color", "#94a3b8"],
+      ["place_village", "text-halo-color", "rgba(7, 12, 23, 0.9)"],
+      ["place_town", "text-color", "#94a3b8"],
+      ["place_town", "text-halo-color", "rgba(7, 12, 23, 0.9)"],
+      ["place_city", "text-color", "#cbd5e1"],
+      ["place_city", "text-halo-color", "rgba(7, 12, 23, 0.92)"],
+      ["place_city_large", "text-color", "#cbd5e1"],
+      ["place_city_large", "text-halo-color", "rgba(7, 12, 23, 0.92)"],
+      ["place_state", "text-color", "#cbd5e1"],
+      ["place_state", "text-halo-color", "rgba(7, 12, 23, 0.92)"],
+    ];
+
+    paintOverrides.forEach(([layerId, prop, value]) => {
+      if (!map.getLayer(layerId)) return;
+      try {
+        map.setPaintProperty(layerId, prop, value);
+      } catch (_) {}
+    });
+  }
+
+  function restoreBusinessLayersAfterStyleLoad() {
+    if (!map || isRestoringLayers) return;
+    if (mapLayersReady && map.getSource("all-tracks") && map.getSource("track-anchors")) return;
+
+    isRestoringLayers = true;
+    try {
+      const shouldPreserveCamera = preserveCameraOnStyleLoad;
+      preserveCameraOnStyleLoad = false;
+
+      enhanceDarkVectorStyle();
+      initMapLayers();
+      mapLayersReady = true;
+      renderMapTracks({ skipCameraFit: shouldPreserveCamera });
+      applyOverlayVisibility();
+      renderWorldLabels();
+
+      if (activeTrackDetail || pendingSelectedTrackDetail) {
+        const detailToRender = activeTrackDetail || pendingSelectedTrackDetail;
+        renderSelectedTrackOnMap(detailToRender);
+        applyFocusDimming(true);
+      } else if (!shouldPreserveCamera && currentFilterType === "all" && !searchQuery) {
+        fitWorldView(false);
+      }
+    } finally {
+      isRestoringLayers = false;
+    }
+  }
+
+  function hideDetailBasemapTip() {
+    currentTipTargetTheme = null;
+    const tipEl = document.getElementById("basemap_recommend_tip");
+    if (tipEl) {
+      tipEl.style.display = "none";
+      tipEl.classList.remove("is-temporary-active");
+    }
+  }
+
+  function updateDetailBasemapTip(detail) {
+    const tipEl = document.getElementById("basemap_recommend_tip");
+    if (!tipEl) return;
+
+    if (!detail || !activeTrackId) {
+      hideDetailBasemapTip();
+      return;
+    }
+
+    const iconEl = document.getElementById("basemap_tip_icon");
+    const textEl = document.getElementById("basemap_tip_text");
+    const actionBtn = document.getElementById("btn_basemap_tip_action");
+
+    if (isTemporaryDetailTheme && currentTheme !== baseTheme) {
+      const curStyle = window.MapSourceRegistry ? window.MapSourceRegistry.getStyle(currentTheme) : null;
+      const baseStyle = window.MapSourceRegistry ? window.MapSourceRegistry.getStyle(baseTheme) : null;
+      const curName = curStyle ? curStyle.name : currentTheme;
+      const baseName = baseStyle ? baseStyle.name : "默认底图";
+
+      if (iconEl) iconEl.textContent = (curStyle && curStyle.icon) || "🗺️";
+      if (textEl) textEl.textContent = `已临时切换至 ${curName}`;
+      if (actionBtn) actionBtn.textContent = `切回${baseName}`;
+      currentTipTargetTheme = baseTheme;
+      tipEl.classList.add("is-temporary-active");
+      tipEl.style.display = "flex";
+      return;
+    }
+
+    const rec = detailBasemapRecommendations[detail.type];
+    if (rec && currentTheme !== rec.theme) {
+      const targetStyle = window.MapSourceRegistry ? window.MapSourceRegistry.getStyle(rec.theme) : null;
+      if (targetStyle && window.MapSourceRegistry.hasValidAuth(targetStyle)) {
+        if (iconEl) iconEl.textContent = rec.icon;
+        if (textEl) textEl.textContent = rec.text;
+        if (actionBtn) actionBtn.textContent = rec.actionLabel;
+        currentTipTargetTheme = rec.theme;
+        tipEl.classList.remove("is-temporary-active");
+        tipEl.style.display = "flex";
+        return;
+      }
+    }
+
+    hideDetailBasemapTip();
+  }
+
+  function restoreBaseThemeIfNeeded(preserveCamera = true) {
+    if (!isTemporaryDetailTheme) return false;
+    isTemporaryDetailTheme = false;
+    if (currentTheme !== baseTheme) {
+      switchTheme(baseTheme, false, preserveCamera, { temporary: true });
+      return true;
+    }
+    return false;
+  }
+
+  function switchTheme(themeKey, promptForAuth = true, preserveCamera = false, options = {}) {
     if (!window.MapSourceRegistry) return;
     const style = window.MapSourceRegistry.getStyle(themeKey);
     if (!style) return;
@@ -325,12 +774,34 @@
       }
     }
 
+    const prevStyle = window.MapSourceRegistry.getStyle(currentTheme);
+    const isTemp = Boolean(options && options.temporary);
     currentTheme = themeKey;
-    updateActiveBasemapUI(themeKey);
 
-    // 持久化当前选中的主题
-    if (window.CredentialStore) {
-      window.CredentialStore.set(window.CredentialStore.KEYS.ACTIVE_THEME, themeKey);
+    if (!isTemp) {
+      baseTheme = themeKey;
+      isTemporaryDetailTheme = false;
+      if (window.CredentialStore) {
+        window.CredentialStore.set(window.CredentialStore.KEYS.ACTIVE_THEME, themeKey);
+      }
+    }
+
+    updateActiveBasemapUI(themeKey);
+    syncWorkspaceCockpitTheme();
+
+    if (activeTrackId && activeTrackDetail) {
+      updateDetailBasemapTip(activeTrackDetail);
+    }
+
+    // Vector <-> Raster 或 Vector <-> Vector 切换必须完整重建样式（禁用 diff 确保 style.load 可靠触发）
+    const needsFullStyleSwap = !prevStyle || prevStyle.type === "vector" || style.type === "vector";
+    if (needsFullStyleSwap) {
+      hideAnchorHoverPopup();
+      hideClusterPickerPopup();
+      mapLayersReady = false;
+      preserveCameraOnStyleLoad = Boolean(preserveCamera);
+      map.setStyle(getMapStyleForTheme(themeKey), { diff: false });
+      return;
     }
 
     const tiles = window.MapSourceRegistry.resolveTiles(style);
@@ -353,10 +824,13 @@
 
       // 找到当前地图中第一个存在的矢量业务图层作为 beforeId，保证 base-raster-layer 永远在最底层
       const businessLayers = [
+          "world-land-fog-shadow",
+          "world-land-fog-seam",
           "world-land-fog",
           "world-land-fog-cloud",
           "world-land-fog-casing",
           "world-fog-mask",
+          "province-unexplored-seam",
           "province-unexplored-fill",
           "province-unexplored-cloud",
           "province-base-line",
@@ -369,6 +843,7 @@
           "province-highlight-line",
           "all-tracks-glow",
           "all-tracks-core",
+          ...ANCHOR_LAYER_IDS,
           "selected-track-casing",
           "selected-track-glow",
           "selected-track-core",
@@ -395,6 +870,8 @@
       },
       firstTrackLayer
     );
+
+      updateHighlightedProvinces();
 
       // 切换主题后，若当前有选中的轨迹，确保重新渲染高亮与压暗状态
       if (activeTrackDetail) {
@@ -569,14 +1046,30 @@
         layout: { "line-join": "round", "line-cap": "round", "visibility": provinceVis },
         paint: {
           "line-color": "#01040a",
-          "line-width": 14,
+          "line-width": 12,
           "line-blur": 8,
-          "line-opacity": activeTrackId ? 0 : 0.65,
+          "line-opacity": activeTrackId ? 0 : 0.55,
         },
       });
     }
 
-    // 0.1 未探索各大洲海岸线深暗保护描边
+    // 0.08 未探索世界板块闭缝描边（焊死 world-land 与 provinces 接壤微缝）
+    if (!map.getLayer("world-land-fog-seam")) {
+      map.addLayer({
+        id: "world-land-fog-seam",
+        type: "line",
+        source: "world-land-fog",
+        layout: { "line-join": "round", "line-cap": "round", "visibility": provinceVis },
+        paint: {
+          "line-color": FOG_SEAM_COLOR,
+          "line-width": 4,
+          "line-blur": 1.5,
+          "line-opacity": activeTrackId ? 0 : 0.92,
+        },
+      });
+    }
+
+    // 0.1 未探索各大洲海岸线及洲界暗银蓝细线
     if (!map.getLayer("world-land-fog-casing")) {
       map.addLayer({
         id: "world-land-fog-casing",
@@ -584,14 +1077,14 @@
         source: "world-land-fog",
         layout: { "visibility": provinceVis },
         paint: {
-          "line-color": "#03060c",
-          "line-width": 1.2,
-          "line-opacity": isDark ? 0.75 : 0.65,
+          "line-color": "rgba(148, 163, 184, 0.14)",
+          "line-width": 1,
+          "line-opacity": activeTrackId ? 0 : 1,
         },
       });
     }
 
-    // 0.2 未探索陆地战争迷雾底色面 (实体深黑夜幕底色，覆盖海外未涉足国家板块，绝对零漏光)
+    // 0.2 未探索陆地战争迷雾底色面 (深空午夜蓝黑幕布)
     if (!map.getLayer("world-land-fog")) {
       map.addLayer({
         id: "world-land-fog",
@@ -599,13 +1092,13 @@
         source: "world-land-fog",
         layout: { "visibility": provinceVis },
         paint: {
-          "fill-color": "#040711",
-          "fill-opacity": activeTrackId ? 0 : 0.98,
+          "fill-color": FOG_SEAM_COLOR,
+          "fill-opacity": activeTrackId ? 0 : 0.90,
         },
       });
     }
 
-    // 0.21 未探索陆地卷云纹理层 (呈现深邃乌云密布翻滚烟云)
+    // 0.21 未探索陆地卷云纹理层 (柔和深邃云纹)
     if (!map.getLayer("world-land-fog-cloud")) {
       const cloudLayerDef = {
         id: "world-land-fog-cloud",
@@ -613,7 +1106,7 @@
         source: "world-land-fog",
         layout: { "visibility": map.hasImage("cloud-fog-pattern") && overlayConfig.provinces ? "visible" : "none" },
         paint: {
-          "fill-opacity": activeTrackId ? 0 : 0.95,
+          "fill-opacity": activeTrackId ? 0 : 0.48,
         },
       };
       if (map.hasImage("cloud-fog-pattern")) {
@@ -630,7 +1123,24 @@
       });
     }
 
-    // 0.4 全国省份未探索战争迷雾底色面 (实体深黑夜幕底色，绝对零漏光)
+    // 0.38 未探索省份闭缝描边（位于 highlight-fill 之下，焊死中蒙/东北国界缝隙而不侵占已解锁区）
+    if (!map.getLayer("province-unexplored-seam")) {
+      map.addLayer({
+        id: "province-unexplored-seam",
+        type: "line",
+        source: "china-provinces",
+        filter: ["!=", ["get", "short_name"], "__none__"],
+        layout: { "line-join": "round", "line-cap": "round", "visibility": provinceVis },
+        paint: {
+          "line-color": FOG_SEAM_COLOR,
+          "line-width": 3.5,
+          "line-blur": 1,
+          "line-opacity": activeTrackId ? 0 : 0.92,
+        },
+      });
+    }
+
+    // 0.4 全国省份未探索战争迷雾底色面 (深空午夜蓝黑幕布)
     if (!map.getLayer("province-unexplored-fill")) {
       map.addLayer({
         id: "province-unexplored-fill",
@@ -639,13 +1149,13 @@
         filter: ["!=", ["get", "short_name"], "__none__"],
         layout: { "visibility": provinceVis },
         paint: {
-          "fill-color": "#040711",
-          "fill-opacity": activeTrackId ? 0 : 0.98,
+          "fill-color": FOG_SEAM_COLOR,
+          "fill-opacity": activeTrackId ? 0 : 0.90,
         },
       });
     }
 
-    // 0.41 全国省份未探索卷云纹理层 (浮于深黑底色之上)
+    // 0.41 全国省份未探索卷云纹理层 (柔和深邃云纹)
     if (!map.getLayer("province-unexplored-cloud")) {
       const provCloudLayerDef = {
         id: "province-unexplored-cloud",
@@ -654,7 +1164,7 @@
         filter: ["!=", ["get", "short_name"], "__none__"],
         layout: { "visibility": map.hasImage("cloud-fog-pattern") && overlayConfig.provinces ? "visible" : "none" },
         paint: {
-          "fill-opacity": activeTrackId ? 0 : 0.95,
+          "fill-opacity": activeTrackId ? 0 : 0.48,
         },
       };
       if (map.hasImage("cloud-fog-pattern")) {
@@ -671,13 +1181,14 @@
         source: "china-provinces",
         layout: { "line-join": "round", "line-cap": "round", "visibility": provinceVis },
         paint: {
-          "line-color": isDark ? "rgba(255, 255, 255, 0.12)" : "rgba(0, 0, 0, 0.15)",
-          "line-width": 1,
+          "line-color": "rgba(148, 163, 184, 0.14)",
+          "line-width": 0.8,
         },
       });
     }
 
-    // 0.6 【方案 A：暗黑石板微光调 Dark Slate Noir】点亮省份遮罩面 (压暗白底刺眼街道，极致凸显细线轨迹)
+    // 0.6 点亮省份通透微光调（深空矢量底图透出路网地名，浅色底图适度压暗）
+    const unlockedFillPaint = getUnlockedProvinceFillPaint(currentFilterType);
     if (!map.getLayer("province-highlight-fill")) {
       map.addLayer({
         id: "province-highlight-fill",
@@ -686,13 +1197,13 @@
         filter: ["==", ["get", "short_name"], "__none__"],
         layout: { "visibility": provinceVis },
         paint: {
-          "fill-color": "#0b1322",
-          "fill-opacity": activeTrackId ? 0 : 0.52,
+          "fill-color": unlockedFillPaint.color,
+          "fill-opacity": activeTrackId ? 0 : unlockedFillPaint.opacity,
         },
       });
     }
 
-    // 0.6 【魔兽极光结界 1 - 外层大漫射晕染】超宽幅漫射光晕
+    // 0.6 【魔兽极光结界 1 - 外层大漫射晕染】适度收敛，凸显星图足迹锚点
     if (!map.getLayer("province-glow-outer")) {
       map.addLayer({
         id: "province-glow-outer",
@@ -702,14 +1213,14 @@
         layout: { "line-join": "round", "line-cap": "round", "visibility": provinceVis },
         paint: {
           "line-color": getActiveProvinceColor(currentFilterType),
-          "line-width": 18,
-          "line-blur": 12,
-          "line-opacity": isDark ? 0.55 : 0.45,
+          "line-width": PROVINCE_GLOW_STYLE.outerWidth,
+          "line-blur": PROVINCE_GLOW_STYLE.outerBlur,
+          "line-opacity": activeTrackId ? 0 : (isDark ? PROVINCE_GLOW_STYLE.outerOpacityDark : PROVINCE_GLOW_STYLE.outerOpacityLight),
         },
       });
     }
 
-    // 0.7 【魔兽极光结界 2 - 中层高光辉光】高饱和度发光带
+    // 0.7 【魔兽极光结界 2 - 中层高光辉光】柔和发光带
     if (!map.getLayer("province-glow-middle")) {
       map.addLayer({
         id: "province-glow-middle",
@@ -719,14 +1230,14 @@
         layout: { "line-join": "round", "line-cap": "round", "visibility": provinceVis },
         paint: {
           "line-color": getActiveProvinceColor(currentFilterType),
-          "line-width": 7.5,
-          "line-blur": 3.0,
-          "line-opacity": isDark ? 0.85 : 0.75,
+          "line-width": PROVINCE_GLOW_STYLE.middleWidth,
+          "line-blur": PROVINCE_GLOW_STYLE.middleBlur,
+          "line-opacity": activeTrackId ? 0 : (isDark ? PROVINCE_GLOW_STYLE.middleOpacityDark : PROVINCE_GLOW_STYLE.middleOpacityLight),
         },
       });
     }
 
-    // 0.8 【魔兽极光结界 3 - 内层极细电光芯线】高亮白绿能量核心线
+    // 0.8 【魔兽极光结界 3 - 内层极细电光芯线】柔和核心边界
     if (!map.getLayer("province-glow-core")) {
       map.addLayer({
         id: "province-glow-core",
@@ -736,8 +1247,8 @@
         layout: { "line-join": "round", "line-cap": "round", "visibility": provinceVis },
         paint: {
           "line-color": "#f0fdf4",
-          "line-width": 1.8,
-          "line-opacity": 0.95,
+          "line-width": PROVINCE_GLOW_STYLE.coreWidth,
+          "line-opacity": activeTrackId ? 0 : PROVINCE_GLOW_STYLE.coreOpacity,
         },
       });
     }
@@ -783,6 +1294,107 @@
             "line-color": activeTrackId ? "#475569" : ["get", "color"],
           "line-width": activeTrackId ? 1.5 : 2.5,
             "line-opacity": activeTrackId ? 0.2 : 0.85,
+        },
+      });
+    }
+
+    // 1.5 全局宏观预览星图信标与数字聚合簇 (Zoom-Driven LOD，解决缩小时轨迹像素坍缩不可见)
+    const trackVis = overlayConfig.tracks ? "visible" : "none";
+    if (!map.getSource("track-anchors")) {
+      map.addSource("track-anchors", {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] },
+        cluster: true,
+        clusterMaxZoom: 11,
+        clusterRadius: 46,
+        clusterProperties: {
+          total_dist: ["+", ["get", "distance_km"]],
+        },
+      });
+    }
+
+    if (!map.getLayer("track-anchor-glow")) {
+      map.addLayer({
+        id: "track-anchor-glow",
+        type: "circle",
+        source: "track-anchors",
+        filter: ["!", ["has", "point_count"]],
+        layout: { "visibility": trackVis },
+        paint: {
+          "circle-color": ["get", "color"],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 10, 6, 13, 10, 9, 12.5, 4],
+          "circle-blur": 0.85,
+          "circle-opacity": activeTrackId ? 0 : getAnchorGlowOpacityExpr(),
+        },
+      });
+    }
+
+    if (!map.getLayer("track-anchor-core")) {
+      map.addLayer({
+        id: "track-anchor-core",
+        type: "circle",
+        source: "track-anchors",
+        filter: ["!", ["has", "point_count"]],
+        layout: { "visibility": trackVis },
+        paint: {
+          "circle-color": ["get", "color"],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4.2, 6, 5.2, 10, 4.2, 12.5, 2.2],
+          "circle-stroke-width": 1.5,
+          "circle-stroke-color": "#f8fafc",
+          "circle-stroke-opacity": activeTrackId ? 0 : getAnchorCoreOpacityExpr(),
+          "circle-opacity": activeTrackId ? 0 : getAnchorCoreOpacityExpr(),
+        },
+      });
+    }
+
+    if (!map.getLayer("track-cluster-glow")) {
+      map.addLayer({
+        id: "track-cluster-glow",
+        type: "circle",
+        source: "track-anchors",
+        filter: ["has", "point_count"],
+        layout: { "visibility": trackVis },
+        paint: {
+          "circle-color": getClusterColorExpr(currentFilterType),
+          "circle-radius": ["step", ["get", "point_count"], 20, 5, 24, 20, 28, 100, 32],
+          "circle-blur": 0.75,
+          "circle-opacity": activeTrackId ? 0 : 0.45,
+        },
+      });
+    }
+
+    if (!map.getLayer("track-cluster-circle")) {
+      map.addLayer({
+        id: "track-cluster-circle",
+        type: "circle",
+        source: "track-anchors",
+        filter: ["has", "point_count"],
+        layout: { "visibility": trackVis },
+        paint: {
+          "circle-color": "rgba(11, 19, 34, 0.88)",
+          "circle-radius": ["step", ["get", "point_count"], 13, 5, 16, 20, 19, 100, 22],
+          "circle-stroke-width": 2.2,
+          "circle-stroke-color": getClusterColorExpr(currentFilterType),
+          "circle-stroke-opacity": activeTrackId ? 0 : 0.96,
+          "circle-opacity": activeTrackId ? 0 : 0.92,
+        },
+      });
+    }
+
+    if (!map.getLayer("track-cluster-count")) {
+      map.addLayer({
+        id: "track-cluster-count",
+        type: "symbol",
+        source: "track-anchors",
+        filter: ["has", "point_count"],
+        layout: {
+          "icon-image": ["concat", "cluster-count-", ["to-string", ["get", "point_count_abbreviated"]]],
+          "icon-allow-overlap": true,
+          "icon-ignore-placement": true,
+          "visibility": trackVis,
+        },
+        paint: {
+          "icon-opacity": activeTrackId ? 0 : 1,
         },
       });
     }
@@ -900,13 +1512,22 @@
   function applyOverlayVisibility() {
     if (!map || !mapLayersReady) return;
 
-    // 1. 轨迹底网显隐
+    // 1. 轨迹底网及星图信标显隐
     const trackVis = overlayConfig.tracks ? "visible" : "none";
     if (map.getLayer("all-tracks-glow")) {
       map.setLayoutProperty("all-tracks-glow", "visibility", trackVis);
     }
     if (map.getLayer("all-tracks-core")) {
       map.setLayoutProperty("all-tracks-core", "visibility", trackVis);
+    }
+    ANCHOR_LAYER_IDS.forEach((layerId) => {
+      if (map.getLayer(layerId)) {
+        map.setLayoutProperty(layerId, "visibility", trackVis);
+      }
+    });
+    if (!overlayConfig.tracks) {
+      hideAnchorHoverPopup();
+      hideClusterPickerPopup();
     }
 
     // 2. 照片图钉显隐
@@ -938,9 +1559,11 @@
     const provinceVis = overlayConfig.provinces ? "visible" : "none";
     [
       "world-land-fog-shadow",
+      "world-land-fog-seam",
       "world-land-fog",
       "world-land-fog-cloud",
       "world-land-fog-casing",
+      "province-unexplored-seam",
       "province-unexplored-fill",
       "province-unexplored-cloud",
       "province-base-line",
@@ -953,6 +1576,8 @@
         map.setLayoutProperty(layerId, "visibility", provinceVis);
       }
     });
+
+    syncWorkspaceCockpitTheme();
 
     // 5. 同步世界宏观大洲与主要国家注记显隐
     updateWorldLabelsVisibility();
@@ -1110,43 +1735,48 @@
       ? ["!", highlightFilter]
       : ["!=", ["get", "short_name"], "__none__"];
 
-    // 2. 更新全国未探索省份战争迷雾底色面 (实体深黑夜幕，绝对零漏光)
+    // 2. 更新全国未探索省份闭缝描边与战争迷雾底色面
+    if (map.getLayer("province-unexplored-seam")) {
+      map.setFilter("province-unexplored-seam", unexploredFilter);
+      map.setPaintProperty("province-unexplored-seam", "line-opacity", activeTrackId ? 0 : 0.92);
+    }
     if (map.getLayer("province-unexplored-fill")) {
       map.setFilter("province-unexplored-fill", unexploredFilter);
-      map.setPaintProperty("province-unexplored-fill", "fill-opacity", activeTrackId ? 0 : 0.98);
+      map.setPaintProperty("province-unexplored-fill", "fill-opacity", activeTrackId ? 0 : 0.90);
     }
 
     // 2.1 更新全国未探索省份卷云纹理层
     if (map.getLayer("province-unexplored-cloud")) {
       map.setFilter("province-unexplored-cloud", unexploredFilter);
-      map.setPaintProperty("province-unexplored-cloud", "fill-opacity", activeTrackId ? 0 : 0.70);
+      map.setPaintProperty("province-unexplored-cloud", "fill-opacity", activeTrackId ? 0 : 0.48);
     }
 
-    // 3. 更新方案 A：已解锁省份暗黑石板微光调 (Dark Slate Noir，#0b1322，0.52 压暗白底街道并凸显轨迹)
+    // 3. 更新已解锁省份通透微光调
+    const unlockedFillPaint = getUnlockedProvinceFillPaint(currentFilterType);
     if (map.getLayer("province-highlight-fill")) {
       map.setFilter("province-highlight-fill", highlightFilter);
-      map.setPaintProperty("province-highlight-fill", "fill-color", "#0b1322");
-      map.setPaintProperty("province-highlight-fill", "fill-opacity", activeTrackId ? 0 : 0.52);
+      map.setPaintProperty("province-highlight-fill", "fill-color", unlockedFillPaint.color);
+      map.setPaintProperty("province-highlight-fill", "fill-opacity", activeTrackId ? 0 : unlockedFillPaint.opacity);
     }
 
-    // 4. 【魔兽极光结界 1 - 外层大漫射晕染】更新光晕颜色
+    // 4. 【魔兽极光结界 1 - 外层大漫射晕染】更新光晕颜色（收敛亮度）
     if (map.getLayer("province-glow-outer")) {
       map.setFilter("province-glow-outer", highlightFilter);
       map.setPaintProperty("province-glow-outer", "line-color", color);
-      map.setPaintProperty("province-glow-outer", "line-opacity", activeTrackId ? 0 : (isDark ? 0.55 : 0.45));
+      map.setPaintProperty("province-glow-outer", "line-opacity", activeTrackId ? 0 : (isDark ? PROVINCE_GLOW_STYLE.outerOpacityDark : PROVINCE_GLOW_STYLE.outerOpacityLight));
     }
 
-    // 5. 【魔兽极光结界 2 - 中层高光辉光】更新发光带
+    // 5. 【魔兽极光结界 2 - 中层高光辉光】更新发光带（收敛亮度）
     if (map.getLayer("province-glow-middle")) {
       map.setFilter("province-glow-middle", highlightFilter);
       map.setPaintProperty("province-glow-middle", "line-color", color);
-      map.setPaintProperty("province-glow-middle", "line-opacity", activeTrackId ? 0 : (isDark ? 0.85 : 0.75));
+      map.setPaintProperty("province-glow-middle", "line-opacity", activeTrackId ? 0 : (isDark ? PROVINCE_GLOW_STYLE.middleOpacityDark : PROVINCE_GLOW_STYLE.middleOpacityLight));
     }
 
-    // 6. 【魔兽极光结界 3 - 内层极细电光芯线】更新核心线
+    // 6. 【魔兽极光结界 3 - 内层极细电光芯线】更新核心线（收敛亮度）
     if (map.getLayer("province-glow-core")) {
       map.setFilter("province-glow-core", highlightFilter);
-      map.setPaintProperty("province-glow-core", "line-opacity", activeTrackId ? 0 : 0.95);
+      map.setPaintProperty("province-glow-core", "line-opacity", activeTrackId ? 0 : PROVINCE_GLOW_STYLE.coreOpacity);
     }
   }
 
@@ -1516,10 +2146,214 @@
     }
   }
 
+  function buildTrackAnchorsGeoJSON(tracks) {
+    const features = [];
+    (tracks || []).forEach((t) => {
+      if (t.has_track === false) return;
+      let coord = null;
+      if (
+        Array.isArray(t.bbox) &&
+        t.bbox.length >= 4 &&
+        (t.bbox[0] !== 0 || t.bbox[1] !== 0 || t.bbox[2] !== 0 || t.bbox[3] !== 0)
+      ) {
+        const lon = (Number(t.bbox[0]) + Number(t.bbox[2])) / 2;
+        const lat = (Number(t.bbox[1]) + Number(t.bbox[3])) / 2;
+        if (Number.isFinite(lon) && Number.isFinite(lat)) {
+          coord = [lon, lat];
+        }
+      }
+      if (
+        !coord &&
+        Array.isArray(t.start_coord) &&
+        t.start_coord.length >= 2 &&
+        (t.start_coord[0] !== 0 || t.start_coord[1] !== 0)
+      ) {
+        const lon = Number(t.start_coord[0]);
+        const lat = Number(t.start_coord[1]);
+        if (Number.isFinite(lon) && Number.isFinite(lat)) {
+          coord = [lon, lat];
+        }
+      }
+      if (!coord) return;
+
+      features.push({
+        type: "Feature",
+        geometry: {
+          type: "Point",
+          coordinates: coord,
+        },
+        properties: {
+          id: t.id,
+          title: t.title || "",
+          type: t.type || "hiking",
+          color: activityColors[t.type] || "#94a3b8",
+          distance_km: Number(t.distance_km) || 0,
+          elevation_gain_m: Number(t.elevation_gain_m) || 0,
+          city: t.city || "",
+          province: t.province || "",
+          date: t.start_time ? String(t.start_time).slice(0, 10) : "",
+          avg_hr: Number(t.avg_hr) || 0,
+        },
+      });
+    });
+    return { type: "FeatureCollection", features };
+  }
+
+  function showAnchorHoverPopup(coords, html) {
+    if (!map || !coords) return;
+    if (!anchorHoverPopup) {
+      anchorHoverPopup = new maplibregl.Popup({
+        className: "track-anchor-popup",
+        closeButton: false,
+        closeOnClick: false,
+        offset: 14,
+        maxWidth: "260px",
+      });
+    }
+    anchorHoverPopup.setLngLat(coords).setHTML(html);
+    if (!anchorHoverPopup.isOpen()) {
+      anchorHoverPopup.addTo(map);
+    }
+  }
+
+  function summarizeClusterRegion(leaves) {
+    const counts = {};
+    (leaves || []).forEach((leaf) => {
+      const p = leaf.properties || {};
+      const label = p.city || normalizeProvince(p.province) || "";
+      if (label) {
+        counts[label] = (counts[label] || 0) + 1;
+      }
+    });
+    let best = "";
+    let max = 0;
+    Object.keys(counts).forEach((k) => {
+      if (counts[k] > max) {
+        max = counts[k];
+        best = k;
+      }
+    });
+    return best;
+  }
+
+  function renderClusterHoverHtml(pointCount, totalDist, regionLabel, sampleNames) {
+    const typeLabel = currentFilterType !== "all" ? (activityLabels[currentFilterType] || "足迹") : "足迹";
+    const accent = currentFilterType !== "all" && activityColors[currentFilterType] ? activityColors[currentFilterType] : "#38bdf8";
+    const prefix = regionLabel ? `${escapeHtml(regionLabel)} · ` : "";
+    const samplesText =
+      sampleNames && sampleNames.length > 0
+        ? `含 ${sampleNames.map((n) => escapeHtml(n)).join("、")}${pointCount > sampleNames.length ? " 等" : ""}`
+        : "点击缩放展开或选择具体轨迹";
+
+    return `
+      <div class="anchor-tip-head">
+        <span class="anchor-tip-dot" style="background:${accent}"></span>
+        <span class="anchor-tip-title">${prefix}${pointCount} 条${escapeHtml(typeLabel)}</span>
+      </div>
+      <div class="anchor-tip-meta">累计 ${Number(totalDist || 0).toFixed(1)} km</div>
+      <div class="anchor-tip-sub">${samplesText}</div>
+    `;
+  }
+
+  function renderSingleAnchorHoverHtml(props) {
+    const color = props.color || "#00d2ff";
+    const typeLabel = activityLabels[props.type] || "轨迹";
+    const dist = Number(props.distance_km || 0).toFixed(2);
+    const place = props.city || normalizeProvince(props.province) || "";
+    const metaParts = [`${dist} km`];
+    if (props.elevation_gain_m > 0) metaParts.push(`+${Math.round(props.elevation_gain_m)} m`);
+    if (props.avg_hr > 0) metaParts.push(`${Math.round(props.avg_hr)} bpm`);
+    const subParts = [place, props.date, typeLabel].filter(Boolean);
+
+    return `
+      <div class="anchor-tip-head">
+        <span class="anchor-tip-dot" style="background:${color}"></span>
+        <span class="anchor-tip-title">${escapeHtml(props.title || typeLabel)}</span>
+      </div>
+      <div class="anchor-tip-meta">${metaParts.join(" · ")}</div>
+      <div class="anchor-tip-sub">${escapeHtml(subParts.join(" · "))}</div>
+    `;
+  }
+
+  function openClusterPickerPopup(coords, leaves, totalCount) {
+    if (!map || !coords || !leaves || leaves.length === 0) return;
+    hideClusterPickerPopup();
+
+    const sorted = leaves.slice().sort((a, b) => {
+      const da = (a.properties && a.properties.date) || "";
+      const db = (b.properties && b.properties.date) || "";
+      return db.localeCompare(da);
+    });
+
+    const regionLabel = summarizeClusterRegion(sorted);
+    const titlePrefix = regionLabel ? `${escapeHtml(regionLabel)} · ` : "";
+    const overflowNote =
+      totalCount > sorted.length
+        ? `<div class="cluster-picker-footnote">已显示前 ${sorted.length} 条，完整 ${totalCount} 条可在左侧列表筛选查看</div>`
+        : "";
+
+    const itemsHtml = sorted
+      .map((leaf) => {
+        const p = leaf.properties || {};
+        const color = p.color || "#38bdf8";
+        const dist = Number(p.distance_km || 0).toFixed(2);
+        const hrText = p.avg_hr > 0 ? ` · ${Math.round(p.avg_hr)} bpm` : "";
+        const dateText = p.date ? `${escapeHtml(p.date)}` : "";
+        return `
+          <button type="button" class="cluster-picker-item" data-track-id="${escapeHtml(p.id || "")}">
+            <span class="cluster-picker-dot" style="background:${color}"></span>
+            <span class="cluster-picker-info">
+              <span class="cluster-picker-name">${escapeHtml(p.title || activityLabels[p.type] || "轨迹")}</span>
+              <span class="cluster-picker-sub">${dist} km${hrText}${dateText ? ` · ${dateText}` : ""}</span>
+            </span>
+          </button>
+        `;
+      })
+      .join("");
+
+    const container = document.createElement("div");
+    container.className = "cluster-picker-wrap";
+    container.innerHTML = `
+      <div class="cluster-picker-header">
+        <span class="cluster-picker-title">${titlePrefix}共 ${totalCount} 条重叠足迹</span>
+        <button type="button" class="cluster-picker-close" aria-label="关闭">&times;</button>
+      </div>
+      <div class="cluster-picker-list">${itemsHtml}</div>
+      ${overflowNote}
+    `;
+
+    const closeBtn = container.querySelector(".cluster-picker-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        hideClusterPickerPopup();
+      });
+    }
+    container.querySelectorAll(".cluster-picker-item").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const tid = btn.getAttribute("data-track-id");
+        hideClusterPickerPopup();
+        if (tid) selectTrack(tid);
+      });
+    });
+
+    clusterPickerPopup = new maplibregl.Popup({
+      className: "cluster-picker-popup",
+      closeButton: false,
+      closeOnClick: false,
+      offset: 16,
+      maxWidth: "280px",
+    })
+      .setLngLat(coords)
+      .setDOMContent(container)
+      .addTo(map);
+  }
+
   // 标记是否有待执行的地图渲染（在 overviewGeoJSON 尚未加载完成时排队）
   let pendingMapRender = false;
 
-  function renderMapTracks() {
+  function renderMapTracks(options = {}) {
     if (!map || !mapLayersReady) return;
     if (!overviewGeoJSON) {
       // overview 数据尚未加载完成，标记待渲染，等数据到达后自动触发
@@ -1553,9 +2387,23 @@
       features: filteredFeatures,
     });
 
+    const anchorSource = map.getSource("track-anchors");
+    if (anchorSource) {
+      anchorSource.setData(buildTrackAnchorsGeoJSON(filteredTracks));
+    }
+    const clusterColorExpr = getClusterColorExpr(currentFilterType);
+    if (map.getLayer("track-cluster-glow")) {
+      map.setPaintProperty("track-cluster-glow", "circle-color", clusterColorExpr);
+    }
+    if (map.getLayer("track-cluster-circle")) {
+      map.setPaintProperty("track-cluster-circle", "circle-stroke-color", clusterColorExpr);
+    }
+    hideAnchorHoverPopup();
+    hideClusterPickerPopup();
+
     updateHighlightedProvinces();
 
-    if (!activeTrackId) {
+    if (!activeTrackId && !options.skipCameraFit) {
       if (currentFilterType === "all" && !searchQuery) {
         fitWorldView(true);
       } else if (filteredTracks.length > 0) {
@@ -1596,14 +2444,38 @@
     try {
       const isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       if (isFocused) {
+        hideAnchorHoverPopup();
+        hideClusterPickerPopup();
+
         map.setPaintProperty("all-tracks-core", "line-opacity", 0.15);
         map.setPaintProperty("all-tracks-core", "line-width", 1.5);
         map.setPaintProperty("all-tracks-core", "line-color", "#475569");
         map.setPaintProperty("all-tracks-glow", "line-opacity", 0);
 
+        if (map.getLayer("track-anchor-glow")) {
+          map.setPaintProperty("track-anchor-glow", "circle-opacity", 0);
+        }
+        if (map.getLayer("track-anchor-core")) {
+          map.setPaintProperty("track-anchor-core", "circle-opacity", 0);
+          map.setPaintProperty("track-anchor-core", "circle-stroke-opacity", 0);
+        }
+        if (map.getLayer("track-cluster-glow")) {
+          map.setPaintProperty("track-cluster-glow", "circle-opacity", 0);
+        }
+        if (map.getLayer("track-cluster-circle")) {
+          map.setPaintProperty("track-cluster-circle", "circle-opacity", 0);
+          map.setPaintProperty("track-cluster-circle", "circle-stroke-opacity", 0);
+        }
+        if (map.getLayer("track-cluster-count")) {
+          map.setPaintProperty("track-cluster-count", "icon-opacity", 0);
+        }
+
         // 聚焦单轨详情：平滑淡化陆地战争迷雾与暗黑石板微光，完整呈现真实地形与等高线/街道/卫星影像原貌
         if (map.getLayer("world-land-fog-shadow")) {
           map.setPaintProperty("world-land-fog-shadow", "line-opacity", 0);
+        }
+        if (map.getLayer("world-land-fog-seam")) {
+          map.setPaintProperty("world-land-fog-seam", "line-opacity", 0);
         }
         if (map.getLayer("world-land-fog")) {
           map.setPaintProperty("world-land-fog", "fill-opacity", 0);
@@ -1613,6 +2485,9 @@
         }
         if (map.getLayer("world-land-fog-casing")) {
           map.setPaintProperty("world-land-fog-casing", "line-opacity", 0);
+        }
+        if (map.getLayer("province-unexplored-seam")) {
+          map.setPaintProperty("province-unexplored-seam", "line-opacity", 0);
         }
         if (map.getLayer("province-unexplored-fill")) {
           map.setPaintProperty("province-unexplored-fill", "fill-opacity", 0);
@@ -1638,42 +2513,69 @@
         map.setPaintProperty("all-tracks-core", "line-color", ["get", "color"]);
         map.setPaintProperty("all-tracks-glow", "line-opacity", 0.4);
 
-        // 退出聚焦恢复全景：平滑恢复陆地卷云迷雾与暗黑石板微光遮罩，凸显全景轨迹线
+        if (map.getLayer("track-anchor-glow")) {
+          map.setPaintProperty("track-anchor-glow", "circle-opacity", getAnchorGlowOpacityExpr());
+        }
+        if (map.getLayer("track-anchor-core")) {
+          map.setPaintProperty("track-anchor-core", "circle-opacity", getAnchorCoreOpacityExpr());
+          map.setPaintProperty("track-anchor-core", "circle-stroke-opacity", getAnchorCoreOpacityExpr());
+        }
+        if (map.getLayer("track-cluster-glow")) {
+          map.setPaintProperty("track-cluster-glow", "circle-opacity", 0.45);
+        }
+        if (map.getLayer("track-cluster-circle")) {
+          map.setPaintProperty("track-cluster-circle", "circle-opacity", 0.92);
+          map.setPaintProperty("track-cluster-circle", "circle-stroke-opacity", 0.96);
+        }
+        if (map.getLayer("track-cluster-count")) {
+          map.setPaintProperty("track-cluster-count", "icon-opacity", 1);
+        }
+
+        // 退出聚焦恢复全景：平滑恢复深空迷雾与通透微光遮罩
         const provVisible = overlayConfig.provinces;
+        const unlockedFillPaint = getUnlockedProvinceFillPaint(currentFilterType);
         if (map.getLayer("world-land-fog-shadow")) {
-          map.setPaintProperty("world-land-fog-shadow", "line-opacity", provVisible ? 0.65 : 0);
+          map.setPaintProperty("world-land-fog-shadow", "line-opacity", provVisible ? 0.55 : 0);
+        }
+        if (map.getLayer("world-land-fog-seam")) {
+          map.setPaintProperty("world-land-fog-seam", "line-opacity", provVisible ? 0.92 : 0);
         }
         if (map.getLayer("world-land-fog")) {
-          map.setPaintProperty("world-land-fog", "fill-opacity", provVisible ? 0.98 : 0);
+          map.setPaintProperty("world-land-fog", "fill-opacity", provVisible ? 0.90 : 0);
         }
         if (map.getLayer("world-land-fog-cloud")) {
-          map.setPaintProperty("world-land-fog-cloud", "fill-opacity", provVisible ? 0.95 : 0);
+          map.setPaintProperty("world-land-fog-cloud", "fill-opacity", provVisible ? 0.48 : 0);
         }
         if (map.getLayer("world-land-fog-casing")) {
-          map.setPaintProperty("world-land-fog-casing", "line-opacity", provVisible ? (isDark ? 0.75 : 0.65) : 0);
+          map.setPaintProperty("world-land-fog-casing", "line-opacity", provVisible ? 1 : 0);
+        }
+        if (map.getLayer("province-unexplored-seam")) {
+          map.setPaintProperty("province-unexplored-seam", "line-opacity", provVisible ? 0.92 : 0);
         }
         if (map.getLayer("province-unexplored-fill")) {
-          map.setPaintProperty("province-unexplored-fill", "fill-opacity", provVisible ? 0.98 : 0);
+          map.setPaintProperty("province-unexplored-fill", "fill-opacity", provVisible ? 0.90 : 0);
         }
         if (map.getLayer("province-unexplored-cloud")) {
-          map.setPaintProperty("province-unexplored-cloud", "fill-opacity", provVisible ? 0.95 : 0);
+          map.setPaintProperty("province-unexplored-cloud", "fill-opacity", provVisible ? 0.48 : 0);
         }
         if (map.getLayer("province-highlight-fill")) {
-          map.setPaintProperty("province-highlight-fill", "fill-opacity", provVisible ? 0.52 : 0);
+          map.setPaintProperty("province-highlight-fill", "fill-color", unlockedFillPaint.color);
+          map.setPaintProperty("province-highlight-fill", "fill-opacity", provVisible ? unlockedFillPaint.opacity : 0);
         }
         if (map.getLayer("province-glow-outer")) {
-          map.setPaintProperty("province-glow-outer", "line-opacity", provVisible ? (isDark ? 0.55 : 0.45) : 0);
+          map.setPaintProperty("province-glow-outer", "line-opacity", provVisible ? (isDark ? PROVINCE_GLOW_STYLE.outerOpacityDark : PROVINCE_GLOW_STYLE.outerOpacityLight) : 0);
         }
         if (map.getLayer("province-glow-middle")) {
-          map.setPaintProperty("province-glow-middle", "line-opacity", provVisible ? (isDark ? 0.85 : 0.75) : 0);
+          map.setPaintProperty("province-glow-middle", "line-opacity", provVisible ? (isDark ? PROVINCE_GLOW_STYLE.middleOpacityDark : PROVINCE_GLOW_STYLE.middleOpacityLight) : 0);
         }
         if (map.getLayer("province-glow-core")) {
-          map.setPaintProperty("province-glow-core", "line-opacity", provVisible ? 0.95 : 0);
+          map.setPaintProperty("province-glow-core", "line-opacity", provVisible ? PROVINCE_GLOW_STYLE.coreOpacity : 0);
         }
       }
 
-      // 同步大洲与国家宏观注记的显隐（单轨聚焦时平滑淡出，退出恢复）
+      // 同步大洲与国家宏观注记及航电暗黑 HUD 主题
       updateWorldLabelsVisibility();
+      syncWorkspaceCockpitTheme();
     } catch (_) {}
   }
 
@@ -1684,6 +2586,7 @@
       // 保护隐私或无轨迹记录，不允许进入轨迹详情
       return;
     }
+    hideDetailBasemapTip();
     activeTrackId = id;
 
     document.querySelectorAll(".track-card").forEach((card) => {
@@ -1725,9 +2628,19 @@
       // 防止在 fetch 期间用户已切换到其他轨迹或取消选择
       if (activeTrackId !== id) return;
       activeTrackDetail = detail;
+
+      // 若之前曾临时切换过底图，切到不匹配该临时底图的新轨迹时自动复原全局底图
+      if (isTemporaryDetailTheme) {
+        const nextRec = detailBasemapRecommendations[detail.type];
+        if (!nextRec || nextRec.theme !== currentTheme) {
+          restoreBaseThemeIfNeeded(true);
+        }
+      }
+
       renderSelectedTrackOnMap(detail);
       applyFocusDimming(true);
       showProfileHUD(detail);
+      updateDetailBasemapTip(detail);
     } catch (err) {
       console.error("Failed to load track detail:", err);
       // fetch 失败时恢复状态，不留下空白地图
@@ -1747,8 +2660,12 @@
     }
   }
 
-  function resetTrackSelection() {
-    if (!activeTrackId) return;
+  function resetTrackSelection(options = {}) {
+    hideDetailBasemapTip();
+    if (!activeTrackId) {
+      restoreBaseThemeIfNeeded(options.preserveCameraOnRestore !== false);
+      return;
+    }
     activeTrackId = null;
     activeTrackDetail = null;
       pendingSelectedTrackDetail = null;
@@ -1782,9 +2699,12 @@
       photoStrip.classList.remove("visible");
     }
 
-    applyFocusDimming(false);
-    if (currentFilterType === "all" && !searchQuery) {
-      fitWorldView(true);
+    const restored = restoreBaseThemeIfNeeded(options.preserveCameraOnRestore !== false);
+    if (!restored) {
+      applyFocusDimming(false);
+      if (currentFilterType === "all" && !searchQuery) {
+        fitWorldView(true);
+      }
     }
   }
 
@@ -2313,10 +3233,36 @@
 
     document.querySelectorAll(".theme-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        switchTheme(btn.dataset.theme, true);
+        switchTheme(btn.dataset.theme, true, true);
         if (basemapDropdown) basemapDropdown.style.display = "none";
       });
     });
+
+    // 1.5 单轨详情底图推荐 Tip 胶囊操作
+    const btnBasemapTipAction = document.getElementById("btn_basemap_tip_action");
+    const btnBasemapTipClose = document.getElementById("btn_basemap_tip_close");
+    if (btnBasemapTipAction) {
+      btnBasemapTipAction.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!currentTipTargetTheme) return;
+        if (isTemporaryDetailTheme && currentTipTargetTheme === baseTheme) {
+          isTemporaryDetailTheme = false;
+          switchTheme(baseTheme, false, true, { temporary: true });
+        } else {
+          isTemporaryDetailTheme = true;
+          switchTheme(currentTipTargetTheme, false, true, { temporary: true });
+        }
+        if (activeTrackDetail) {
+          updateDetailBasemapTip(activeTrackDetail);
+        }
+      });
+    }
+    if (btnBasemapTipClose) {
+      btnBasemapTipClose.addEventListener("click", (e) => {
+        e.stopPropagation();
+        hideDetailBasemapTip();
+      });
+    }
 
     // 2. 图层显隐下拉菜单
     const btnToggleOverlays = document.getElementById("btn_toggle_overlays");
@@ -2359,7 +3305,9 @@
     if (btnResetWorldView) {
       btnResetWorldView.addEventListener("click", () => {
         if (activeTrackId) {
-          resetTrackSelection();
+          resetTrackSelection({ preserveCameraOnRestore: false });
+        } else {
+          restoreBaseThemeIfNeeded(false);
         }
         fitWorldView(true);
       });
@@ -2459,17 +3407,9 @@
         if (searchInput) searchInput.value = "";
         if (searchClearBtn) searchClearBtn.style.display = "none";
 
-        // 取消当前选中的轨迹详情，恢复全景底网
-        resetTrackSelection();
-
-        // 根据运动场景智能建议底图（仅当推荐底图具备有效凭据时智能联动）
-        const suggestedTheme = activitySuggestedTheme[currentFilterType];
-        if (suggestedTheme && suggestedTheme !== currentTheme) {
-          const style = window.MapSourceRegistry ? window.MapSourceRegistry.getStyle(suggestedTheme) : null;
-          if (style && window.MapSourceRegistry.hasValidAuth(style)) {
-            switchTheme(suggestedTheme, false);
-          }
-        }
+        // 取消当前选中的轨迹详情并自动恢复全局底图，保持所有分类 Tab 全景底图视觉统一
+        resetTrackSelection({ preserveCameraOnRestore: false });
+        restoreBaseThemeIfNeeded(false);
 
         updateHUDStats(currentFilterType);
         renderQuickFilterChips();
@@ -2915,7 +3855,12 @@
 
   function escapeHtml(str) {
     if (!str) return "";
-    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   document.addEventListener("DOMContentLoaded", init);
