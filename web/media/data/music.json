@@ -1,6 +1,18 @@
 [
   {
     "item": {
+      "uuid": "7XG16bUdDNgT7Ko2pSk8iC",
+      "title": "死亡搁浅 游戏歌曲",
+      "cover_image_url": "https://neodb.social/m/item/music/2025/06/22/56a99176-db9f-40dd-ae9e-b0f82a388e99.jpg",
+      "category": "music",
+      "url": "/album/7XG16bUdDNgT7Ko2pSk8iC",
+      "rating": 9.1,
+      "release_date": "2020-01-31"
+    },
+    "created_time": "2026-12-13T15:20:24.705Z"
+  },
+  {
+    "item": {
       "uuid": "69fJhjT1ZGE8aHyM8zqWC2",
       "title": "Young/Old/Everything.In.Between",
       "cover_image_url": "https://neodb.social/m/item/apple_music/2026/12/12/cfb4d493-3409-43ee-b460-5f2f0256bd66.jpg",
@@ -567,7 +579,7 @@
       "cover_image_url": "https://neodb.social/m/album/2021/09/15e839fc62-928e-44bf-acf0-4f23bf1f69f2.jpg",
       "category": "music",
       "url": "/album/1eTh7nf9iNVgR6ZuUQgidq",
-      "rating": 9.2,
+      "rating": 9.1,
       "release_date": "2000-10-02"
     },
     "created_time": "2026-07-27T07:02:37.018Z"
