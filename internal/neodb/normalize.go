@@ -1,9 +1,56 @@
 package neodb
 
 import (
-	"fmt"
 	"strings"
+	"time"
+
+	neodbsdk "github.com/vincentchyu/neodb-go"
 )
+
+func convertShelfRecords(src []neodbsdk.ShelfRecord) []Record {
+	if len(src) == 0 {
+		return []Record{}
+	}
+	records := make([]Record, 0, len(src))
+	for _, r := range src {
+		var rating float64
+		if r.Item.Rating != nil {
+			rating = *r.Item.Rating
+		}
+		var comment string
+		if r.CommentText != nil {
+			comment = *r.CommentText
+		}
+		var grade int
+		if r.RatingGrade != nil {
+			grade = *r.RatingGrade
+		}
+		var created string
+		if !r.CreatedTime.IsZero() {
+			created = r.CreatedTime.UTC().Format(time.RFC3339)
+		}
+
+		records = append(records, Record{
+			Item: Item{
+				UUID:           r.Item.UUID,
+				Title:          r.Item.Title,
+				LocalizedTitle: r.Item.LocalizedTitle,
+				Cover:          r.Item.CoverImageURL,
+				Category:       r.Item.Category,
+				Brief:          r.Item.Brief,
+				URL:            r.Item.URL,
+				Rating:         rating,
+			},
+			CreatedTime: created,
+			CommentText: comment,
+			RatingGrade: grade,
+			ShelfType:   r.ShelfType,
+			Visibility:  r.Visibility,
+			PostID:      r.PostID,
+		})
+	}
+	return normalizeRecords(records)
+}
 
 func normalizeRecords(records []Record) []Record {
 	if records == nil {
@@ -11,7 +58,10 @@ func normalizeRecords(records []Record) []Record {
 	}
 	for i := range records {
 		records[i].Item.URL = normalizeURL(records[i].Item.URL)
-		records[i].Item.Title = normalizeTitle(records[i].Item.Title, records[i].Item.LocalizedTitle)
+		records[i].Item.Title = neodbsdk.PickLocalizedText(
+			records[i].Item.Title,
+			records[i].Item.LocalizedTitle,
+		)
 		records[i].Item.LocalizedTitle = nil
 	}
 	return records
@@ -28,72 +78,4 @@ func normalizeURL(url string) string {
 		return url
 	}
 	return "/" + url
-}
-func normalizeTitle(title string, localizedTitles []LocalizedTitle) string {
-	/*
-							{
-		                        "lang": "zh-tw",
-		                        "text": "天譴"
-		                    },
-		                    {
-		                        "lang": "zh-cn",
-		                        "text": "阿基尔，上帝的愤怒"
-		                    },
-		                    {
-		                        "lang": "zh",
-		                        "text": "阿基尔，上帝的愤怒"
-		                    },
-		                    {
-		                        "lang": "zh-hk",
-		                        "text": "天譴"
-		                    },
-		                    {
-		                        "lang": "zh-hans",
-		                        "text": "阿基尔，上帝的愤怒"
-		                    },
-		                    {
-		                        "lang": "zh-hant",
-		                        "text": "天譴"
-		                    },
-	*/
-	var (
-		langPriorityList = []string{
-			"zh-cn",
-			"zh-hans",
-			"zh",
-			"zh-hant",
-			"zh-tw",
-			"zh-hk",
-		}
-	)
-
-	if len(localizedTitles) == 0 {
-		return title
-	}
-	m := make(map[string]string, len(localizedTitles))
-	for _, localizedTitle := range localizedTitles {
-		m[localizedTitle.Lang] = localizedTitle.Text
-	}
-	for _, p := range langPriorityList {
-		if text, ok := m[p]; ok {
-			return text
-		}
-	}
-	return title
-}
-
-func (d itemDetail) releaseDate() string {
-	if d.ReleaseDate != "" {
-		return d.ReleaseDate
-	}
-	if d.Year > 0 {
-		return fmt.Sprintf("%04d", d.Year)
-	}
-	if d.PubYear > 0 && d.PubMonth > 0 {
-		return fmt.Sprintf("%04d-%02d", d.PubYear, d.PubMonth)
-	}
-	if d.PubYear > 0 {
-		return fmt.Sprintf("%04d", d.PubYear)
-	}
-	return ""
 }

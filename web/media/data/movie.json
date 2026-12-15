@@ -2,27 +2,29 @@
   {
     "item": {
       "uuid": "7lDObOaE2TR0WL8281RpFG",
-      "title": "登峰传奇：丹增·诺尔盖",
+      "title": "登峰传奇：丹增诺盖",
       "cover_image_url": "https://neodb.social/m/item/doubanmovie/2026/09/04/3ab25769-1d58-489e-88e9-fca5518a9dd6.webp",
       "category": "movie",
+      "-": "A determined man embarks on a high-stakes quest—and defies seemingly impossible odds—to fulfill his dream of being the first to reach the summit of Mount Everest.",
       "url": "/movie/7lDObOaE2TR0WL8281RpFG",
       "rating": 7.1,
       "release_date": "2026-09-15"
     },
-    "created_time": "2026-11-04T15:08:27.441Z",
+    "created_time": "2026-11-04T15:08:27Z",
     "rating_grade": 6
   },
   {
     "item": {
       "uuid": "7kTAKhCRH1vBDAu8fCYpZ7",
-      "title": "世界之主",
+      "title": "世界的主人",
       "cover_image_url": "https://neodb.social/m/item/doubanmovie/2025/09/11/3565b4c8-9c0b-4d9e-aafd-4ac533bd465d.jpg",
       "category": "movie",
+      "-": "Joo-in, a 17-year-old student confused by love, unleashes chaos with some words spoken in a moment of anger. Anonymous notes questioning her actions begin to arrive, altering her quiet life.",
       "url": "/movie/7kTAKhCRH1vBDAu8fCYpZ7",
       "rating": 8.8,
       "release_date": "2025-09-07"
     },
-    "created_time": "2026-10-24T06:39:11.743Z",
+    "created_time": "2026-10-24T06:39:11Z",
     "rating_grade": 7
   },
   {
@@ -31,23 +33,25 @@
       "title": "奥德赛",
       "cover_image_url": "https://neodb.social/m/item/imdb/2026/12/09/841ae610-620d-4724-adbe-43cc77f248d4.jpg",
       "category": "movie",
+      "-": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
       "url": "/movie/5Sd0Dw4oPFeRC5uF64tqQ4",
       "rating": 7.7,
       "release_date": "2026-07-15"
     },
-    "created_time": "2026-08-30T14:56:03.735Z"
+    "created_time": "2026-08-30T14:56:03Z"
   },
   {
     "item": {
       "uuid": "4DHKPaew1CmU1Z2zXyqHTx",
-      "title": "妖型乐与怒",
+      "title": "摇滚芭比",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/175dbe0cf7-e443-44c3-8928-301199e146b3.jpg",
       "category": "movie",
+      "-": "Raised a boy in East Berlin, Hedwig undergoes a personal transformation in order to emigrate to the U.S., where she reinvents herself as an 'internationally ignored' but divinely talented rock diva, inhabiting a 'beautiful gender of one'.",
       "url": "/movie/4DHKPaew1CmU1Z2zXyqHTx",
       "rating": 8.6,
       "release_date": "2001-07-20"
     },
-    "created_time": "2026-08-07T04:36:34.641Z",
+    "created_time": "2026-08-07T04:36:34Z",
     "rating_grade": 7
   },
   {
@@ -56,11 +60,12 @@
       "title": "阿基尔，上帝的愤怒",
       "cover_image_url": "https://neodb.social/m/item/tmdb_movie/2025/06/07/9726c402-774e-4a54-958f-196ac8d8186c.jpg",
       "category": "movie",
+      "-": "A few decades after the destruction of the Inca Empire, a Spanish expedition led by the infamous Aguirre leaves the mountains of Peru and goes down the Amazon River in search of the lost city of El Dorado. When great difficulties arise, Aguirre’s men start to wonder whether their quest will lead them to prosperity or certain death.",
       "url": "/movie/17di0KLMu15MEcT2rGavEC",
       "rating": 8.2,
       "release_date": "1972-12-29"
     },
-    "created_time": "2026-07-25T10:42:53.678Z"
+    "created_time": "2026-07-25T10:42:53Z"
   },
   {
     "item": {
@@ -68,11 +73,12 @@
       "title": "门徒",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15040a6951-3715-4afb-8826-64fc74ac0e89.jpg",
       "category": "movie",
+      "-": "2007 film by Derek Yee",
       "url": "/movie/2dAgkdTUYKaaIArlOeKQOv",
       "rating": 7.6,
       "release_date": "2007-02-13"
     },
-    "created_time": "2026-07-25T04:35:31.987Z",
+    "created_time": "2026-07-25T04:35:31Z",
     "comment_text": "我自己对话的过程中一步步让我认识到我不是局外人，并且为自己的失控而感觉到惊悚的时候，我才感受到了这个片子最大的价值。",
     "rating_grade": 8
   },
@@ -82,39 +88,42 @@
       "title": "新宿事件",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/16888cca96-59ef-4a98-a1b4-fc87659dd558.jpg",
       "category": "movie",
+      "-": "2009 film by Derek Yee",
       "url": "/movie/1DXm1XaclfqAX0osSfRT0E",
       "rating": 7.1,
       "release_date": "2009-04-02"
     },
-    "created_time": "2026-07-23T15:21:17.325Z",
+    "created_time": "2026-07-23T15:21:17Z",
     "comment_text": "据说丑化中国所以被禁播了？无法直面自己？无法承认错误？还是无法接受事实？还是知道也不知道改？三分天注定的一盘沙。\r\n阶段一：我们都很惨，所以我们抱团。而非我们有共同价值、共同规则、共同目标。\r\n阶段二：谁强跟谁、谁赚钱跟谁、利益冲突马上翻脸，是缺少制度意识缺少长期主义。\r\n或许也可能、也是一个群体的必然，而造成这种必然\r\n* 贫穷环境（外出，无资本）\r\n* 缺少教育机会\r\n* 非法移民身份\r\n* 社会边缘\r\n一方面：群体内部的短视、内耗、缺乏规则。\r\n另一方面：一个社会如何把底层移民推向非法生存空间。\r\n而这个群体可以套在任何满足的条件的群体身上。当一个群体只有生存压力，没有制度和共同规则时，再勤奋、再聪明的人，也可能把自己的力量用在互相伤害上。\r\n最后造成了底层的互害，\r\n所以我觉得这是造成这类群体事件所产生的必然性分析。",
     "rating_grade": 7
   },
   {
     "item": {
       "uuid": "5Xs3T7uBZf5JKuOBA1oGDP",
-      "title": "空心人",
+      "title": "透明人",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15c68ce983-c42e-4a11-ad0e-7c96272f412a.jpg",
       "category": "movie",
+      "-": "2000 film directed by Paul Verhoeven",
       "url": "/movie/5Xs3T7uBZf5JKuOBA1oGDP",
       "rating": 6.5,
       "release_date": "2000-08-04"
     },
-    "created_time": "2026-07-21T10:04:27.049Z",
+    "created_time": "2026-07-21T10:04:27Z",
     "comment_text": "浪费时间",
     "rating_grade": 3
   },
   {
     "item": {
       "uuid": "5rWsRhuvAS7Lx2rJWRiKn2",
-      "title": "同呼吸，共命运",
+      "title": "穹顶之下",
       "cover_image_url": "https://neodb.social/m/movie/2021/10/1269cbeb11-7041-41a2-a924-edec0bded1be.jpg",
       "category": "movie",
+      "-": "“我不是多怕死，我只是不想这么活”——柴静\n2014年初从央视辞职的记者柴静，在2015年2月28日，推出了她自费拍摄的雾霾深度调查《穹顶之下》，这也是柴静辞职后首度公开亮相。纪录片中，柴静披露了自己离开央视的原因，她称在自己怀孕期间，女儿被诊断有良性肿瘤，出生后便要接受手术，而她自己辞职后用了一段时间专程陪伴照顾女儿。 在照顾孩子的过程中，柴静对雾霾的感受却越来越强烈，“生活在一年竟有175天污染的北京，害怕女儿有一天会问我‘什么是蓝天’‘为什么老把我关在家里’，加上全社会对空气污染问题也越来越关心，职业训练和母亲本能都让她觉得应该回答这些问题：雾霾是什么？从哪儿来？该怎么办？”因此，柴静开始了这个调查。",
       "url": "/movie/5rWsRhuvAS7Lx2rJWRiKn2",
       "rating": 9,
       "release_date": "2015"
     },
-    "created_time": "2026-07-20T03:32:42.197Z",
+    "created_time": "2026-07-20T03:32:42Z",
     "comment_text": "身处未来再看这个片子，未来还是和以前一样，大多数公民依旧没有任何环境的概念和被唤醒，或者满不在乎而已。这就是片子存在的巨大意义。用充满铁锈的匕首刺到了每个人的干涸皮肤却没有留下任何伤痕。因为皮肤组织已经透支到了麻木状态，太干了。",
     "rating_grade": 9
   },
@@ -124,11 +133,12 @@
       "title": "少年",
       "cover_image_url": "https://neodb.social/m/item/imdb/2024/01/12/901ad594-f92e-401f-b7ba-9b3aa2e1dfa9.jpg",
       "category": "movie",
+      "-": "2021 film",
       "url": "/movie/05F2V5hrufAHNranHc6SDy",
       "rating": 7.5,
       "release_date": "2022"
     },
-    "created_time": "2026-07-17T14:04:28.068Z",
+    "created_time": "2026-07-17T14:04:28Z",
     "rating_grade": 5
   },
   {
@@ -137,18 +147,20 @@
       "title": "千禧曼波",
       "cover_image_url": "https://neodb.social/m/item/movie/2024/07/26/67579744-3a1d-4174-97f1-f6c8dc2b93f5.webp",
       "category": "movie",
+      "-": "Vicky recalls her romances with her exes Hao Hao and Jack in the neon-lit clubs of Taipei.",
       "url": "/movie/5ktQJA5VALpymnaNB9SNXD",
       "rating": 7,
       "release_date": "2001"
     },
-    "created_time": "2026-07-17T09:30:32.085Z"
+    "created_time": "2026-07-17T09:30:32Z"
   },
   {
     "item": {
       "uuid": "6goVLEBDJriCkGCNWFXkgM",
-      "title": "迷失北京",
+      "title": "苹果",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/14d954636e-b569-4627-9358-d072d2a858e4.jpg",
       "category": "movie",
+      "-": "2007 film directed by Li Yu",
       "url": "/movie/6goVLEBDJriCkGCNWFXkgM",
       "rating": 6.7,
       "release_date": "2007"
@@ -160,9 +172,10 @@
   {
     "item": {
       "uuid": "6QkfDyZjTtF8q4DkUeHvrc",
-      "title": "大只佬",
+      "title": "大块头有大智慧",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/150aa0acb5-2985-4b42-a466-9c0f26b22d1d.jpg",
       "category": "movie",
+      "-": "2003 film by Johnnie To, Wai Ka-Fai",
       "url": "/movie/6QkfDyZjTtF8q4DkUeHvrc",
       "rating": 6.8,
       "release_date": "2003"
@@ -174,9 +187,10 @@
   {
     "item": {
       "uuid": "2rRCaF69iiNElnyZ8E9fkA",
-      "title": "侠隐",
+      "title": "邪不压正",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/02/08/05d1e0b6-5d23-4176-ace3-796c07afc104.jpeg",
       "category": "movie",
+      "-": "A martial arts-infused spy thriller set in 1937 Beijing. A time when China was lurching between revolution, prosperity, and chaos.",
       "url": "/movie/2rRCaF69iiNElnyZ8E9fkA",
       "rating": 6.8,
       "release_date": "2018"
@@ -186,9 +200,10 @@
   {
     "item": {
       "uuid": "2JkYR89731Eir6nS5Pa8NX",
-      "title": "你那边几点？",
+      "title": "你那边几点",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/09/05/9a2f4da1-33f3-4710-a366-d3ecd41d8c73.jpg",
       "category": "movie",
+      "-": "2001 film by Tsai Ming-liang",
       "url": "/movie/2JkYR89731Eir6nS5Pa8NX",
       "rating": 8.5,
       "release_date": "2001"
@@ -200,9 +215,10 @@
   {
     "item": {
       "uuid": "6bSYa7eaQsxwolsaKMHM4F",
-      "title": "山河恋人",
+      "title": "山河故人",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/08/19/c630ed93-fe02-4114-8584-563d7176d726.jpeg",
       "category": "movie",
+      "-": "2015 film by Jia Zhangke",
       "url": "/movie/6bSYa7eaQsxwolsaKMHM4F",
       "rating": 7.5,
       "release_date": "2015"
@@ -217,6 +233,7 @@
       "title": "求求你，表扬我",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1794f4001d-b7d4-4974-a029-c56e2401816a.jpg",
       "category": "movie",
+      "-": "film",
       "url": "/movie/5Ha2b8omaK84mGvQ9xoMlU",
       "rating": 6.6,
       "release_date": "2005"
@@ -229,6 +246,7 @@
       "title": "蓝风筝",
       "cover_image_url": "https://neodb.social/m/movie/2021/10/03d9dfe1ce-52a9-4492-8b23-2c5dfc9fe42e.jpg",
       "category": "movie",
+      "-": "1993 film by Tian Zhuangzhuang",
       "url": "/movie/3JBBQZPu26Fg1R3Wgsqh1n",
       "rating": 8.7,
       "release_date": "1993"
@@ -241,6 +259,7 @@
       "title": "卧虎藏龙",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/02/03/8317d9db-5a1a-41a8-81a7-41f401a5142a.jpeg",
       "category": "movie",
+      "-": "Two warriors in pursuit of a stolen sword and a notorious fugitive are led to an impetuous, physically-skilled, teenage nobleman's daughter, who is at a crossroads in her life.",
       "url": "/movie/33LOjfwbrV4tp9hrTm0qFA",
       "rating": 8.3,
       "release_date": "2000-05-16"
@@ -253,6 +272,7 @@
       "title": "沙丘2",
       "cover_image_url": "https://neodb.social/m/item/imdb/2026/12/09/d0b10c22-cfb2-479f-9bd7-2cd089a8b8f9.jpg",
       "category": "movie",
+      "-": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.",
       "url": "/movie/2fEdnxYWozPayayizQmk5M",
       "rating": 7.5,
       "release_date": "2024"
@@ -265,6 +285,7 @@
       "title": "一部未完成的电影",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/08/08/f6f0459f-35fd-43fa-9e7e-0a84aa28749a.jpeg",
       "category": "movie",
+      "-": "January 2020. A film crew reunites near Wuhan to resume the shooting of a film halted ten years earlier, only to share the unexpected challenges as cities are placed under lockdown.",
       "url": "/movie/31Emt5g7KlZQd14XWHYXCh",
       "rating": 8.1,
       "release_date": "2024"
@@ -278,6 +299,7 @@
       "title": "破·地狱",
       "cover_image_url": "https://neodb.social/m/item/tmdb_movie/2024/09/04/e92c20cc-c435-4ca6-9194-239b232d1380.jpg",
       "category": "movie",
+      "-": "The pandemic has sent most industries into recession. Mired in debt, wedding planner Dominic (Dayo WONG) gets a miraculous chance to turn things around when a funeral planner retires and passes the baton to him. Planning weddings and funerals are polar opposites, but Dominic puts his all into his new job, from opening graves, digging coffins, to handling the deceased. No matter how unpleasant it gets, he takes on everything with gusto. However, the biggest obstacle is getting the approval of respected Taoist priest, Master Man (Michael HUI). In his 70s, Master Man is a traditional man who has devoted his life to his Taoist faith. He wants to pass the mantle to his son, Ben (Tommy CHU), but Ben is more devoted to his wife and kids than to Taoism. Master Man's daughter, Yuet (Michelle WAI), respects her father greatly. However, since her ancestors dictated that women are filthy by nature, Yuet doesn't take romantic relationships seriously.",
       "url": "/movie/7fHa44vAl3sSzmOLSuiOKO",
       "rating": 7.5,
       "release_date": "2024"
@@ -290,6 +312,7 @@
       "title": "一一",
       "cover_image_url": "https://neodb.social/m/item/movie/2023/02/06/7c90520d-5ee0-4975-a84f-d87c4d43183f.webp",
       "category": "movie",
+      "-": "NJ（吴念真 饰）是个很有原则的生意人，同妻子敏敏（金燕玲 饰）、女儿婷婷（李凯莉 饰）、儿子洋洋（张杨洋 饰）以及外婆住在台北某所普通公寓里。小舅子一场麻烦的婚礼过后，因为外婆突然中风昏迷，他迎来更加混乱的日子。\r\n敏敏要在公司、家里两头跑，时常感觉自己要被耗空；婷婷一直为外婆的中风内疚，恋爱谈到中途发现自己不过是替代品；NJ更是麻烦重重，公司面临破产，他又不愿放下别人眼里一文不值的自尊。一家人里，似乎只有洋洋没有烦恼，他平静地用照相机拍着各种人的背面，帮他们长出另一双眼睛。然而，洋洋简简单单的一句话，道出了更深的悲凉……",
       "url": "/movie/5KJNqbTzhuc5BNV2ubGdIl",
       "rating": 9.3,
       "release_date": "2000-05-14"
@@ -302,6 +325,7 @@
       "title": "首尔之春",
       "cover_image_url": "https://neodb.social/m/item/doubanmovie/2024/05/05/ff4458fb-b949-416c-833f-def4a33e1a74.webp",
       "category": "movie",
+      "-": "1979年10月26日，时任韩国总统的朴正熙被自己的亲信射杀，局势顿时波谲云诡。为调查此事，陆军保安司令官全斗光（黄政民 饰）被任命为联合调查总部部长，而这个天生反骨的男人趁机扩大自己的势力，拉帮结伙，培植亲信，狼子野心昭然若揭。为了牵制全斗光，参谋总长任命将军李泰信（郑雨盛 饰）担任首都警备司令官，以防肘腋之变。与此同时，全斗光感受到来自总长的威胁，于是纠集亲信密谋逮捕总长，试图先下手为强。谁曾想全的人马急于求成，在未能逼迫代总统签署逮捕令之前便展开行动。成王败寇，一旦失败就会成为韩国的叛国者。一不做二不休的全斗光索性揭竿而起。\n而孤军奋战的李泰信，将秉承最朴素的信念与叛军展开对抗……",
       "url": "/movie/6rjVMh6bdr8u0LJBAKf8Td",
       "rating": 8.1,
       "release_date": "2023"
@@ -313,9 +337,10 @@
   {
     "item": {
       "uuid": "3Dj1JNy6ouVms2AUT4pPy1",
-      "title": "怒海",
+      "title": "涉过愤怒的海",
       "cover_image_url": "https://neodb.social/m/item/doubanmovie/2023/10/20/1da820fd-8dfc-40c4-95b4-84aaa71ee443.webp",
       "category": "movie",
+      "-": "2023 Chinese film",
       "url": "/movie/3Dj1JNy6ouVms2AUT4pPy1",
       "rating": 6.6,
       "release_date": "2023"
@@ -330,6 +355,7 @@
       "title": "军中乐园",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/158bf5e79d-4cc9-447b-8ea9-2d1c3ba01a4e.jpg",
       "category": "movie",
+      "-": "Set in the island Kinmen, often seen as the most dangerous military base because it’s geographically close to China, \"Paradise in Service\" follows the adventure of a boy who serves his military service in Unit 831 from 1969 to 1972, in preparation for a war that could erupt anytime. Through an unlucky lottery draw result, Pao, a twenty-something young man from Southern Taiwan has to serve the military in the remote and perilous Kinmen. Moreover, he is assigned to the Sea Dragon (ARB), a unit noted for the toughest physical training. It never occurs to Pao, however, that the greatest challenge in his military service lies not in the Sea Dragon but in Unit 831, a special task he is later appointed to… In this peculiar assignment, Pao vows to keep his virginity against all odds.",
       "url": "/movie/0KSCjSjMXwdBwTcDxhBvq5",
       "rating": 7.1,
       "release_date": "2014"
@@ -339,9 +365,10 @@
   {
     "item": {
       "uuid": "6B0zuW9QkAApwjKD3ZLSi4",
-      "title": "沙丘瀚战(港)",
+      "title": "沙丘",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15f62c4093-b3be-4829-87e9-320449e3a5f9.jpg",
       "category": "movie",
+      "-": "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence-a commodity capable of unlocking humanity's greatest potential-only those who can conquer their fear will survive.",
       "url": "/movie/6B0zuW9QkAApwjKD3ZLSi4",
       "rating": 7.6,
       "release_date": "2021"
@@ -354,6 +381,7 @@
       "title": "椒麻堂会",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/154f638fbd-6de6-4c12-92b1-295005155f66.jpg",
       "category": "movie",
+      "-": "2021 film",
       "url": "/movie/1bgVODaWCBKlCQ1AuGlLzC",
       "rating": 8.8,
       "release_date": "2021-08-13"
@@ -364,9 +392,10 @@
   {
     "item": {
       "uuid": "5gLS4djxVa0Zn8XVdQGenK",
-      "title": "暴力迷墙",
+      "title": "迷墙",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/12/05/36f59d36-7d5e-460f-843a-72b396c28485.jpeg",
       "category": "movie",
+      "-": "1982 British live-action/animated musical drama film",
       "url": "/movie/5gLS4djxVa0Zn8XVdQGenK",
       "rating": 8.7,
       "release_date": "1982"
@@ -380,6 +409,7 @@
       "title": "树上有个好地方",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15af95dd1a-7c1f-4a10-a82b-56e5cfe0afdf.jpg",
       "category": "movie",
+      "-": "本故事讲述的是上世纪90年代末发生在陕西关中农村的童年故事。在以成绩高低作为评判学生好坏的环境中，小学生巴王超过在老师与家长的眼中是那种不学无术的“渣滓”。得不到家长和老师认同的巴王超过，将田野里一棵可以栖息的大树变成了自己的“好地方”，并将所有“好玩”的东西都藏在了那棵大树的上面。孩子的天性，让巴王超过与成人世界充满了斗争，直到有一天，他的处境因为前来支教的粉提老师而改变了！粉提老师让他负责班级里的图书管理员，同时他也与女老师成了好朋友，他的“好地方”也成了女老师的“好地方”。然而好景不长，他在粉提老师面前特殊的待遇，又因为粉提老师的男朋友的到来而改变了……",
       "url": "/movie/5ptlbNXJIiz5108Tjz1gg4",
       "rating": 7.4,
       "release_date": "2019"
@@ -393,6 +423,7 @@
       "title": "少年·小赵",
       "cover_image_url": "https://neodb.social/m/movie/2021/10/03a95fd316-9c9e-4818-a67e-18ca9e63f5bb.jpg",
       "category": "movie",
+      "-": "A documentary chronicling the coming of age of a young chinese man.",
       "url": "/movie/73iZdOnPpESuGFXTitzwqZ",
       "rating": 7.8,
       "release_date": "2015"
@@ -406,6 +437,7 @@
       "title": "秦颂",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/145c3116e8-9665-4338-aa2a-9ac764de0323.jpg",
       "category": "movie",
+      "-": "Epic drama about China's first emperor (221 BC) who struggles to make his childhood best friend, now China's greatest composer, succumb to his will and compose a grand anthem to his exploits.",
       "url": "/movie/7JKzHBAvuVX75L4hNSGCjv",
       "rating": 7.4,
       "release_date": "1996"
@@ -416,9 +448,10 @@
   {
     "item": {
       "uuid": "750hAPkwmmbaAWRwXNlS1r",
-      "title": "喊山",
+      "title": "喊·山",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15a3a545e0-bb5f-466d-a4a2-0e737185089e.jpg",
       "category": "movie",
+      "-": "The tight-knight community of a remote mountain village come to know and understand a strange, mute woman's past in the wake of her husband's death.",
       "url": "/movie/750hAPkwmmbaAWRwXNlS1r",
       "rating": 7,
       "release_date": "2015"
@@ -432,8 +465,9 @@
       "title": "树大招风",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/2204831685-1ed2-429d-bc42-0b71ebcfbc62.jpg",
       "category": "movie",
+      "-": "2016 Hong Kong film",
       "url": "/movie/4eLdZ33zDnKpwMF1EWhRWU",
-      "rating": 8,
+      "rating": 7.9,
       "release_date": "2016"
     },
     "created_time": "2022-07-20T13:54:00Z"
@@ -444,6 +478,7 @@
       "title": "夹边沟",
       "cover_image_url": "https://neodb.social/m/movie/2021/12/21d4e28749-fd64-4e6a-bae3-7efc290118c1.jpg",
       "category": "movie",
+      "-": "2010 film by Wang Bing",
       "url": "/movie/4MZpBRvoHmCzutMU2ygcd7",
       "rating": 7.7,
       "release_date": "2011"
@@ -456,6 +491,7 @@
       "title": "太阳照常升起",
       "cover_image_url": "https://neodb.social/m/movie/2022/01/026f727af7-d878-42d4-a53a-c464d0c0ecb4.jpg",
       "category": "movie",
+      "-": "2007 film by Jiang Wen",
       "url": "/movie/1TyukDnZPNKIK3J7sXxsIy",
       "rating": 8.2,
       "release_date": "2007"
@@ -466,9 +502,10 @@
   {
     "item": {
       "uuid": "483ZUTGZICh0EMr3DEKpNo",
-      "title": "四海一家",
+      "title": "天下一家",
       "cover_image_url": "https://neodb.social/m/movie/2022/02/057c249edd-d19b-4570-a88b-df197a520bfb.jpg",
       "category": "movie",
+      "-": "为缓解非洲，特别是埃塞俄比亚日益严重的饥荒，在哈里.贝拉方特的召集下，45位艺术家齐聚一堂，共同录制了慈善单曲《天下一家》。唱片销量高达700多万张，所得善款超过6000万美元。\n本片为《天下一家》的制作花絮，由简.方达录制旁白。",
       "url": "/movie/483ZUTGZICh0EMr3DEKpNo",
       "rating": 9.6,
       "release_date": "1985"
@@ -479,9 +516,10 @@
   {
     "item": {
       "uuid": "1VPb0r3vPnXDvH8z8wmOlA",
-      "title": "炙628",
+      "title": "自己去看",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/05/23/663cb1ba-47df-4c17-a6a5-0181bec72e0d.jpeg",
       "category": "movie",
+      "-": "The invasion of a village in Byelorussia by German forces sends young Florya into the forest to join the weary Resistance fighters, against his family's wishes. There he meets a girl, Glasha, who accompanies him back to his village. On returning home, Florya finds his family and fellow peasants massacred. His continued survival amidst the brutal debris of war becomes increasingly nightmarish, a battle between despair and hope.",
       "url": "/movie/1VPb0r3vPnXDvH8z8wmOlA",
       "rating": 8.8,
       "release_date": "1985"
@@ -494,6 +532,7 @@
       "title": "我们的故事",
       "cover_image_url": "https://neodb.social/m/movie/2021/12/05219ee369-1064-4201-9718-74ec7e6f8c3a.jpg",
       "category": "movie",
+      "-": "The story spans from 1965 to the early 1970s. Heavily pregnant Zhao Di, the unwanted second wife of an older man, was chased out by her husband's family and forced to return to her own family. She gave birth to a pair of twins, Shun Fatt and Su-mei. As Su-mei had two moles on her face, which was said to be bad luck, she decided to give her up due to the pressure of wanting to build a better life for the rest of her family.",
       "url": "/movie/45ZnfhBuq1bLw1isGBmlSc",
       "rating": 7.5,
       "release_date": "2016"
@@ -508,6 +547,7 @@
       "title": "你好，李焕英",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15a5cb7008-acae-4a3b-8d5d-581355037dcf.jpg",
       "category": "movie",
+      "-": "Devastated after her mom's serious accident and grief-stricken because she hasn't become the daughter she wanted to be for her mother, Jia Xiaoling finds herself transported back in time to the year 1981, where she meets her young mother before she was her mom.",
       "url": "/movie/4uYHvMrXEFGcX8koF4raMS",
       "rating": 7.4,
       "release_date": "2021"
@@ -519,9 +559,10 @@
   {
     "item": {
       "uuid": "4gERui0EhrKb582CUTtxaT",
-      "title": "艺妓回忆录",
+      "title": "艺伎回忆录",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15c1d53e80-1e6b-45ad-b60c-11948d77b8fb.jpg",
       "category": "movie",
+      "-": "2005 film directed by Rob Marshall",
       "url": "/movie/4gERui0EhrKb582CUTtxaT",
       "rating": 7,
       "release_date": "2005-12-10"
@@ -531,9 +572,10 @@
   {
     "item": {
       "uuid": "1BHE0eie4JV1VZYRKUMAIr",
-      "title": "谜",
+      "title": "浮城谜事",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/132ca2e478-ddd7-4358-9bc1-d5527563672a.jpg",
       "category": "movie",
+      "-": "2012 film directed by Lou Ye",
       "url": "/movie/1BHE0eie4JV1VZYRKUMAIr",
       "rating": 7.2,
       "release_date": "2012"
@@ -546,6 +588,7 @@
       "title": "天注定",
       "cover_image_url": "https://neodb.social/m/movie/2021/10/011cb5cbc2-127c-428f-bd22-51d3768e2d54.jpg",
       "category": "movie",
+      "-": "2013 film by Jia Zhangke",
       "url": "/movie/4HDXxOOFD319Qvo5P3cGTB",
       "rating": 7.8,
       "release_date": "2013"
@@ -558,6 +601,7 @@
       "title": "出租车司机",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/17955b7799-4f83-447a-b3af-761fefe9b05c.jpg",
       "category": "movie",
+      "-": "《出租车司机》讲述了搭载德国记者Jurgen Hinzpeter，偶然来到光州的出租车司机金四福身上发生的故事。\r\nJurgen Hinzpeter1980年5月作为德国第一公营广播ARD-NDR的驻日本员工用影像记录了光州事件，并创作了《蓝色眼睛的目击者》一书，让全世界了解到5.18光州惨案，还于2003年在韩国获得了新闻大奖。\r\n领奖当时，Jurgen Hinzpeter还特别提到了出租车司机金四福，“我要感谢80年5月带我到光州，并给我做向导的勇敢的出租车司机金四福。”\r\nJurgen Hinzpeter于今年1月离世。 而当年搭载Jurgen Hinzpeter的金司机则勇敢的在光州的小巷内甩开了戒严军队，将十卷胶片安全护送出了光州。\r\n宋康昊褪去《思悼》的皇帝外衣，将在《出租车司机》中变身出租车司机，回归演绎他最擅长的小人物角色。此外，刘海镇和最近凭借《社交恐惧症》《请回答1988》等影视作品崭露头角的新秀柳俊烈也将加盟该片，出演反政府军角色。 \r\n《出租车司机》由SHOWBOX投资发行，《义兄弟》《高地战》的导演张熏执掌拍摄，这是张熏导演在《义兄弟》之后时隔五年与宋康昊的再度合作。",
       "url": "/movie/5g5OX8XYvyZlpizXLbx0QT",
       "rating": 8.9,
       "release_date": "2017"
@@ -567,9 +611,10 @@
   {
     "item": {
       "uuid": "7AapG5bTSqEnC7OlJHfWtJ",
-      "title": "如果，我不是我",
+      "title": "半个喜剧",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/16fd55059c-bcfc-4b27-9fa5-8084bd8b15a4.jpg",
       "category": "movie",
+      "-": "Three free and romantic young people live a life with their own thoughts: some are eager to get rid of singleness, some want to debauch before getting married, some want to gain a foothold in the big city. Because of an emotional derailment, the three kinked into a mess of \"joking and scolding\". When various values ​​collide, when a person needs to balance family friendship and love...their chaotic life is like half a comedy.",
       "url": "/movie/7AapG5bTSqEnC7OlJHfWtJ",
       "rating": 6.9,
       "release_date": "2019"
@@ -583,6 +628,7 @@
       "title": "被光抓走的人",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/175e9c6885-e7ae-4781-b0c6-8c8c49f51974.jpg",
       "category": "movie",
+      "-": "A group of people that disappear after a mysterious light falls upon the city, leaving the survivors to try and unravel the mystery.",
       "url": "/movie/5BbvAYBafQgOYRar02BPZg",
       "rating": 6.6,
       "release_date": "2019"
@@ -593,9 +639,10 @@
   {
     "item": {
       "uuid": "0AuVwaIk75X5qhO2byLM9c",
-      "title": "失控危城(台)",
+      "title": "孟买酒店",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1615def6a7-9aa4-4be9-beb5-b5b0e8a6b4a6.jpg",
       "category": "movie",
+      "-": "2019 film directed by Anthony Maras",
       "url": "/movie/0AuVwaIk75X5qhO2byLM9c",
       "rating": 7.8,
       "release_date": "2018"
@@ -609,6 +656,7 @@
       "title": "冈仁波齐",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1481d2f38f-922e-48dd-bb17-0e74c1dc8983.jpg",
       "category": "movie",
+      "-": "2015 film by Zhang Yang",
       "url": "/movie/6EePZt4AddKgNoXDXecLec",
       "rating": 7.1,
       "release_date": "2015"
@@ -618,9 +666,10 @@
   {
     "item": {
       "uuid": "6Iv4U734xKFqG3qRps0ZlQ",
-      "title": "火锅",
+      "title": "火锅英雄",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15b99bd34c-b6ed-484d-8bb0-2dde1b92e673.jpg",
       "category": "movie",
+      "-": "2016 Chinese film",
       "url": "/movie/6Iv4U734xKFqG3qRps0ZlQ",
       "rating": 6.9,
       "release_date": "2016"
@@ -633,6 +682,7 @@
       "title": "踏血寻梅",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15f61c24d5-7e2f-4fbe-a2c4-c3a9b0ce2c89.jpg",
       "category": "movie",
+      "-": "2015 Hong Kong film directed by Philip Yung",
       "url": "/movie/3wm0dYYUb5KQkqDSMyqyar",
       "rating": 7.3,
       "release_date": "2015"
@@ -645,6 +695,7 @@
       "title": "杀破狼·贪狼",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1668aea1bf-8843-4ddc-8a83-d49ab6ec992b.jpg",
       "category": "movie",
+      "-": "2017 film by Wilson Yip",
       "url": "/movie/4EkOlu78kKNMRtTMg6EG2T",
       "rating": 6.6,
       "release_date": "2017"
@@ -654,9 +705,10 @@
   {
     "item": {
       "uuid": "3v0KZMmgbQqsTjo6F7Pool",
-      "title": "魔兽世界 电影版",
+      "title": "魔兽",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15a23c1829-2214-4f26-b192-f0ae8a4eeb9d.jpg",
       "category": "movie",
+      "-": "The peaceful realm of Azeroth stands on the brink of war as its civilization faces a fearsome race of invaders: orc warriors fleeing their dying home to colonize another. As a portal opens to connect the two worlds, one army faces destruction and the other faces extinction. From opposing sides, two heroes are set on a collision course that will decide the fate of their family, their people, and their home.",
       "url": "/movie/3v0KZMmgbQqsTjo6F7Pool",
       "rating": 7,
       "release_date": "2016"
@@ -666,9 +718,10 @@
   {
     "item": {
       "uuid": "1aT3vwU7jOdfgJkLRADEbw",
-      "title": "新终极豪情",
+      "title": "极盗者",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/16c8b3e742-213b-4c69-9947-8d7b262a1fd1.jpg",
       "category": "movie",
+      "-": "A young undercover FBI agent infiltrates a gang of thieves who share a common interest in extreme sports. A remake of the 1991 film, \"Point Break\".",
       "url": "/movie/1aT3vwU7jOdfgJkLRADEbw",
       "rating": 6.4,
       "release_date": "2015"
@@ -678,9 +731,10 @@
   {
     "item": {
       "uuid": "5A1FzqoFAsXCmOM9nKwGQc",
-      "title": "鸣梁：怒海交锋(台)",
+      "title": "鸣梁海战",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/16f18c8fb9-dbda-4740-969c-0fc3f01174d2.jpg",
       "category": "movie",
+      "-": "Admiral Yi Sun-sin faces a tough challenge when he is forced to defend his nation with just 13 battleships against 300 Japanese enemy ships in the Battle of Myeongryang.",
       "url": "/movie/5A1FzqoFAsXCmOM9nKwGQc",
       "rating": 6.7,
       "release_date": "2014"
@@ -693,6 +747,7 @@
       "title": "我不是王毛",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/16d93248c1-cfe7-4274-9238-27326552ad86.jpg",
       "category": "movie",
+      "-": "Wang Mao joins the army in order to earn money to marry his favorite girl. He struggled his life through the whole war against Janpanese invaders.",
       "url": "/movie/4p9nZVTpQl91Bh8H1LA6eW",
       "rating": 7.4,
       "release_date": "2014"
@@ -702,9 +757,10 @@
   {
     "item": {
       "uuid": "740JqS74BdBsL7EIcnI1RG",
-      "title": "Cold War 香港警察 两种正义(日)",
+      "title": "寒战",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15a9bcdbe8-a45f-45e9-9304-288ebf4fc604.jpg",
       "category": "movie",
+      "-": "Five police officers in Hong Kong are kidnapped. The police commissioner is on a business trip overseas. Two vice commissioners, Sean Rau and M.B. Lee, then take over the case. The two vice commissioners are rivals who both vie for the police commissioner seat. At first, M.B. Lee takes the lead in the case, but comes to a dead end. Sean Lau then takes the lead, but he falls into a trap. Both men are then investigated by the ICAC (Independent Commission Against Corruption).",
       "url": "/movie/740JqS74BdBsL7EIcnI1RG",
       "rating": 7.2,
       "release_date": "2012"
@@ -714,9 +770,10 @@
   {
     "item": {
       "uuid": "2eGsoFnSQpYYmJXzeQ4xFG",
-      "title": "迷宫行者",
+      "title": "移动迷宫",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/157738da1a-2e7a-4853-8c5b-1d40c40af4e1.jpg",
       "category": "movie",
+      "-": "Set in a post-apocalyptic world, young Thomas is deposited in a community of boys after his memory is erased, soon learning they're all trapped in a maze that will require him to join forces with fellow “runners” for a shot at escape.",
       "url": "/movie/2eGsoFnSQpYYmJXzeQ4xFG",
       "rating": 6.5,
       "release_date": "2014"
@@ -726,9 +783,10 @@
   {
     "item": {
       "uuid": "1EdWZi9vbdS3wO5VXvQN48",
-      "title": "温故一九四二",
+      "title": "一九四二",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1412b59134-0032-4b6d-9aa0-305204d79ca3.jpg",
       "category": "movie",
+      "-": "2012 film by Feng Xiaogang",
       "url": "/movie/1EdWZi9vbdS3wO5VXvQN48",
       "rating": 7.5,
       "release_date": "2012"
@@ -738,9 +796,10 @@
   {
     "item": {
       "uuid": "3mTnbW64ImUFb1Ka70BBgn",
-      "title": "当局者",
+      "title": "扫毒",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/186cae8582-5739-48be-8fc5-8bd4560e3335.jpg",
       "category": "movie",
+      "-": "An operation in Thailand against a notorious drug lord changes the destiny of a Hong Kong Police Department narcotic team. Five years later, a drug dealing brings them together again.",
       "url": "/movie/3mTnbW64ImUFb1Ka70BBgn",
       "rating": 6.6,
       "release_date": "2013"
@@ -750,9 +809,10 @@
   {
     "item": {
       "uuid": "1aSmCbdckmp9AY1B20cv8U",
-      "title": "我叫李雪莲",
+      "title": "我不是潘金莲",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1633c699d7-991b-49da-8e23-2f492bb38aa8.jpg",
       "category": "movie",
+      "-": "2016 film directed by Feng Xiaogang",
       "url": "/movie/1aSmCbdckmp9AY1B20cv8U",
       "rating": 6.6,
       "release_date": "2016"
@@ -762,9 +822,10 @@
   {
     "item": {
       "uuid": "59oGJAUTWpCScw10NOj0Uy",
-      "title": "兵锋",
+      "title": "战狼",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1580f9f6b4-d02b-427d-8c0d-6b4597ec4ed7.jpg",
       "category": "movie",
+      "-": "2015 film directed by Wu Jing",
       "url": "/movie/59oGJAUTWpCScw10NOj0Uy",
       "rating": 5.5,
       "release_date": "2015"
@@ -774,9 +835,10 @@
   {
     "item": {
       "uuid": "33I7AiGhLXaMg2Cdz4RATK",
-      "title": "北京遇上西雅图2",
+      "title": "北京遇上西雅图之不二情书",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1523b0d31d-7d61-485b-8adc-525771c34908.jpg",
       "category": "movie",
+      "-": "2016 film directed by Xue Xiaolu",
       "url": "/movie/33I7AiGhLXaMg2Cdz4RATK",
       "rating": 5.7,
       "release_date": "2016"
@@ -786,9 +848,10 @@
   {
     "item": {
       "uuid": "7EkIdRuyhl1taQ7R3WPLdM",
-      "title": "杀破狼2之杀无赦",
+      "title": "杀破狼2",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/151840e85a-f90d-44f2-99c7-f57ebaf23b02.jpg",
       "category": "movie",
+      "-": "A Hong Kong cop named Kit busts a major gangster only to find his cover blown and his main witness gone. The gangster, in retaliation, has him kidnapped and put in a Thai jail with a false criminal identity. Lowly prison guard Chai, with his extraordinary fighting skills, guards Kit and prevents his escape. The prison guard’s daughter suffers from a rare form of leukemia and Kit is the only donor who can save her. The prison guard discovers Kit’s real identity and helps him to escape in return for his agreeing to save his daughter. Together, Kit and Chai must face and take down the gangster and his minions.",
       "url": "/movie/7EkIdRuyhl1taQ7R3WPLdM",
       "rating": 7,
       "release_date": "2015"
@@ -798,9 +861,10 @@
   {
     "item": {
       "uuid": "4IhipVURP4Pekn4t1250Qh",
-      "title": "虎烈拉",
+      "title": "厨子戏子痞子",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/167ea66044-999e-4259-a0f9-5dbff0744a0b.jpg",
       "category": "movie",
+      "-": "World War II: a cholera epidemic ravages the streets of Beijing. A crack team of Chinese intelligence agents kidnap a Japanese general and biochemist who may hold the antidote.",
       "url": "/movie/4IhipVURP4Pekn4t1250Qh",
       "rating": 6.5,
       "release_date": "2013"
@@ -813,6 +877,7 @@
       "title": "百鸟朝凤",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1591ba0ab7-31a7-4b3a-a503-e20c3268ac56.jpg",
       "category": "movie",
+      "-": "2013 Chinese film directed by Wu Tianming",
       "url": "/movie/3ztkVIEPeOOLphSVQYzmtf",
       "rating": 7.3,
       "release_date": "2013"
@@ -822,9 +887,10 @@
   {
     "item": {
       "uuid": "6NStLTzSNZfbhNYnz9cPeG",
-      "title": "七号房的礼物",
+      "title": "7号房的礼物",
       "cover_image_url": "https://neodb.social/m/item/doubanmovie/2024/03/26/9475265c-0431-4f7a-9a62-977694c61031.webp",
       "category": "movie",
+      "-": "2013 film by Lee Hwan-kyung",
       "url": "/movie/6NStLTzSNZfbhNYnz9cPeG",
       "rating": 8,
       "release_date": "2013"
@@ -834,9 +900,10 @@
   {
     "item": {
       "uuid": "7fiuHWWzQtmck0po1DDFSK",
-      "title": "边城凶案",
+      "title": "追凶者也",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/16454cef33-31b2-4474-b4a9-2dcbc92e65a0.jpg",
       "category": "movie",
+      "-": "When a murder occurs in a small town in Southeast China, a local mechanic, known for his honesty, comes under suspicion.  When the police target him to take the fall, he’s forced to try and exonerate himself, uncovering a number of disturbing facts, most much bigger than the initial crime.",
       "url": "/movie/7fiuHWWzQtmck0po1DDFSK",
       "rating": 7.3,
       "release_date": "2016"
@@ -849,6 +916,7 @@
       "title": "破风",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/169087ae49-0fa7-4574-bcbf-8d2ba4f85ad8.jpg",
       "category": "movie",
+      "-": "In the world of professional cycling, where teamwork demands individual sacrifice, the three leading sprinters of Team Radiant must confront their own egos and aspirations as the competition becomes increasingly tough. Arrogant cyclist Ming cares more about personal glory than the good of the team. His shy teammate Tian is unlucky in both love and sports. Finally, the third teammate, Korean Ji-won, is forced to confront the ethics of his manager.",
       "url": "/movie/7IWdXjz5W4eCLjP3kJmbrp",
       "rating": 6.6,
       "release_date": "2015"
@@ -858,9 +926,10 @@
   {
     "item": {
       "uuid": "3StgCCogBJjLdGKMhG8BRu",
-      "title": "泰囧续集",
+      "title": "港囧",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/16a9514ac2-86c5-4203-afc1-250d30a53bb8.jpg",
       "category": "movie",
+      "-": "2015 film by Xu Zheng",
       "url": "/movie/3StgCCogBJjLdGKMhG8BRu",
       "rating": 4.8,
       "release_date": "2015"
@@ -873,6 +942,7 @@
       "title": "失孤",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1800e8e7d2-66cb-49c8-9299-23c328c71924.jpg",
       "category": "movie",
+      "-": "2015 Chinese-Hong Kong film",
       "url": "/movie/50hGDif81QaqnCzaXpv1Bk",
       "rating": 5.9,
       "release_date": "2015"
@@ -882,9 +952,10 @@
   {
     "item": {
       "uuid": "4mCKnpMYgD2KCbYgezUaVJ",
-      "title": "陆犯焉识",
+      "title": "归来",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/14a38d8d1a-b9eb-4efb-8e8a-0ab3331403a0.jpg",
       "category": "movie",
+      "-": "2014 film",
       "url": "/movie/4mCKnpMYgD2KCbYgezUaVJ",
       "rating": 7.4,
       "release_date": "2014"
@@ -894,9 +965,10 @@
   {
     "item": {
       "uuid": "2C2CLE56XVk2AQjGd3OKAH",
-      "title": "殡棺",
+      "title": "心迷宫",
       "cover_image_url": "https://neodb.social/m/movie/2022/09/2788126f80-13f9-4f3d-bc85-de22c114d322.jpg",
       "category": "movie",
+      "-": "2014 film directed by Xin Yukun",
       "url": "/movie/2C2CLE56XVk2AQjGd3OKAH",
       "rating": 8.4,
       "release_date": "2014"
@@ -906,9 +978,10 @@
   {
     "item": {
       "uuid": "4vmQw8skGrG6EwtHuo9JCl",
-      "title": "家之亲爱的小孩",
+      "title": "亲爱的",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/162cb8060b-e72e-4ebd-b44e-3e340db0dbd8.jpg",
       "category": "movie",
+      "-": "A story centered around a divorced couple living in a southern Chinese city Shenzhen and dealing with the disappearance of their missing son.",
       "url": "/movie/4vmQw8skGrG6EwtHuo9JCl",
       "rating": 8.1,
       "release_date": "2014"
@@ -918,9 +991,10 @@
   {
     "item": {
       "uuid": "5J936QRRulwnDwbTFgguL6",
-      "title": "晨光",
+      "title": "暮光之城",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/13c58fa885-bae3-4313-b20a-4c10f8dc5d67.jpg",
       "category": "movie",
+      "-": "When Bella Swan moves to a small town in the Pacific Northwest, she falls in love with Edward Cullen, a mysterious classmate who reveals himself to be a 108-year-old vampire. Despite Edward's repeated cautions, Bella can't stay away from him, a fatal move that endangers her own life.",
       "url": "/movie/5J936QRRulwnDwbTFgguL6",
       "rating": 6.3,
       "release_date": "2008"
@@ -930,9 +1004,10 @@
   {
     "item": {
       "uuid": "3wpsKzIcbLAFAiB3C2iN2C",
-      "title": "希望：为爱重生(台)",
+      "title": "素媛",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/150048dab4-2230-4672-b219-13153ec76e9a.jpg",
       "category": "movie",
+      "-": "2013 film by Lee Joon-ik",
       "url": "/movie/3wpsKzIcbLAFAiB3C2iN2C",
       "rating": 8.9,
       "release_date": "2013"
@@ -942,9 +1017,10 @@
   {
     "item": {
       "uuid": "4byB5tFgbdwUuOO81GlSuM",
-      "title": "超能毒贩",
+      "title": "超体",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/156bbc2ea2-fc09-440a-bb29-83dd0339574a.jpg",
       "category": "movie",
+      "-": "A woman, accidentally caught in a dark deal, turns the tables on her captors and transforms into a merciless warrior evolved beyond human logic.",
       "url": "/movie/4byB5tFgbdwUuOO81GlSuM",
       "rating": 6.7,
       "release_date": "2014"
@@ -954,9 +1030,10 @@
   {
     "item": {
       "uuid": "15sKdxeHaKBt9fpdsQFVgE",
-      "title": "正义辩护人(台)",
+      "title": "辩护人",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1304264032-3cdf-4009-8af8-bbd3c8d414ad.jpg",
       "category": "movie",
+      "-": "2013 South Korean film directed by Yang U-seok",
       "url": "/movie/15sKdxeHaKBt9fpdsQFVgE",
       "rating": 9,
       "release_date": "2013"
@@ -969,6 +1046,7 @@
       "title": "无人区",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15d86f91c7-d3a1-4596-810e-8bbc28d735ec.jpg",
       "category": "movie",
+      "-": "2013 film directed by Ning Hao",
       "url": "/movie/5keeB4FEJWCez795QDtP80",
       "rating": 8,
       "release_date": "2013"
@@ -978,9 +1056,10 @@
   {
     "item": {
       "uuid": "2Cjm9X9amyZx2tL1bSIu26",
-      "title": "心花怒放",
+      "title": "心花路放",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15ab846627-10e4-4b88-92f0-fc210b508182.jpg",
       "category": "movie",
+      "-": "2014 film",
       "url": "/movie/2Cjm9X9amyZx2tL1bSIu26",
       "rating": 6.5,
       "release_date": "2014"
@@ -990,9 +1069,10 @@
   {
     "item": {
       "uuid": "20PT8BWug6DnwWpOOXn49I",
-      "title": "杀手故事",
+      "title": "香水",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/08/13/9ba8a10d-7b66-4714-9470-f32078dabf45.jpeg",
       "category": "movie",
+      "-": "Jean-Baptiste Grenouille, born in the stench of 18th century Paris, develops a superior olfactory sense, which he uses to create the world's finest perfumes. However, his work takes a dark turn as he tries to preserve scents in the search for the ultimate perfume.",
       "url": "/movie/20PT8BWug6DnwWpOOXn49I",
       "rating": 8.2,
       "release_date": "2006"
@@ -1002,9 +1082,10 @@
   {
     "item": {
       "uuid": "1MLtA9E35aO7RexmRIVhhs",
-      "title": "光斑",
+      "title": "烈日灼心",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/07/24/27654ac5-dfb0-4048-b2ae-fea36ff6ce59.jpeg",
       "category": "movie",
+      "-": "2015 film by Cao Baoping",
       "url": "/movie/1MLtA9E35aO7RexmRIVhhs",
       "rating": 7.6,
       "release_date": "2015"
@@ -1017,6 +1098,7 @@
       "title": "鬼子来了",
       "cover_image_url": "https://neodb.social/m/movie/2022/01/027f3da7fe-ed50-4160-8b18-00c841193278.jpg",
       "category": "movie",
+      "-": "2000 film by Jiang Wen",
       "url": "/movie/56XB7R18bVuAJSiGlhTFK3",
       "rating": 9.4,
       "release_date": "2000"
@@ -1026,9 +1108,10 @@
   {
     "item": {
       "uuid": "3kkVKjJykhNGaEQiokYaga",
-      "title": "一起快乐",
+      "title": "春光乍泄",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/05/11/5328191e-3765-48a0-b054-0bb211152308.jpeg",
       "category": "movie",
+      "-": "A gay couple from Hong Kong takes a trip to Argentina in search of a new beginning but instead begins drifting even further apart.",
       "url": "/movie/3kkVKjJykhNGaEQiokYaga",
       "rating": 9,
       "release_date": "1997"
@@ -1041,6 +1124,7 @@
       "title": "拯救大兵瑞恩",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/148812467e-7202-4937-a786-f82407b411e0.jpg",
       "category": "movie",
+      "-": "As U.S. troops storm the beaches of Normandy, three brothers lie dead on the battlefield, with a fourth trapped behind enemy lines. Ranger captain John Miller and seven men are tasked with penetrating German-held territory and bringing the boy home.",
       "url": "/movie/0jz8N9vV9W9jEK0UXFw6vB",
       "rating": 8.7,
       "release_date": "1998"
@@ -1050,9 +1134,10 @@
   {
     "item": {
       "uuid": "2tSJxAsDhJSGEdmb023Lgy",
-      "title": "色·戒",
+      "title": "色，戒",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/13b4e0e03c-c438-4b1c-962d-839a489ecec1.jpg",
       "category": "movie",
+      "-": "During World War II era, a young woman, Wang Jiazhi, gets swept up in a dangerous game of emotional intrigue with a powerful political figure, Mr. Yee.",
       "url": "/movie/2tSJxAsDhJSGEdmb023Lgy",
       "rating": 8.7,
       "release_date": "2007"
@@ -1065,6 +1150,7 @@
       "title": "阳光灿烂的日子",
       "cover_image_url": "https://neodb.social/m/item/movie/2023/02/02/b4e3ebc3-fd88-4e8f-a2cf-ba7a85cbf7ec.webp",
       "category": "movie",
+      "-": "1994 film by Jiang Wen",
       "url": "/movie/5Qud7r50mIyR1ZToMUKChu",
       "rating": 8.6,
       "release_date": "1994"
@@ -1074,9 +1160,10 @@
   {
     "item": {
       "uuid": "75xnIJtis3D92xz0xtKlHZ",
-      "title": "一代宗师终极版",
+      "title": "一代宗师",
       "cover_image_url": "https://neodb.social/m/item/movie/2023/05/17/542ea8a4-8766-4e72-87be-68dd26b6cd0a.webp",
       "category": "movie",
+      "-": "Ip Man's peaceful life in Foshan changes after Gong Yutian seeks an heir for his family in Southern China. Ip Man then meets Gong Er who challenges him for the sake of regaining her family's honor. After the Second Sino-Japanese War, Ip Man moves to Hong Kong and struggles to provide for his family. In the mean time, Gong Er chooses the path of vengeance after her father was killed by Ma San.",
       "url": "/movie/75xnIJtis3D92xz0xtKlHZ",
       "rating": 8.1,
       "release_date": "2013"
@@ -1086,9 +1173,10 @@
   {
     "item": {
       "uuid": "4i77XtzQUoz8ORPTdB3uOL",
-      "title": "2012",
+      "title": "2012地球毁灭",
       "cover_image_url": "https://neodb.social/m/item/doubanmovie/2026/08/04/0000c498-dcbf-4acc-a800-ea39123ab2bc.webp",
       "category": "movie",
+      "-": "Dr. Adrian Helmsley, part of a worldwide geophysical team investigating the effect on the earth of radiation from unprecedented solar storms, learns that the earth's core is heating up. He warns U.S. President Thomas Wilson that the crust of the earth is becoming unstable and that without proper preparations for saving a fraction of the world's population, the entire race is doomed. Meanwhile, writer Jackson Curtis stumbles on the same information. While the world's leaders race to build \"arks\" to escape the impending cataclysm, Curtis struggles to find a way to save his family. Meanwhile, volcanic eruptions and earthquakes of unprecedented strength wreak havoc around the world.",
       "url": "/movie/4i77XtzQUoz8ORPTdB3uOL",
       "rating": 7.3,
       "release_date": "2009"
@@ -1098,9 +1186,10 @@
   {
     "item": {
       "uuid": "3RrgK18gVbIlS5iSjnKip0",
-      "title": "末代皇帝 The Last Emperor (1987)",
+      "title": "末代皇帝",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/02/14/24ddfb7b-671f-4879-9ab7-ad74278de9d0.jpeg",
       "category": "movie",
+      "-": "A dramatic history of Pu Yi, the last of the Emperors of China, from his lofty birth and brief reign in the Forbidden City, the object of worship by half a billion people; through his abdication, his decline and dissolute lifestyle; his exploitation by the invading Japanese, and finally to his obscure existence as just another peasant worker in the People's Republic.",
       "url": "/movie/3RrgK18gVbIlS5iSjnKip0",
       "rating": 9.3,
       "release_date": "1987"
@@ -1110,9 +1199,10 @@
   {
     "item": {
       "uuid": "6lmKwAYss3F8OKFt2htNE7",
-      "title": "致青春",
+      "title": "致我们终将逝去的青春",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/152a013281-e4e0-4269-bd76-d072b1c25698.jpg",
       "category": "movie",
+      "-": "2013 Chinese drama film directed by Zhao Wei",
       "url": "/movie/6lmKwAYss3F8OKFt2htNE7",
       "rating": 5.6,
       "release_date": "2013"
@@ -1122,9 +1212,10 @@
   {
     "item": {
       "uuid": "2G4L7gQHoNsr2ebKb1BhXC",
-      "title": "纳棺师",
+      "title": "入殓师",
       "cover_image_url": "https://neodb.social/m/item/tmdb_movie/2025/03/01/04444275-7d80-4166-b673-f6a80f8c1be1.jpg",
       "category": "movie",
+      "-": "Daigo, a cellist, is laid off from his orchestra and moves with his wife back to his small hometown where the living is cheaper. Thinking he’s applying for a job at a travel agency he finds he’s being interviewed for work with departures of a more permanent nature – as an undertaker’s assistant.",
       "url": "/movie/2G4L7gQHoNsr2ebKb1BhXC",
       "rating": 8.6,
       "release_date": "2008"
@@ -1137,6 +1228,7 @@
       "title": "乘风破浪",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15230a57b3-212f-43d6-a508-2da9daad45fc.jpg",
       "category": "movie",
+      "-": "When a son attempts to reconcile with his father, a series of fateful events allow him to experience the father's life in the past.",
       "url": "/movie/5oHFtDtbvqNlN2AgB1ZPxL",
       "rating": 6.1,
       "release_date": "2017"
@@ -1149,6 +1241,7 @@
       "title": "人在囧途",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1528a6830f-bb98-43b8-a8c4-657f8d0631b6.jpg",
       "category": "movie",
+      "-": "A boss of a toy corporation, Chenggong Li, tries to head back to Chan Sar to celebrate the Chinese New Year with his family. However, plans don't go as smoothly after he crosses paths with a stranger, Geng Niu.",
       "url": "/movie/5e6lTFw72btgyNpmkg0fPD",
       "rating": 7.1,
       "release_date": "2010"
@@ -1161,6 +1254,7 @@
       "title": "金陵十三钗",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/155af47472-cc83-4304-8b5c-b0c9a5d554e7.jpg",
       "category": "movie",
+      "-": "2011 film directed by Zhang Yimou",
       "url": "/movie/4EgUZ8Q66lYax2peTrW5ci",
       "rating": 7.4,
       "release_date": "2011"
@@ -1170,9 +1264,10 @@
   {
     "item": {
       "uuid": "5bh8eg2ZuwTZuWRzRzcnMB",
-      "title": "铳梦：战斗天使",
+      "title": "阿丽塔：战斗天使",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/166a8c2d88-bbee-4c40-965d-30666d6bba4e.jpg",
       "category": "movie",
+      "-": "2019 film directed by Robert Rodriguez",
       "url": "/movie/5bh8eg2ZuwTZuWRzRzcnMB",
       "rating": 7,
       "release_date": "2019"
@@ -1185,6 +1280,7 @@
       "title": "七月与安生",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15d3b00121-de78-4e1f-90a3-93a70ce02392.jpg",
       "category": "movie",
+      "-": "The films spans two decades as the story unfolds in a series of flashbacks that begin when Qiyue and Ansheng were just thirteen. The two became inseparable until they met a boy who ended up tearing their lives apart.",
       "url": "/movie/6LoMqLR9IGtJ8UwrVAJxzZ",
       "rating": 7.1,
       "release_date": "2016"
@@ -1194,9 +1290,10 @@
   {
     "item": {
       "uuid": "1EorKpdrqwhOPLLIeyBSWo",
-      "title": "暗夜骑士崛起",
+      "title": "蝙蝠侠：黑暗骑士崛起",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/13dcf8aa5d-bd61-436f-841c-218dde1598f6.jpg",
       "category": "movie",
+      "-": "Following the death of District Attorney Harvey Dent, Batman assumes responsibility for Dent's crimes to protect the late attorney's reputation and is subsequently hunted by the Gotham City Police Department. Eight years later, Batman encounters the mysterious Selina Kyle and the villainous Bane, a new terrorist leader who overwhelms Gotham's finest. The Dark Knight resurfaces to protect a city that has branded him an enemy.",
       "url": "/movie/1EorKpdrqwhOPLLIeyBSWo",
       "rating": 8.5,
       "release_date": "2012"
@@ -1206,9 +1303,10 @@
   {
     "item": {
       "uuid": "0372aKuiEqCv83eXBuabCs",
-      "title": "鬼吹灯",
+      "title": "寻龙诀",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1674506c02-8b3c-4d4f-9f0e-00cdae0dab43.jpg",
       "category": "movie",
+      "-": "2015 Chinese film directed by Wu Ershan",
       "url": "/movie/0372aKuiEqCv83eXBuabCs",
       "rating": 6.7,
       "release_date": "2015"
@@ -1218,9 +1316,10 @@
   {
     "item": {
       "uuid": "40cfCg1qsYluVauoxY5Oes",
-      "title": "情定西雅图",
+      "title": "北京遇上西雅图",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15022b69b2-5ab9-443b-bf0f-d243a9c12f0d.jpg",
       "category": "movie",
+      "-": "2013 film directed by Xue Xiaolu",
       "url": "/movie/40cfCg1qsYluVauoxY5Oes",
       "rating": 6.5,
       "release_date": "2013"
@@ -1230,9 +1329,10 @@
   {
     "item": {
       "uuid": "3hD43Qk0eUcU6grfX8wE19",
-      "title": "人生",
+      "title": "活着",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/145f861699-f73a-4881-8146-9f775950635b.jpg",
       "category": "movie",
+      "-": "1994 Chinese film directed by Zhang Yimou",
       "url": "/movie/3hD43Qk0eUcU6grfX8wE19",
       "rating": 9,
       "release_date": "1994"
@@ -1245,6 +1345,7 @@
       "title": "敦刻尔克",
       "cover_image_url": "https://neodb.social/m/item/imdb/2026/12/09/47840c35-bc7b-4fe0-8194-4af84b19dc8e.jpg",
       "category": "movie",
+      "-": "The story of the miraculous evacuation of Allied soldiers from Belgium, Britain, Canada and France, who were cut off and surrounded by the German army from the beaches and harbour of Dunkirk between May 26th and June 4th 1940 during World War II.",
       "url": "/movie/2V5JzwI8AsHEqfEYqx0pzY",
       "rating": 8.3,
       "release_date": "2017"
@@ -1257,6 +1358,7 @@
       "title": "疯狂的石头",
       "cover_image_url": "https://neodb.social/m/item/movie/2023/05/14/31bc2bb5-7210-4ed0-891c-520075ac36e7.webp",
       "category": "movie",
+      "-": "2006 Chinese film from Ning Hao",
       "url": "/movie/1qb5WP9J411ADbsfolYr4h",
       "rating": 8.2,
       "release_date": "2006"
@@ -1266,9 +1368,10 @@
   {
     "item": {
       "uuid": "3kenDPe2q8jmtQh3ui9EXF",
-      "title": "黄了一个来月(豆友译名)",
+      "title": "失恋33天",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1561b5d15a-4f43-4d0b-9490-4402d3768d78.jpg",
       "category": "movie",
+      "-": "2011 film directed by Hua-Tao Teng",
       "url": "/movie/3kenDPe2q8jmtQh3ui9EXF",
       "rating": 6.7,
       "release_date": "2011"
@@ -1278,9 +1381,10 @@
   {
     "item": {
       "uuid": "1g09N0yiMHxwnwGFlRTLlV",
-      "title": "唐探",
+      "title": "唐人街探案",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15568d4a23-5ef0-4cba-96f4-487d3babbaa8.jpg",
       "category": "movie",
+      "-": "After being rejected from the police college, a mannerly man travels to Bangkok where he and an energetic distant relative must solve a murder case.",
       "url": "/movie/1g09N0yiMHxwnwGFlRTLlV",
       "rating": 6.8,
       "release_date": "2015"
@@ -1293,6 +1397,7 @@
       "title": "血战钢锯岭",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/150723281a-b7e9-40ae-8c35-16c18cc6692a.jpg",
       "category": "movie",
+      "-": "WWII American Army Medic Desmond T. Doss, who served during the Battle of Okinawa, refuses to kill people and becomes the first Conscientious Objector in American history to receive the Congressional Medal of Honor.",
       "url": "/movie/3XgtUjRhVKtoHFVtMtefq4",
       "rating": 8.3,
       "release_date": "2016"
@@ -1302,9 +1407,10 @@
   {
     "item": {
       "uuid": "1ctdpRzZj96ZUShlJC9yVz",
-      "title": "湄公河",
+      "title": "湄公河行动",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15881fc78e-fd01-4cab-aa49-030c330e48dd.jpg",
       "category": "movie",
+      "-": "2016 film by Dante Lam",
       "url": "/movie/1ctdpRzZj96ZUShlJC9yVz",
       "rating": 7.3,
       "release_date": "2016"
@@ -1314,9 +1420,10 @@
   {
     "item": {
       "uuid": "79xI5OWqu8YpRy91nH4P0V",
-      "title": "功夫3D",
+      "title": "功夫",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/135717365f-c912-4679-9f01-b05fcca43095.jpg",
       "category": "movie",
+      "-": "It's the 1940s, and the notorious Axe Gang terrorizes Shanghai. Small-time criminals Sing and Bone hope to join, but they only manage to make lots of very dangerous enemies. Fortunately for them, kung fu masters and hidden strength can be found in unlikely places. Now they just have to take on the entire Axe Gang.",
       "url": "/movie/79xI5OWqu8YpRy91nH4P0V",
       "rating": 8.4,
       "release_date": "2004"
@@ -1326,9 +1433,10 @@
   {
     "item": {
       "uuid": "7TjcwpRxvBblxskweu2EFo",
-      "title": "空中城堡“拉普他”",
+      "title": "天空之城",
       "cover_image_url": "https://neodb.social/m/item/bangumi/2025/01/14/51f5e633-13f8-4bd8-86af-21156025e9b0.jpg",
       "category": "movie",
+      "-": "A young boy and a girl with a magic crystal must race against pirates and foreign agents in a search for a legendary floating castle.",
       "url": "/movie/7TjcwpRxvBblxskweu2EFo",
       "rating": 8.9,
       "release_date": "1986"
@@ -1338,9 +1446,10 @@
   {
     "item": {
       "uuid": "4cTcCSwAMsVDA5d0OGS0xR",
-      "title": "无声呐喊",
+      "title": "熔炉",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15c2a7d9fb-6ae0-4437-8860-d638f4e239f4.jpg",
       "category": "movie",
+      "-": "Based on actual events that took place at Gwangju Inhwa School for the hearing-impaired, where young deaf students were the victims of repeated sexual assaults by faculty members over a period of five years in the early 2000s.",
       "url": "/movie/4cTcCSwAMsVDA5d0OGS0xR",
       "rating": 9.1,
       "release_date": "2011"
@@ -1353,6 +1462,7 @@
       "title": "老炮儿",
       "cover_image_url": "https://neodb.social/m/item/movie/2023/02/16/918b1177-ef27-4f62-853c-d95b82eca6b9.webp",
       "category": "movie",
+      "-": "2015 film by Guan Hu",
       "url": "/movie/6eCRaqynE3ISWPWgEStp63",
       "rating": 7.2,
       "release_date": "2015"
@@ -1365,6 +1475,7 @@
       "title": "驴得水",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15b5fa8d7e-ad33-4736-a9db-f39c6613b08b.jpg",
       "category": "movie",
+      "-": "2016 Chinese film",
       "url": "/movie/0Z2iixXjapnXKu8V0wUYtj",
       "rating": 8,
       "release_date": "2016"
@@ -1374,9 +1485,10 @@
   {
     "item": {
       "uuid": "0NWnd19YM31Ze9WBXt1m0i",
-      "title": "加勒比海盗：黑珍珠的诅咒",
+      "title": "加勒比海盗",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/140227e919-2d47-4f7b-b04d-35b8fc7dbd91.jpg",
       "category": "movie",
+      "-": "Jack Sparrow, a freewheeling 18th-century pirate, quarrels with a rival pirate bent on pillaging Port Royal. When the governor's daughter is kidnapped, Sparrow decides to help the girl's love save her.",
       "url": "/movie/0NWnd19YM31Ze9WBXt1m0i",
       "rating": 8.4,
       "release_date": "2003"
@@ -1389,6 +1501,7 @@
       "title": "喜剧之王",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1568906669-00c1-4f62-a7b2-24068159e264.jpg",
       "category": "movie",
+      "-": "1999 film by Stephen Chow, Lee Lik-chi",
       "url": "/movie/2oj30A1hDus2wDRd2obyVU",
       "rating": 8.5,
       "release_date": "1999"
@@ -1401,6 +1514,7 @@
       "title": "美人鱼",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15441d0fe9-fa9b-4fb8-b41c-16f4b4d500ea.jpg",
       "category": "movie",
+      "-": "A playboy business tycoon, Liu Xuan, purchases the Green Gulf, a wildlife reserve, for a sea reclamation project, and uses sonar technology to get rid of the sea life in the area. Unknown to him, the Green Gulf is the home of merpeople, and the sonar has caused many of them to succumb to illness or die. Xuan's business ventures in the area are threatened when he crosses paths with the mermaid, Shan, who is sent to avenge her people.",
       "url": "/movie/0i7tT8JBSvQaBimBf34r90",
       "rating": 5.8,
       "release_date": "2016"
@@ -1410,9 +1524,10 @@
   {
     "item": {
       "uuid": "33LWgbD3AIK7K8wSxAhtTp",
-      "title": "格斗俱乐部",
+      "title": "搏击俱乐部",
       "cover_image_url": "https://neodb.social/m/item/movie/2025/03/20/cd31b0e5-a9bc-41fa-be6a-84274cb31815.jpeg",
       "category": "movie",
+      "-": "A ticking-time-bomb insomniac and a slippery soap salesman channel primal male aggression into a shocking new form of therapy. Their concept catches on, with underground \"fight clubs\" forming in every town, until an eccentric gets in the way and ignites an out-of-control spiral toward oblivion.",
       "url": "/movie/33LWgbD3AIK7K8wSxAhtTp",
       "rating": 9,
       "release_date": "1999"
@@ -1425,6 +1540,7 @@
       "title": "教父",
       "cover_image_url": "https://neodb.social/m/item/tmdb_movie/2026/07/27/e26c144b-6c9f-45a7-9112-01670bf3ce5a.jpg",
       "category": "movie",
+      "-": "Spanning the years 1945 to 1955, a chronicle of the fictional Italian-American Corleone crime family. When organized crime family patriarch, Vito Corleone barely survives an attempt on his life, his youngest son, Michael steps in to take care of the would-be killers, launching a campaign of bloody revenge.",
       "url": "/movie/6TlNfO3Svt0mcuUh67RnpO",
       "rating": 9.1,
       "release_date": "1972"
@@ -1437,6 +1553,7 @@
       "title": "夏洛特烦恼",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15d0883f9f-f849-4054-9b49-e021f380f73b.jpg",
       "category": "movie",
+      "-": "A middle-aged loser travels back in time to his high scool years to put his life on the right track.",
       "url": "/movie/0S6OeEAjL7DhWm3lGecNby",
       "rating": 6.5,
       "release_date": "2015"
@@ -1446,9 +1563,10 @@
   {
     "item": {
       "uuid": "3FOCY6WFgq7uG8vmbgM5io",
-      "title": "人在囧途2",
+      "title": "人再囧途之泰囧",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/154d1c02fe-eaef-453f-b237-2052890e0a5e.jpg",
       "category": "movie",
+      "-": "2012 Chinese film directed by Xu Zheng",
       "url": "/movie/3FOCY6WFgq7uG8vmbgM5io",
       "rating": 6.6,
       "release_date": "2012"
@@ -1458,9 +1576,10 @@
   {
     "item": {
       "uuid": "1MY6Lcjbc6Ntund3dMxrL6",
-      "title": "玛琳娜",
+      "title": "西西里的美丽传说",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1491639d39-3c0e-4724-bfe3-4cde156a927d.jpg",
       "category": "movie",
+      "-": "During WWII, a teenage boy discovering himself becomes love-stricken by Malèna, a sensual woman living in a small, narrow-minded Italian town.",
       "url": "/movie/1MY6Lcjbc6Ntund3dMxrL6",
       "rating": 8.6,
       "release_date": "2000"
@@ -1473,6 +1592,7 @@
       "title": "唐伯虎点秋香",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/13147ff4ca-6cbb-411e-b76d-6c6a9b1a2687.jpg",
       "category": "movie",
+      "-": "1993 film by Lee Lik-chi",
       "url": "/movie/1fKHXCvbIgYKCk7PXmbilA",
       "rating": 8.2,
       "release_date": "1993"
@@ -1482,9 +1602,10 @@
   {
     "item": {
       "uuid": "3AtljwtTdzePF9IKtsW9TB",
-      "title": "不可触摸",
+      "title": "触不可及",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15ea8abbf5-34b4-4354-a74a-4bd75ae8cf66.jpg",
       "category": "movie",
+      "-": "A true story of two men who should never have met – a quadriplegic aristocrat who was injured in a paragliding accident and a young man from the projects.",
       "url": "/movie/3AtljwtTdzePF9IKtsW9TB",
       "rating": 8.8,
       "release_date": "2011"
@@ -1494,9 +1615,10 @@
   {
     "item": {
       "uuid": "41bYRpQkGrnC1kRYyL4BmS",
-      "title": "蝙蝠侠-黑夜之神(港)",
+      "title": "蝙蝠侠：黑暗骑士",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/13ebc0ea8c-ae2c-4329-93be-c1970a37e20d.jpg",
       "category": "movie",
+      "-": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known to the terrified citizens of Gotham as the Joker.",
       "url": "/movie/41bYRpQkGrnC1kRYyL4BmS",
       "rating": 9.1,
       "release_date": "2008"
@@ -1506,9 +1628,10 @@
   {
     "item": {
       "uuid": "17LPNra5Jn5G1Kiu5tVuyy",
-      "title": "尸速列车(台)",
+      "title": "釜山行",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1342c2c8f4-6447-4008-9f51-2fcd641c4799.jpg",
       "category": "movie",
+      "-": "When a zombie virus pushes Korea into a state of emergency, those trapped on an express train to Busan must fight for their own survival.",
       "url": "/movie/17LPNra5Jn5G1Kiu5tVuyy",
       "rating": 7.8,
       "release_date": "2016"
@@ -1521,6 +1644,7 @@
       "title": "那些年，我们一起追的女孩",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1543c7fce4-2f1d-402b-b4b1-27a1a74d76bb.jpg",
       "category": "movie",
+      "-": "A group of close friends who attend a private school all have a debilitating crush on the sunny star pupil, Shen Chia-yi. The only member of the group who claims not to is Ko Ching-teng, but he ends up loving her as well.",
       "url": "/movie/7kjsxA6O0pN9N0ECKa9JVG",
       "rating": 7.7,
       "release_date": "2011"
@@ -1530,9 +1654,10 @@
   {
     "item": {
       "uuid": "0cWIcheu8UEhIRKRnPriuu",
-      "title": "新战死沙场",
+      "title": "战狼2",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15592aceaa-38c2-4c47-ad69-e8e41d11a7fb.jpg",
       "category": "movie",
+      "-": "2017 Chinese action film by Wu Jing",
       "url": "/movie/0cWIcheu8UEhIRKRnPriuu",
       "rating": 5.7,
       "release_date": "2017"
@@ -1542,9 +1667,10 @@
   {
     "item": {
       "uuid": "1XJWHHt2ZGaHDZDywAqVVx",
-      "title": "V怪客（台）",
+      "title": "V字仇杀队",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/305e9bf79f-f5f0-4c2a-b81a-644da653bc12.jpg",
       "category": "movie",
+      "-": "In a world in which Great Britain has become a fascist state, a masked vigilante known only as “V” conducts guerrilla warfare against the oppressive British government. When V rescues a young woman from the secret police, he finds in her an ally with whom he can continue his fight to free the people of Britain.",
       "url": "/movie/1XJWHHt2ZGaHDZDywAqVVx",
       "rating": 8.8,
       "release_date": "2005"
@@ -1554,9 +1680,10 @@
   {
     "item": {
       "uuid": "7I0X1RnNmIc8PEOnGsjJ5G",
-      "title": "西游记第101回之月光宝盒",
+      "title": "大话西游之月光宝盒",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/13e99a10f0-76d0-4038-b4f6-d02a2ed7a383.jpg",
       "category": "movie",
+      "-": "When the Goddess of Happiness tosses the Longevity Monk and his disciples out of heaven (because the Monkey King tried to attain immortality), the Monkey King is reincarnated as the Joker. He now spends his time chasing two jealous women. When one of them is dying, the Joker goes back in time in an attempt to save her.",
       "url": "/movie/7I0X1RnNmIc8PEOnGsjJ5G",
       "rating": 8.6,
       "release_date": "1995"
@@ -1566,9 +1693,10 @@
   {
     "item": {
       "uuid": "6fL5ox33A5OoM1OdUarTqn",
-      "title": "歌声伴我心(港)",
+      "title": "放牛班的春天",
       "cover_image_url": "https://neodb.social/m/item/movie/2023/04/28/581b1b98-9a6e-45b4-809f-a39b705876d5.webp",
       "category": "movie",
+      "-": "2004 film by Christophe Barratier",
       "url": "/movie/6fL5ox33A5OoM1OdUarTqn",
       "rating": 9.1,
       "release_date": "2004"
@@ -1578,9 +1706,10 @@
   {
     "item": {
       "uuid": "0c0WkLq3zobatTWPrKagFP",
-      "title": "君之名",
+      "title": "你的名字。",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15e6ca679d-2d3d-4e6e-86c6-0e8580f01846.jpg",
       "category": "movie",
+      "-": "High schoolers Mitsuha and Taki are complete strangers living separate lives. But one night, they suddenly switch places. Mitsuha wakes up in Taki’s body, and he in hers. This bizarre occurrence continues to happen randomly, and the two must adjust their lives around each other.",
       "url": "/movie/0c0WkLq3zobatTWPrKagFP",
       "rating": 8.2,
       "release_date": "2016"
@@ -1593,6 +1722,7 @@
       "title": "忠犬八公的故事",
       "cover_image_url": "https://neodb.social/m/item/imdb/2023/09/24/081107b4-5d7d-4465-8c47-ca0ade0424af.jpg",
       "category": "movie",
+      "-": "A drama based on the true story of a college professor's bond with the abandoned dog he takes into his home.",
       "url": "/movie/7n13RXkBRJlMkrLKTBejvD",
       "rating": 8.8,
       "release_date": "2009"
@@ -1602,9 +1732,10 @@
   {
     "item": {
       "uuid": "70XFNgP9EiqlvREPNVbT7O",
-      "title": "西游记大结局之仙侣奇缘",
+      "title": "大话西游之大圣娶亲",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/13bef5e4f5-105e-436d-b580-7f223a167cb7.jpg",
       "category": "movie",
+      "-": "This sequel to \"Pandora's Box\" continues director Jeffrey Lau's adaptation of the Buddhism saga \"Journey to the West\". Stranded five centuries in the past, Joker Monkey King must battle a variety of monsters, seductive women and super-powered villains to save the dying Pak Jing-Jing.",
       "url": "/movie/70XFNgP9EiqlvREPNVbT7O",
       "rating": 8.9,
       "release_date": "1995"
@@ -1614,9 +1745,10 @@
   {
     "item": {
       "uuid": "7YokK8HuhFi8EwCtl7lGM5",
-      "title": "摔跤家族",
+      "title": "摔跤吧！爸爸",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1502c1ffd2-6210-4a80-b843-27465766fc86.jpg",
       "category": "movie",
+      "-": "Dangal is an extraordinary true story based on the life of Mahavir Singh and his two daughters, Geeta and Babita Phogat. The film traces the inspirational journey of a father who trains his daughters to become world class wrestlers.",
       "url": "/movie/7YokK8HuhFi8EwCtl7lGM5",
       "rating": 8.6,
       "release_date": "2016"
@@ -1629,6 +1761,7 @@
       "title": "当幸福来敲门",
       "cover_image_url": "https://neodb.social/m/item/imdb/2026/12/09/042c3db0-f888-4fee-a587-57dd0603688c.jpg",
       "category": "movie",
+      "-": "A struggling salesman takes custody of his son as he's poised to begin a life-changing professional career.",
       "url": "/movie/1j6gaZEDVK1IDx4CWMhV5q",
       "rating": 8.4,
       "release_date": "2006"
@@ -1641,6 +1774,7 @@
       "title": "让子弹飞",
       "cover_image_url": "https://neodb.social/m/item/movie/2023/05/14/c6b6a72c-2a26-487c-9c3f-54c23cf4ca9e.webp",
       "category": "movie",
+      "-": "When circumstances force an outlaw to impersonate a county governor and clean up a corrupt town, the Robin Hood figure finds himself in a showdown with the local godfather.",
       "url": "/movie/3W1p0hQhFGBgOYN4o0E3cT",
       "rating": 8.8,
       "release_date": "2010"
@@ -1651,9 +1785,10 @@
   {
     "item": {
       "uuid": "2yRHCS7gP1d89K58GkRh8K",
-      "title": "传奇1900",
+      "title": "海上钢琴师",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/14eea8a313-2a6d-40fc-96b6-90594849b23d.jpg",
       "category": "movie",
+      "-": "1998 film by Giuseppe Tornatore",
       "url": "/movie/2yRHCS7gP1d89K58GkRh8K",
       "rating": 9,
       "release_date": "1998"
@@ -1663,9 +1798,10 @@
   {
     "item": {
       "uuid": "78hXBnbUuPhcRn1igYZF6F",
-      "title": "梧桐树之恋",
+      "title": "怦然心动",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/14b547e445-785d-44e9-a690-9f9ce7ab8999.jpg",
       "category": "movie",
+      "-": "When Juli meets Bryce in the second grade, she knows it's true love. After spending six years trying to convince Bryce the same, she's ready to give up - until he starts to reconsider.",
       "url": "/movie/78hXBnbUuPhcRn1igYZF6F",
       "rating": 8.5,
       "release_date": "2010"
@@ -1675,9 +1811,10 @@
   {
     "item": {
       "uuid": "0ewq8wWrMcsGAsi7TC6FB1",
-      "title": "铁达尼号(港/台)",
+      "title": "泰坦尼克号",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1419ca07b1-ec55-4e55-9bd9-c27df39495b6.jpg",
       "category": "movie",
+      "-": "101-year-old Rose DeWitt Bukater tells the story of her life aboard the Titanic, 84 years later. A young Rose boards the ship with her mother and fiancé. Meanwhile, Jack Dawson and Fabrizio De Rossi win third-class tickets aboard the ship. Rose tells the whole story from Titanic's departure through to its death—on its first and last voyage—on April 15, 1912.",
       "url": "/movie/0ewq8wWrMcsGAsi7TC6FB1",
       "rating": 9.1,
       "release_date": "1997"
@@ -1687,9 +1824,10 @@
   {
     "item": {
       "uuid": "4RQwAeTa5E2DKPPbFt4UVJ",
-      "title": "霸王別姬",
+      "title": "霸王别姬",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/10/17/439d1b59-0a6d-469c-b961-57cb4adfb543.jpeg",
       "category": "movie",
+      "-": "Two boys meet at an opera training school in Peking in 1924. Their resulting friendship will span nearly 70 years and endure some of the most troublesome times in China's history.",
       "url": "/movie/4RQwAeTa5E2DKPPbFt4UVJ",
       "rating": 9.5,
       "release_date": "1993"
@@ -1699,9 +1837,10 @@
   {
     "item": {
       "uuid": "7RwHsgClhqDwb3vCzBNACZ",
-      "title": "福雷斯特·冈普",
+      "title": "阿甘正传",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/13d1567d07-417b-4b7b-8356-5d0b87f43128.jpg",
       "category": "movie",
+      "-": "A man with a low IQ has accomplished great things in his life and been present during significant historic events—in each case, far exceeding what anyone imagined he could do. But despite all he has achieved, his one true love eludes him.",
       "url": "/movie/7RwHsgClhqDwb3vCzBNACZ",
       "rating": 9,
       "release_date": "1994"
@@ -1711,9 +1850,10 @@
   {
     "item": {
       "uuid": "1tinbILMzwlY1GWoo89qfL",
-      "title": "千与千寻的神隐",
+      "title": "千与千寻",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/144ed58222-783e-4bf5-9563-399c6f0c2b3d.jpg",
       "category": "movie",
+      "-": "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family.",
       "url": "/movie/1tinbILMzwlY1GWoo89qfL",
       "rating": 9.3,
       "release_date": "2001"
@@ -1723,9 +1863,10 @@
   {
     "item": {
       "uuid": "0RZzjvRiIB3ywsyEToOhq7",
-      "title": "杀手里昂",
+      "title": "这个杀手不太冷",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/14bd0a7d78-fda5-47f9-9d6c-8fbf573ce8c3.jpg",
       "category": "movie",
+      "-": "Léon, the top hit man in New York, has earned a rep as an effective \"cleaner\". But when his next-door neighbors are wiped out by a loose-cannon DEA agent, he becomes the unwilling custodian of 12-year-old Mathilda. Before long, Mathilda's thoughts turn to revenge, and she considers following in Léon's footsteps.",
       "url": "/movie/0RZzjvRiIB3ywsyEToOhq7",
       "rating": 9.1,
       "release_date": "1994"
@@ -1735,9 +1876,10 @@
   {
     "item": {
       "uuid": "6SAqdyMEu3kGepBN0mHZAr",
-      "title": "消香克的救赎",
+      "title": "肖申克的救赎",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/14e5043627-8e2d-43c0-a6cc-a8e05d8115d3.jpg",
       "category": "movie",
+      "-": "Imprisoned in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During his long stretch in prison, Dufresne comes to be admired by the other inmates -- including an older prisoner named Red -- for his integrity and unquenchable sense of hope.",
       "url": "/movie/6SAqdyMEu3kGepBN0mHZAr",
       "rating": 9.4,
       "release_date": "1994"
@@ -1750,6 +1892,7 @@
       "title": "推拿",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15a2f45055-f7fd-4e4c-ba2b-c9438595671d.jpg",
       "category": "movie",
+      "-": "2014 film directed by Lou Ye",
       "url": "/movie/4WzBsUhzv4IXog2TYyJAP4",
       "rating": 8,
       "release_date": "2014"
@@ -1760,9 +1903,10 @@
   {
     "item": {
       "uuid": "0wuHeSHIeXLtezLCsssmnf",
-      "title": "春热",
+      "title": "春风沉醉的夜晚",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15ef885c05-3eb7-48f9-8a51-ffc98674447b.jpg",
       "category": "movie",
+      "-": "2009 Chinese film by Lou Ye",
       "url": "/movie/0wuHeSHIeXLtezLCsssmnf",
       "rating": 8.1,
       "release_date": "2009"
@@ -1776,6 +1920,7 @@
       "title": "苏州河",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/16f8ecf183-944c-4ed5-8483-517794c2c393.jpg",
       "category": "movie",
+      "-": "上海苏州河上，用摩托车替人送货的马达接下送接纯真少女牡丹的活，两人相处时，牡丹爱上马达，但就在她决定把终身托付给对方时，马达财迷心窍联合黑道朋友绑架了她，令牡丹心灰意冷跳进苏州河里。临跳前，牡丹丢下会变成美人鱼再寻马达的话。 五年后，为自己行为懊悔不迭的马达疑惑牡丹又回来了，开始四处找寻。当在某酒吧里看到扮美人鱼表演的美美时，马达认定她就是牡丹，然而美美不过是另一个痴情女子而已。",
       "url": "/movie/27IiRc4CWoit53EVUfSzAJ",
       "rating": 8,
       "release_date": "2000"
@@ -1786,9 +1931,10 @@
   {
     "item": {
       "uuid": "3JOY5ebOdSiqNFx73KQiCC",
-      "title": "性爱成瘾的女人(台)",
+      "title": "女性瘾者：第二部",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/14ca34b6da-2ca6-402a-94bc-9e5a7b748e26.jpg",
       "category": "movie",
+      "-": "The continuation of Joe's sexually dictated life delves into the darker aspects of her adult life and what led to her being in Seligman's care.",
       "url": "/movie/3JOY5ebOdSiqNFx73KQiCC",
       "rating": 7.9,
       "release_date": "2013"
@@ -1801,6 +1947,7 @@
       "title": "西虹市首富",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/161baa0173-8a4d-476f-8c9a-b29c9c8ee4b6.jpg",
       "category": "movie",
+      "-": "2018 Chinese film",
       "url": "/movie/0q3PQhCOfJbmp4yY5qoL31",
       "rating": 5.9,
       "release_date": "2018"
@@ -1810,9 +1957,10 @@
   {
     "item": {
       "uuid": "1OaWCbcMzYAp15438lDbjh",
-      "title": "一号玩家",
+      "title": "头号玩家",
       "cover_image_url": "https://neodb.social/m/item/fedi/2024/10/23/a22a5764-cfb6-4e2f-bbd6-254d0a241f3d.jpg",
       "category": "movie",
+      "-": "When the creator of a popular video game system dies, a virtual contest is created to compete for his fortune.",
       "url": "/movie/1OaWCbcMzYAp15438lDbjh",
       "rating": 8.3,
       "release_date": "2018"
@@ -1822,9 +1970,10 @@
   {
     "item": {
       "uuid": "4CSpCTD0WuYEHjbGs4sIbg",
-      "title": "红海风暴",
+      "title": "红海行动",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/154ff20ed0-6fd6-4eae-abad-0e6f970b885a.jpg",
       "category": "movie",
+      "-": "2018 film directed by Dante Lam",
       "url": "/movie/4CSpCTD0WuYEHjbGs4sIbg",
       "rating": 7.3,
       "release_date": "2018"
@@ -1834,9 +1983,10 @@
   {
     "item": {
       "uuid": "3oPFRDb6GNsBH5436CXR9I",
-      "title": "歌声离我远去",
+      "title": "芳华",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15a247ac03-ee4b-42bb-8cfa-60e08aa1af71.jpg",
       "category": "movie",
+      "-": "2017 film by Feng Xiaogang",
       "url": "/movie/3oPFRDb6GNsBH5436CXR9I",
       "rating": 7.1,
       "release_date": "2017"
@@ -1846,9 +1996,10 @@
   {
     "item": {
       "uuid": "6aJvUXvXU71FhrPcsNIoAe",
-      "title": "JOKER小丑（港）",
+      "title": "小丑",
       "cover_image_url": "https://neodb.social/m/item/fedi/2024/12/18/e1a4d84a-c39d-4094-8b75-b57f2eb31ce0.jpg",
       "category": "movie",
+      "-": "During the 1980s, a failed stand-up comedian is driven insane and turns to a life of crime and chaos in Gotham City while becoming an infamous psychopathic crime figure.",
       "url": "/movie/6aJvUXvXU71FhrPcsNIoAe",
       "rating": 8.3,
       "release_date": "2019"
@@ -1858,9 +2009,10 @@
   {
     "item": {
       "uuid": "4QU9PwK6I8KrtLKpwUmNm0",
-      "title": "大富翁",
+      "title": "一出好戏",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1663bcc4de-a15c-4d50-a3ab-13f9736bd689.jpg",
       "category": "movie",
+      "-": "2018 Chinese film directed by Huang Bo",
       "url": "/movie/4QU9PwK6I8KrtLKpwUmNm0",
       "rating": 6.8,
       "release_date": "2018"
@@ -1870,9 +2022,10 @@
   {
     "item": {
       "uuid": "0aZgqnqDb6gg3N37DHflTW",
-      "title": "修罗花",
+      "title": "血观音",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/10/17/cdb524c4-9fdc-4ab6-8a36-7a7d990fd836.jpeg",
       "category": "movie",
+      "-": "Madame Tang colludes and mediates between the government and the private businesses for the benefits of her all-female family. One case does not go according to plan, and an entire family close to Madame Tang fall victim to a gruesome murder. Ambition, desire and lust eventually change Tang's relationships with her own family forever.",
       "url": "/movie/0aZgqnqDb6gg3N37DHflTW",
       "rating": 8,
       "release_date": "2017"
@@ -1885,6 +2038,7 @@
       "title": "无双",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15f38a5ea2-9e29-43c4-b2f8-5ecaab181eda.jpg",
       "category": "movie",
+      "-": "2018 film directed by Felix Chong",
       "url": "/movie/5KWqEmDuouxLDveaNBnE8w",
       "rating": 7.6,
       "release_date": "2018"
@@ -1894,9 +2048,10 @@
   {
     "item": {
       "uuid": "04iYxtHOmn8RHmMm4velHN",
-      "title": "张艺谋电影“影”纪录片",
+      "title": "张艺谋和他的“影”",
       "cover_image_url": "https://neodb.social/m/movie/2021/11/27f557b599-5f1b-4ad7-b3cc-03985610262f.webp",
       "category": "movie",
+      "-": "Documentary about the making of Zhang Yimou's fiction movie Shadow.",
       "url": "/movie/04iYxtHOmn8RHmMm4velHN",
       "rating": 6.8,
       "release_date": "2018"
@@ -1909,6 +2064,7 @@
       "title": "大佛普拉斯",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15549546d0-412c-497b-8a7a-0bc94ac689f5.jpg",
       "category": "movie",
+      "-": "2017 film by Huang Hsin-yao",
       "url": "/movie/2r0tdYNi9CW69JXlsgDiS8",
       "rating": 8.8,
       "release_date": "2017"
@@ -1918,9 +2074,10 @@
   {
     "item": {
       "uuid": "0KclQ64vqNhi8oLY7A7f5r",
-      "title": "山野追踪",
+      "title": "暴裂无声",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15a11d69da-acf6-4e50-84e9-694c5bd53acd.jpg",
       "category": "movie",
+      "-": "2018 film by Xin Yukun",
       "url": "/movie/0KclQ64vqNhi8oLY7A7f5r",
       "rating": 8,
       "release_date": "2017"
@@ -1933,6 +2090,7 @@
       "title": "绿皮书",
       "cover_image_url": "https://neodb.social/m/item/imdb/2026/12/09/0b93d225-7b62-401d-bccd-402f29848156.jpg",
       "category": "movie",
+      "-": "Tony Lip, a bouncer in 1962, is hired to drive pianist Don Shirley on a tour through the Deep South in the days when African Americans, forced to find alternate accommodations and services due to segregation laws below the Mason-Dixon Line, relied on a guide called The Negro Motorist Green Book.",
       "url": "/movie/3QjgE0V4yaQGbcjGtpvRIz",
       "rating": 8.5,
       "release_date": "2018"
@@ -1942,9 +2100,10 @@
   {
     "item": {
       "uuid": "1tUKRo1QZg7JFsKogoQvun",
-      "title": "生命之路",
+      "title": "我不是药神",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/02/14/ffe09ef7-e2d1-43f4-86de-0e9c6bec6071.jpeg",
       "category": "movie",
+      "-": "2018 Chinese film",
       "url": "/movie/1tUKRo1QZg7JFsKogoQvun",
       "rating": 8.5,
       "release_date": "2018"
@@ -1954,9 +2113,10 @@
   {
     "item": {
       "uuid": "2FbIpCnpZOgzaIuo9GyTIy",
-      "title": "爱在樱花盛开时",
+      "title": "大象席地而坐",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/156a0d49bc-c17f-4722-ae0e-39f76f3136a7.jpg",
       "category": "movie",
+      "-": "2018 film",
       "url": "/movie/2FbIpCnpZOgzaIuo9GyTIy",
       "rating": 8.4,
       "release_date": "2018"
@@ -1969,6 +2129,7 @@
       "title": "嘉年华",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1524251a56-6389-4dda-a7e6-0f185fb8f095.jpg",
       "category": "movie",
+      "-": "In a small seaside town, two schoolgirls are assaulted by a middle-aged man in a motel. Mia, a teenager who was working on reception that night, is the only witness. For fear of losing her job, she says nothing. Meanwhile, 12-year-old Wen, one of the victims, finds that her troubles have only just begun. Trapped in a world that offers them no safety, Mia and Wen will have to find their own way out.",
       "url": "/movie/3aJP6qzZQD0DkeoQuqcFU5",
       "rating": 8.5,
       "release_date": "2017"
@@ -1981,6 +2142,7 @@
       "title": "波西米亚狂想曲",
       "cover_image_url": "https://neodb.social/m/item/imdb/2026/12/09/e64784e2-d6f7-4f32-8911-c832ddb1ceb9.jpg",
       "category": "movie",
+      "-": "Singer Freddie Mercury, guitarist Brian May, drummer Roger Taylor and bass guitarist John Deacon take the music world by storm when they form the rock 'n' roll band Queen in 1970. Hit songs become instant classics. When Mercury's increasingly wild lifestyle starts to spiral out of control, Queen soon faces its greatest challenge yet – finding a way to keep the band together amid the success and excess.",
       "url": "/movie/65A4qltTZtqX61Jwj9ODHE",
       "rating": 8.3,
       "release_date": "2018"
@@ -1993,6 +2155,7 @@
       "title": "寄生虫",
       "cover_image_url": "https://neodb.social/m/item/fedi/2025/01/20/ed66a414-64f8-41a7-9a6c-19242c2a1f67.jpg",
       "category": "movie",
+      "-": "All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood until they get entangled in an unexpected incident.",
       "url": "/movie/33r2iUvUw85I4QErBFtvkV",
       "rating": 8.4,
       "release_date": "2019"
@@ -2002,9 +2165,10 @@
   {
     "item": {
       "uuid": "172sd9JNRpgSurtNYosomN",
-      "title": "慌枪走板",
+      "title": "无名之辈",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15cd943477-b70e-44fa-b85d-86869783bdc2.jpg",
       "category": "movie",
+      "-": "2018 Chinese film",
       "url": "/movie/172sd9JNRpgSurtNYosomN",
       "rating": 7.7,
       "release_date": "2018"
@@ -2017,6 +2181,7 @@
       "title": "哪吒之魔童降世",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15f440c10b-6210-43ff-860d-907297628e18.jpg",
       "category": "movie",
+      "-": "The Primus extracts a Mixed Yuan Bead into a Spirit Seed and a Demon Pill. The Spirit Seed can be reincarnated as a human to help King Zhou establish a new dynasty, whereas the Demon Pill will create a devil threatening humanity. Ne Zha is the one who is destined to be the hero, but instead he becomes a devil incarnate, because the Spirit Seed and a Demon Pill are switched.",
       "url": "/movie/00mRnUS4JukAU8091gvE1H",
       "rating": 7.4,
       "release_date": "2019"
@@ -2026,9 +2191,10 @@
   {
     "item": {
       "uuid": "2S44tTR5oKyCAu0s9P5AUQ",
-      "title": "灰烬是最洁白的",
+      "title": "江湖儿女",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1463d18c77-9389-4a64-928a-91e0aaeb0ed7.jpg",
       "category": "movie",
+      "-": "2018 film directed by Jia Zhangke",
       "url": "/movie/2S44tTR5oKyCAu0s9P5AUQ",
       "rating": 7.4,
       "release_date": "2018"
@@ -2038,9 +2204,10 @@
   {
     "item": {
       "uuid": "3n86TYzc7HZQZ3NaQLBwuD",
-      "title": "之华",
+      "title": "你好，之华",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15034219f7-88f0-49e3-ae99-825136155f88.jpg",
       "category": "movie",
+      "-": "All Yuan Zhinan has left behind when she passed away is a letter and an invitation to a school reunion. Attending the reunion in lieu of her late elder sister, Zhihua accidentally runs into Yin Chuan, on whom she had a crush in her youth. As old memories are evoked, and correspondences travel through different contexts and times, Zhihua slowly uncovers the intricate story of the trio.",
       "url": "/movie/3n86TYzc7HZQZ3NaQLBwuD",
       "rating": 6.1,
       "release_date": "2018"
@@ -2050,9 +2217,10 @@
   {
     "item": {
       "uuid": "5TTX7VfN4GHX4HbwLILNpq",
-      "title": "万引き家族",
+      "title": "小偷家族",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1499c49ec6-6897-4f5a-80ea-8a225bf36d1c.jpg",
       "category": "movie",
+      "-": "2018 Japanese film",
       "url": "/movie/5TTX7VfN4GHX4HbwLILNpq",
       "rating": 8.8,
       "release_date": "2018"
@@ -2065,6 +2233,7 @@
       "title": "地久天长",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15771a5ab8-d707-4535-bf5d-a58bc52d4f8f.jpg",
       "category": "movie",
+      "-": "Two married couples adjust to the vast social and economic changes taking place in China from the 1980s to the present.",
       "url": "/movie/4ak4E8tIj7G8KCabFYZwPO",
       "rating": 7.4,
       "release_date": "2019"
@@ -2074,9 +2243,10 @@
   {
     "item": {
       "uuid": "205lTPMnTPiBhu0qxSkrVo",
-      "title": "佩佩",
+      "title": "过春天",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1543acc81f-0985-43de-a8bc-edb9649d21cc.jpg",
       "category": "movie",
+      "-": "2019 Chinese film",
       "url": "/movie/205lTPMnTPiBhu0qxSkrVo",
       "rating": 7.9,
       "release_date": "2018"
@@ -2086,9 +2256,10 @@
   {
     "item": {
       "uuid": "0FUZ6LeEVisTf0R38PDPVk",
-      "title": "风雨云",
+      "title": "风中有朵雨做的云",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1586f89fff-c532-46b7-980c-717083905d95.jfif",
       "category": "movie",
+      "-": "film directed by Lou Ye",
       "url": "/movie/0FUZ6LeEVisTf0R38PDPVk",
       "rating": 7.4,
       "release_date": "2018"
@@ -2098,9 +2269,10 @@
   {
     "item": {
       "uuid": "6mm951dJwKaWZdT2HkhBEM",
-      "title": "爱因斯坦和爱因斯坦",
+      "title": "狗十三",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/15d514432e-a535-493f-a4b6-c4b86e9f9916.jpg",
       "category": "movie",
+      "-": "2018 film directed by Cao Baoping",
       "url": "/movie/6mm951dJwKaWZdT2HkhBEM",
       "rating": 8.2,
       "release_date": "2013"
@@ -2110,9 +2282,10 @@
   {
     "item": {
       "uuid": "7gCiNfJpt4IfYMKVhf0UqT",
-      "title": "少年的你，如此美丽",
+      "title": "少年的你",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/153dcbfdda-18ce-4e61-9e13-1345dda39ccd.jpg",
       "category": "movie",
+      "-": "A bullied teenage girl forms an unlikely friendship with a mysterious young man who protects her from her assailants, while she copes with the pressures of her final examinations.",
       "url": "/movie/7gCiNfJpt4IfYMKVhf0UqT",
       "rating": 7.6,
       "release_date": "2019"
@@ -2122,9 +2295,10 @@
   {
     "item": {
       "uuid": "5PWw5ydIB4wy4fKRxgH6aw",
-      "title": "性爱成瘾的女人(台)",
+      "title": "女性瘾者：第一部",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/1587c2bfec-90cc-4aea-a5a1-1b54bef78252.jpg",
       "category": "movie",
+      "-": "A man named Seligman finds a fainted wounded woman in an alley and he brings her home. She tells him that her name is Joe and that she is nymphomaniac. Joe tells her life and sexual experiences with hundreds of men since she was a young teenager while Seligman tells about his hobbies, such as fly fishing, reading about Fibonacci numbers or listening to organ music.",
       "url": "/movie/5PWw5ydIB4wy4fKRxgH6aw",
       "rating": 8,
       "release_date": "2013"
@@ -2139,6 +2313,7 @@
       "title": "大同",
       "cover_image_url": "https://neodb.social/m/movie/2021/10/06ed304dca-63f9-46ed-b123-b5b6a4b67f61.jpg",
       "category": "movie",
+      "-": "DATONG follows the life and work of a controversial Chinese Communist Mayor GENG YANBO to tell the story about how he takes a radical reform to demolish 140,000 households and relocate half a million people to give way to restoration of Ancient relic walls in order to adopt a clean economic growth from tourism and culture, which he believes will do good to DA TONG citizen in the long term. With two years in the footsteps of GENG, along with the changing ideology and confrontations from the public, the film is trying to draw a looming shape of future of China.",
       "url": "/movie/41vd12aKzk9eGROSWwzcBN",
       "rating": 9,
       "release_date": "2014"
@@ -2153,6 +2328,7 @@
       "title": "盲井",
       "cover_image_url": "https://neodb.social/m/item/doubanmovie/2025/01/23/79ffd6de-30f3-40ca-a2d5-0c03eaf97e37.webp",
       "category": "movie",
+      "-": "2003 film by Li Yang",
       "url": "/movie/2RvYofkkyDRLz4WZid9Mn6",
       "rating": 8.8,
       "release_date": "2003"
@@ -2162,9 +2338,10 @@
   {
     "item": {
       "uuid": "41hu6dGjvqucCpVGzMtIbi",
-      "title": "婊子",
+      "title": "花",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/162fd98049-f91a-41bc-96bd-9b921003e897.jpg",
       "category": "movie",
+      "-": "2011 film directed by Lou Ye",
       "url": "/movie/41hu6dGjvqucCpVGzMtIbi",
       "rating": 6.6,
       "release_date": "2011"
@@ -2177,6 +2354,7 @@
       "title": "紫蝴蝶",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/16c63b5f93-947b-4b16-b948-35d6b53e27bb.jpg",
       "category": "movie",
+      "-": "Ding Hui is a member of Purple Butterfly, a powerful resistance group in Japanese occupied Shanghai. An unexpected encounter reunites her with Itami, an ex-lover and officer with a secret police unit tasked with dismantling Purple Butterfly.",
       "url": "/movie/0HNjzxnZt4jIbRfsNAiVRE",
       "rating": 6.9,
       "release_date": "2003"
@@ -2189,6 +2367,7 @@
       "title": "站台",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/155e022d46-a30a-40ec-ba34-7e4bf9491ce2.jpg",
       "category": "movie",
+      "-": "2000 Chinese film directed by Jia Zhangke",
       "url": "/movie/25npThklfAPzcUR1hj1xli",
       "rating": 8.3,
       "release_date": "2000"
@@ -2201,6 +2380,7 @@
       "title": "芙蓉镇",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/131f51610c-f166-4ba3-a734-bf089151525e.jpg",
       "category": "movie",
+      "-": "1986 Chinese film directed by Xie Jin",
       "url": "/movie/5jsADC9sGUhv0s3cPXPkRQ",
       "rating": 9.2,
       "release_date": "1987"
@@ -2212,9 +2392,10 @@
   {
     "item": {
       "uuid": "6FpTOxsFDSGT97gAIudALr",
-      "title": "流浪地球：飞跃2020特别版",
+      "title": "流浪地球",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/02/08/ae20a88a-7c4a-4483-9f5f-50fffc51b623.jpeg",
       "category": "movie",
+      "-": "2019 science fiction film directed by Frant Gwo",
       "url": "/movie/6FpTOxsFDSGT97gAIudALr",
       "rating": 7,
       "release_date": "2019"
@@ -2225,9 +2406,10 @@
   {
     "item": {
       "uuid": "0OsXZTIt1UOOveQi3UXBil",
-      "title": "记忆魔方",
+      "title": "盗梦空间",
       "cover_image_url": "https://neodb.social/m/item/doubanmovie/2023/01/30/eb0c8821-ae0e-4438-b629-a2c769c161cb.jpg",
       "category": "movie",
+      "-": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \"inception\", the implantation of another person's idea into a target's subconscious.",
       "url": "/movie/0OsXZTIt1UOOveQi3UXBil",
       "rating": 9.1,
       "release_date": "2010"
@@ -2238,9 +2420,10 @@
   {
     "item": {
       "uuid": "5LoChWiSRbdY3OtLoleuvf",
-      "title": "母亲",
+      "title": "告白",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/07/24/880df1d0-d426-49ea-b401-2bf4a7f06c38.jpeg",
       "category": "movie",
+      "-": "2010 film directed by Tetsuya Nakashima",
       "url": "/movie/5LoChWiSRbdY3OtLoleuvf",
       "rating": 8.5,
       "release_date": "2010"
@@ -2251,9 +2434,10 @@
   {
     "item": {
       "uuid": "1WCun1QjbF6OsYYqo6duVG",
-      "title": "长江哀歌",
+      "title": "三峡好人",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/149d4cd475-f8ea-4ac5-ab7c-4912f9549d29.jpg",
       "category": "movie",
+      "-": "2006 Chinese film directed by Jia Zhangke",
       "url": "/movie/1WCun1QjbF6OsYYqo6duVG",
       "rating": 8.5,
       "release_date": "2006-09-06"
@@ -2266,6 +2450,7 @@
       "title": "小武",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/149960f691-d808-4bdb-9417-3c99b3256a2d.jpg",
       "category": "movie",
+      "-": "1997 film by Jia Zhangke",
       "url": "/movie/5urtESshPrL5VhvGlLfDxA",
       "rating": 8.7,
       "release_date": "1998"
@@ -2278,6 +2463,7 @@
       "title": "颐和园",
       "cover_image_url": "https://neodb.social/m/item/movie/2026/08/16/05dcd3f5-4a90-4592-8fb8-88790186807f.jpeg",
       "category": "movie",
+      "-": "Yu Hong leaves her home village and starts university in Beijing, where she develops a consuming and compulsive relationship with another student. The student riots from 1989 then ensue and take a toll on their lives.",
       "url": "/movie/3amXplud7SzmETp0HuNncC",
       "rating": 8.7,
       "release_date": "2006"
@@ -2290,6 +2476,7 @@
       "title": "天安门",
       "cover_image_url": "https://neodb.social/m/movie/2021/12/207ac7e9d6-eadc-4c20-800a-6f19e3522f57.jpg",
       "category": "movie",
+      "-": "1995 film by Carma Hinton",
       "url": "/movie/29mf8PCGorJIHEPlKyxSq9",
       "rating": 9.3,
       "release_date": "1995"
@@ -2303,6 +2490,7 @@
       "title": "天下无贼",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/14f0d41ddb-893a-4491-b5fd-c92d1f10a350.jpg",
       "category": "movie",
+      "-": "2004 film by Feng Xiaogang",
       "url": "/movie/5zv48ylvRIrqrQFSvLqIdu",
       "rating": 7.7,
       "release_date": "2004-12-09"

@@ -1,0 +1,1171 @@
+/* SonicLens Journal — UI 2.0 个人声音志样式表
+ * 对齐 Mac App「黑曜石 / 宣纸白 × 暖琥珀金」去框化编辑部视觉体系，
+ * 并无缝融入博客 site-shell 导航壳。
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* 浅色：宣纸白（与博客 site-shell 纯白画布统一） */
+  --canvas-light: #ffffff;
+  --surface-light: #ffffff;
+  --surface-subtle-light: #f4f5f7;
+  --text-primary-light: #181c26;
+  --text-secondary-light: #4b5565;
+  --text-tertiary-light: #5c6678;
+  --accent-text-light: #8a5a0c;
+  --accent-fill-light: #b87d1e;
+  --accent-soft-light: rgba(184, 125, 30, 0.14);
+  --hairline-light: rgba(24, 28, 38, 0.10);
+  --hairline-strong-light: rgba(24, 28, 38, 0.18);
+  --bar-track-light: rgba(24, 28, 38, 0.07);
+  --source-apple-light: #9e2a2b;
+  --source-audir-light: #5b4b8a;
+  --source-roon-light: #3d5a80;
+  --source-other-light: #5c6678;
+
+  /* 深色：黑曜石（与博客 site-shell 深黑画布统一） */
+  --canvas-dark: #000000;
+  --surface-dark: #11131a;
+  --surface-subtle-dark: #191c26;
+  --text-primary-dark: #f0f2f7;
+  --text-secondary-dark: #9ca5b8;
+  --text-tertiary-dark: #8d97ab;
+  --accent-text-dark: #e5a946;
+  --accent-fill-dark: #d99b38;
+  --accent-soft-dark: rgba(217, 155, 56, 0.16);
+  --hairline-dark: rgba(240, 242, 247, 0.12);
+  --hairline-strong-dark: rgba(240, 242, 247, 0.22);
+  --bar-track-dark: rgba(240, 242, 247, 0.08);
+  --source-apple-dark: #ec7063;
+  --source-audir-dark: #bb8fce;
+  --source-roon-dark: #7fb3d5;
+  --source-other-dark: #8d97ab;
+
+  /* 默认浅色语义映射（旧浏览器兜底） */
+  --sj-canvas: var(--canvas-light);
+  --sj-surface: var(--surface-light);
+  --sj-surface-subtle: var(--surface-subtle-light);
+  --sj-text-primary: var(--text-primary-light);
+  --sj-text-secondary: var(--text-secondary-light);
+  --sj-text-tertiary: var(--text-tertiary-light);
+  --sj-accent-text: var(--accent-text-light);
+  --sj-accent-fill: var(--accent-fill-light);
+  --sj-accent-soft: var(--accent-soft-light);
+  --sj-hairline: var(--hairline-light);
+  --sj-hairline-strong: var(--hairline-strong-light);
+  --sj-bar-track: var(--bar-track-light);
+  --sj-source-apple: var(--source-apple-light);
+  --sj-source-audir: var(--source-audir-light);
+  --sj-source-roon: var(--source-roon-light);
+  --sj-source-other: var(--source-other-light);
+
+  /* 与博客 site-shell 对齐背景/文字 */
+  --site-shell-bg: var(--sj-canvas);
+  --site-shell-text: var(--sj-text-primary);
+  --site-shell-muted: var(--sj-text-secondary);
+  --site-shell-border: var(--sj-hairline);
+
+  /* 字体栈（遵循 Apple HIG 不加载外部系统字体文件） */
+  --sj-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", system-ui, sans-serif;
+  --sj-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* 滚动条与原生控件强调色 */
+  --sj-scroll-track: var(--sj-canvas);
+  --sj-scroll-thumb: var(--sj-text-tertiary);
+  scrollbar-color: var(--sj-scroll-thumb) var(--sj-scroll-track);
+  accent-color: var(--sj-accent-fill);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sj-canvas: var(--canvas-dark);
+    --sj-surface: var(--surface-dark);
+    --sj-surface-subtle: var(--surface-subtle-dark);
+    --sj-text-primary: var(--text-primary-dark);
+    --sj-text-secondary: var(--text-secondary-dark);
+    --sj-text-tertiary: var(--text-tertiary-dark);
+    --sj-accent-text: var(--accent-text-dark);
+    --sj-accent-fill: var(--accent-fill-dark);
+    --sj-accent-soft: var(--accent-soft-dark);
+    --sj-hairline: var(--hairline-dark);
+    --sj-hairline-strong: var(--hairline-strong-dark);
+    --sj-bar-track: var(--bar-track-dark);
+    --sj-source-apple: var(--source-apple-dark);
+    --sj-source-audir: var(--source-audir-dark);
+    --sj-source-roon: var(--source-roon-dark);
+    --sj-source-other: var(--source-other-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --sj-canvas: light-dark(var(--canvas-light), var(--canvas-dark));
+    --sj-surface: light-dark(var(--surface-light), var(--surface-dark));
+    --sj-surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+    --sj-text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --sj-text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --sj-text-tertiary: light-dark(var(--text-tertiary-light), var(--text-tertiary-dark));
+    --sj-accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
+    --sj-accent-fill: light-dark(var(--accent-fill-light), var(--accent-fill-dark));
+    --sj-accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --sj-hairline: light-dark(var(--hairline-light), var(--hairline-dark));
+    --sj-hairline-strong: light-dark(var(--hairline-strong-light), var(--hairline-strong-dark));
+    --sj-bar-track: light-dark(var(--bar-track-light), var(--bar-track-dark));
+    --sj-source-apple: light-dark(var(--source-apple-light), var(--source-apple-dark));
+    --sj-source-audir: light-dark(var(--source-audir-light), var(--source-audir-dark));
+    --sj-source-roon: light-dark(var(--source-roon-light), var(--source-roon-dark));
+    --sj-source-other: light-dark(var(--source-other-light), var(--source-other-dark));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body.site-shell-page {
+  background-color: var(--sj-canvas);
+  color: var(--sj-text-primary);
+  font-family: var(--sj-font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 辅助工具与焦点样式 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:where(button, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--sj-accent-text);
+  outline-offset: 2px;
+}
+
+/* 主画布容器：继承 site-shell-main 的 1536px 宽度，与顶部导航左右严格对齐 */
+.sonic-page {
+  padding-top: clamp(1rem, 2.5vw, 2rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  container-type: inline-size;
+  container-name: sonic-page;
+}
+
+/* 页面主标题区（对齐 MEDIA / PORTFOLIO 风格，承载公共音乐组件） */
+.sj-page-hero {
+  margin-bottom: 1.5rem;
+}
+
+.sj-page-title {
+  margin: 0;
+  font-family: SiteSignika, Signika, var(--sj-font-sans);
+  font-size: clamp(2rem, 1.7rem + 1.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--sj-text-primary);
+}
+
+/* 状态提示条（离线/本地预览/错误信息） */
+.sj-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--sj-hairline-strong);
+  background: var(--sj-surface-subtle);
+  font-size: 0.875rem;
+  color: var(--sj-text-secondary);
+}
+
+.sj-banner[hidden] {
+  display: none;
+}
+
+.sj-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sj-banner-btn {
+  appearance: none;
+  border: 1px solid var(--sj-hairline-strong);
+  background: var(--sj-surface);
+  color: var(--sj-accent-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.sj-banner-btn:hover {
+  background: var(--sj-accent-soft);
+}
+
+/* Eyebrow 刊头眉标 */
+.sj-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--sj-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sj-text-secondary);
+  margin: 0;
+}
+
+.sj-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sj-accent-fill);
+  flex-shrink: 0;
+}
+
+/* 第一画布刊头 (SonicJournalMasthead) */
+.sj-masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--sj-hairline);
+}
+
+.sj-masthead-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.sj-masthead-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--sj-font-mono);
+  font-size: 0.75rem;
+  color: var(--sj-text-tertiary);
+}
+
+.sj-narrative {
+  margin: 0;
+  font-size: clamp(1.375rem, 1.05rem + 1.35vw, 2rem);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--sj-text-primary);
+  max-width: 68ch;
+}
+
+.sj-narrative em,
+.sj-narrative strong {
+  font-style: normal;
+  color: var(--sj-accent-text);
+  font-weight: 700;
+}
+
+/* Segmented Control (周期 & 视角切换) */
+.sj-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--sj-surface-subtle);
+  border: 1px solid var(--sj-hairline);
+  gap: 2px;
+}
+
+.sj-seg-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--sj-text-secondary);
+  font-family: var(--sj-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.375rem 0.85rem;
+  min-height: 36px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.sj-seg-btn:hover {
+  color: var(--sj-text-primary);
+}
+
+.sj-seg-btn[aria-pressed="true"],
+.sj-seg-btn[aria-selected="true"] {
+  background: var(--sj-surface);
+  color: var(--sj-accent-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* 通用编辑部双栏网格（桌面 1px 竖线分隔，窄屏 1px 横线分隔） */
+.sj-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-top: 1.75rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--sj-hairline);
+}
+
+.sj-split-col {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.sj-split-col + .sj-split-col {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--sj-hairline);
+}
+
+@container sonic-page (min-width: 820px) {
+  .sj-split {
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+    gap: 0 2.25rem;
+    align-items: start;
+  }
+
+  .sj-split-divider {
+    width: 1px;
+    height: 100%;
+    min-height: 180px;
+    background: var(--sj-hairline);
+  }
+
+  .sj-split-col + .sj-split-col {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+.sj-split-divider {
+  display: none;
+}
+
+@container sonic-page (min-width: 820px) {
+  .sj-split-divider {
+    display: block;
+  }
+}
+
+/* 区块头 */
+.sj-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.125rem;
+  min-height: 36px;
+}
+
+.sj-section-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+
+.sj-section-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--sj-text-primary);
+  letter-spacing: -0.01em;
+}
+
+.sj-section-kicker {
+  font-family: var(--sj-font-mono);
+  font-size: 0.75rem;
+  color: var(--sj-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 左栏：常听专辑舞台 (SonicJournalAlbumStage) */
+.sj-album-hero {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 1.125rem;
+  align-items: center;
+  padding: 1rem 0 1.25rem;
+  border-bottom: 1px solid var(--sj-hairline);
+}
+
+.sj-vinyl-badge {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 12px;
+  background: var(--sj-surface-subtle);
+  border: 1px solid var(--sj-hairline-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sj-vinyl-badge::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  border: 1px dashed var(--sj-hairline-strong);
+}
+
+.sj-vinyl-rank {
+  position: relative;
+  font-family: var(--sj-font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--sj-accent-text);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sj-vinyl-tag {
+  position: relative;
+  margin-top: 4px;
+  font-family: var(--sj-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: var(--sj-text-tertiary);
+}
+
+.sj-album-hero-info {
+  min-width: 0;
+}
+
+.sj-album-hero-title {
+  margin: 0 0 0.2rem;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 700;
+  color: var(--sj-text-primary);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.sj-album-hero-artist {
+  margin: 0 0 0.65rem;
+  font-size: 0.9375rem;
+  color: var(--sj-text-secondary);
+}
+
+.sj-album-hero-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--sj-font-mono);
+  font-size: 0.8125rem;
+  color: var(--sj-accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sj-album-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sj-album-row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--sj-hairline);
+}
+
+.sj-album-row:last-child {
+  border-bottom: 0;
+}
+
+.sj-rank-num {
+  font-family: var(--sj-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sj-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sj-album-row-main {
+  min-width: 0;
+}
+
+.sj-album-row-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--sj-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sj-album-row-sub {
+  font-size: 0.8125rem;
+  color: var(--sj-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sj-album-row-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  min-width: 76px;
+}
+
+.sj-metric-val {
+  font-family: var(--sj-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sj-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sj-mini-bar {
+  width: 68px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--sj-bar-track);
+  overflow: hidden;
+}
+
+.sj-mini-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sj-accent-fill);
+}
+
+.sj-text-toggle {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--sj-accent-text);
+  font-family: var(--sj-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.5rem 0;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.sj-text-toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 右栏：聆听脉冲面板 (SonicJournalPulsePanel) */
+.sj-pulse-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sj-pulse-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.sj-pulse-hint {
+  font-family: var(--sj-font-mono);
+  font-size: 0.75rem;
+  color: var(--sj-text-tertiary);
+}
+
+/* 每日脉冲条：最新日期在左，向右回溯历史 */
+.sj-pulse-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 88px;
+  padding: 0.5rem 0 0.25rem;
+  border-bottom: 1px solid var(--sj-hairline);
+}
+
+.sj-pulse-bar-btn {
+  flex: 1 1 0;
+  min-width: 3px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer;
+  position: relative;
+}
+
+.sj-pulse-bar-fill {
+  width: 100%;
+  min-height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--sj-accent-fill);
+  opacity: 0.45;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.sj-pulse-bar-btn[data-active="true"] .sj-pulse-bar-fill,
+.sj-pulse-bar-btn:hover .sj-pulse-bar-fill {
+  opacity: 1;
+}
+
+.sj-pulse-bar-btn[data-empty="true"] .sj-pulse-bar-fill {
+  background: var(--sj-bar-track);
+  opacity: 1;
+}
+
+.sj-pulse-axis {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--sj-font-mono);
+  font-size: 0.7rem;
+  color: var(--sj-text-tertiary);
+  margin-top: 0.35rem;
+}
+
+/* Inline 当日详情（悬停/点击脉冲柱联动） */
+.sj-pulse-detail {
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  background: var(--sj-surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sj-pulse-detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--sj-font-mono);
+  font-size: 0.75rem;
+  color: var(--sj-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sj-pulse-detail-top strong {
+  color: var(--sj-accent-text);
+}
+
+.sj-pulse-mini-hours {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  align-items: end;
+  gap: 2px;
+  height: 24px;
+}
+
+.sj-pulse-mini-hours > span {
+  display: block;
+  min-height: 2px;
+  border-radius: 1px;
+  background: var(--sj-accent-fill);
+}
+
+/* 流派分布 */
+.sj-subhead {
+  font-family: var(--sj-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sj-text-secondary);
+  letter-spacing: 0.04em;
+  margin: 0 0 0.65rem;
+}
+
+.sj-genre-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sj-genre-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(80px, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.sj-genre-name {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--sj-text-primary);
+  font-weight: 500;
+}
+
+.sj-genre-sub {
+  color: var(--sj-text-tertiary);
+  font-size: 0.75rem;
+  margin-left: 0.35rem;
+}
+
+.sj-genre-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sj-bar-track);
+  overflow: hidden;
+}
+
+.sj-genre-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sj-accent-fill);
+}
+
+.sj-genre-count {
+  font-family: var(--sj-font-mono);
+  font-size: 0.75rem;
+  color: var(--sj-text-secondary);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.25rem;
+  text-align: right;
+}
+
+/* 播放渠道分段条 */
+.sj-source-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--sj-bar-track);
+  gap: 2px;
+}
+
+.sj-source-seg {
+  height: 100%;
+  min-width: 3px;
+}
+
+.sj-source-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.125rem;
+  margin-top: 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sj-source-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--sj-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sj-source-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* 曲目排行与最近播放行 */
+.sj-track-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sj-track-item + .sj-track-item {
+  border-top: 1px solid var(--sj-hairline);
+}
+
+.sj-track-btn {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0.75rem 0.25rem;
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.sj-track-btn:hover {
+  background: var(--sj-surface-subtle);
+}
+
+.sj-track-btn--recent {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.sj-track-main {
+  min-width: 0;
+}
+
+.sj-track-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--sj-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sj-track-meta {
+  font-size: 0.8125rem;
+  color: var(--sj-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sj-track-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  font-family: var(--sj-font-mono);
+  font-size: 0.75rem;
+  color: var(--sj-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sj-source-pill {
+  font-family: var(--sj-font-mono);
+  font-size: 0.6875rem;
+  padding: 0.125rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--sj-hairline-strong);
+  color: var(--sj-text-secondary);
+}
+
+/* 第二画布：SONIC ARCHIVE 个人声音档案 */
+.sj-archive {
+  padding-top: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.sj-archive-head {
+  margin-bottom: 1.5rem;
+}
+
+/* 全站档案刻度（4 列无框等宽大数字） */
+.sj-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+  padding: 1.25rem 0 1.75rem;
+  border-top: 1px solid var(--sj-hairline);
+  border-bottom: 1px solid var(--sj-hairline);
+}
+
+@container sonic-page (min-width: 680px) {
+  .sj-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sj-stat-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sj-stat-label {
+  font-family: var(--sj-font-mono);
+  font-size: 0.75rem;
+  color: var(--sj-text-secondary);
+}
+
+.sj-stat-value {
+  font-family: var(--sj-font-mono);
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  font-weight: 700;
+  color: var(--sj-text-primary);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 90 天聆听生物钟 */
+.sj-clock-section {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--sj-hairline);
+}
+
+.sj-clock-bars {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  align-items: end;
+  gap: 4px;
+  height: 96px;
+  padding-top: 0.5rem;
+}
+
+.sj-clock-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 4px;
+}
+
+.sj-clock-bar {
+  width: 100%;
+  min-height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--sj-accent-fill);
+  opacity: 0.35;
+}
+
+.sj-clock-col[data-peak="true"] .sj-clock-bar {
+  opacity: 1;
+}
+
+.sj-clock-axis {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin-top: 0.45rem;
+  font-family: var(--sj-font-mono);
+  font-size: 0.7rem;
+  color: var(--sj-text-tertiary);
+}
+
+/* 常听创作者条带 */
+.sj-artists-section {
+  padding-top: 1.75rem;
+}
+
+.sj-artist-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem 2rem;
+}
+
+@container sonic-page (min-width: 680px) {
+  .sj-artist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container sonic-page (min-width: 1020px) {
+  .sj-artist-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sj-artist-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--sj-hairline);
+}
+
+.sj-artist-name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--sj-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 页脚说明 */
+.sj-footnote {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sj-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-family: var(--sj-font-mono);
+  font-size: 0.75rem;
+  color: var(--sj-text-tertiary);
+}
+
+/* 原生 <dialog> 曲目详情抽屉 */
+.sj-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--sj-hairline-strong);
+  border-radius: 16px;
+  background: var(--sj-surface);
+  color: var(--sj-text-primary);
+  width: min(92vw, 480px);
+  max-height: 85dvh;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+.sj-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.sj-dialog::backdrop {
+  background: rgba(13, 15, 20, 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.sj-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--sj-hairline);
+}
+
+.sj-dialog-title {
+  margin: 0.25rem 0 0;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.sj-dialog-close {
+  appearance: none;
+  border: 1px solid var(--sj-hairline-strong);
+  background: var(--sj-surface-subtle);
+  color: var(--sj-text-primary);
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 999px;
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sj-dialog-close:hover {
+  color: var(--sj-accent-text);
+}
+
+.sj-dialog-body {
+  padding: 1.125rem 1.25rem 1.5rem;
+  overflow-y: auto;
+}
+
+.sj-detail-list {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.65rem 1.25rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.sj-detail-list dt {
+  font-family: var(--sj-font-mono);
+  font-size: 0.75rem;
+  color: var(--sj-text-tertiary);
+  padding-top: 0.1rem;
+}
+
+.sj-detail-list dd {
+  margin: 0;
+  color: var(--sj-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.sj-fav-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.125rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--sj-hairline);
+}
+
+.sj-fav-badge {
+  font-family: var(--sj-font-mono);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--sj-hairline-strong);
+  color: var(--sj-text-secondary);
+}
+
+.sj-fav-badge[data-active="true"] {
+  background: var(--sj-accent-soft);
+  border-color: var(--sj-accent-fill);
+  color: var(--sj-accent-text);
+  font-weight: 600;
+}
+
+/* 骨架屏与空态 */
+.sj-empty {
+  margin: 0;
+  padding: 1.25rem 0;
+  font-size: 0.875rem;
+  color: var(--sj-text-tertiary);
+}
+
+@media (max-width: 640px) {
+  .sj-seg-btn,
+  .sj-dialog-close {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .sj-album-hero {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .sj-vinyl-badge {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
