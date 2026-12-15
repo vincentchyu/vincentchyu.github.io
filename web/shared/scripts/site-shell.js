@@ -1,15 +1,13 @@
 (function () {
-  let pendingPageAnchorScroll = false;
+  const MOBILE_BREAKPOINT = 768;
 
   const navItems = [
-    { id: "home", label: "HOME", href: "index.html" },
-    { id: "about", label: "ABOUT ME", href: "web/photography/dist/about_me.html" },
-    { id: "contact", label: "CONTACT", href: "web/photography/dist/contact.html" },
-    { id: "media", label: "MEDIA", href: "web/media/" },
-    { id: "portfolio", label: "PORTFOLIO", href: "web/photography/" },
-    { id: "footprint", label: "FOOTPRINT", href: "web/tracks/" },
-    { id: "sonic", label: "SONIC LENS", href: "web/sonic-lens/" },
-    // { id: "tools", label: "DEVELOPER TOOLS", href: "web/tools/" },
+    { id: "portfolio", label: "Portfolio", href: "web/photography/" },
+    { id: "footprint", label: "Footprint", href: "web/tracks/" },
+    { id: "sonic", label: "Sonic Lens", href: "web/sonic-lens/" },
+    { id: "media", label: "Media", href: "web/media/" },
+    { id: "tools", label: "Tools", href: "web/tools/" },
+    { id: "about", label: "About", href: "web/photography/dist/about_me.html" },
   ];
 
   function joinRoot(root, href) {
@@ -21,111 +19,32 @@
   }
 
   function navHref(root, item) {
-    const href = joinRoot(root, item.href);
-    if (item.id === "home") return href.replace(/#.*$/, "");
-
-    const cleanHref = href.replace(/#.*$/, "");
-    const separator = cleanHref.includes("?") ? "&" : "?";
-    return `${cleanHref}${separator}site-page-anchor=1`;
+    return joinRoot(root, item.href).replace(/#.*$/, "");
   }
 
   function pageAnchor() {
-    return document.getElementById("site-page-anchor")
-      || document.querySelector("[data-site-page-anchor]")
-      || document.querySelector("main h1")
-      || document.querySelector(".container h1")
-      || document.querySelector("section h1")
-      || document.querySelector("h1");
-  }
-
-  function ensurePageAnchor() {
-    const anchor = pageAnchor();
-    if (!anchor) return null;
-    anchor.id = "site-page-anchor";
-    anchor.setAttribute("data-site-page-anchor", "");
-    return anchor;
+    return (
+      document.getElementById("site-page-anchor") ||
+      document.querySelector("[data-site-page-anchor]") ||
+      document.querySelector("main h1") ||
+      document.querySelector(".container h1") ||
+      document.querySelector("section h1") ||
+      document.querySelector("h1")
+    );
   }
 
   function pageAnchorTop() {
-    const anchor = ensurePageAnchor();
+    const anchor = pageAnchor();
     if (!anchor) return 0;
     return anchor.getBoundingClientRect().top + window.scrollY;
   }
 
-  function scrollToPageAnchor(options = {}) {
-    const anchor = ensurePageAnchor();
-    if (!anchor) return false;
-    if (Math.abs(anchor.getBoundingClientRect().top) <= 1) return true;
-    const top = pageAnchorTop();
-    let maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    if (top > maxScroll + 1) {
-      const missingScroll = Math.ceil(top - maxScroll);
-      const currentMinHeight = parseFloat(document.body.style.minHeight || "0") || 0;
-      const nextMinHeight = Math.max(currentMinHeight, document.body.scrollHeight + missingScroll);
-      document.body.style.minHeight = `${nextMinHeight}px`;
-      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      if (top > maxScroll + 1) return false;
-    }
-    window.scrollTo({
-      top,
-      left: 0,
-      behavior: options.behavior || "auto",
-    });
-    return true;
+  function scrollToPageAnchor() {
+    return false;
   }
 
-  function schedulePageAnchorScroll(options = {}) {
-    pendingPageAnchorScroll = true;
-    let settled = false;
-    [0, 50, 180, 420, 900, 1600, 2600].forEach((delay) => {
-      window.setTimeout(() => {
-        if (settled) {
-          pendingPageAnchorScroll = false;
-          return;
-        }
-        const didScroll = scrollToPageAnchor({ behavior: options.behavior || "auto" });
-        const anchor = ensurePageAnchor();
-        settled = Boolean(didScroll && anchor && Math.abs(anchor.getBoundingClientRect().top) <= 1);
-        if (settled) pendingPageAnchorScroll = false;
-        if (options.cleanHash && window.location.hash === "#site-page-anchor") {
-          history.replaceState(history.state, "", window.location.pathname + window.location.search);
-        }
-        if (options.cleanQuery && window.location.search.includes("site-page-anchor=1")) {
-          const params = new URLSearchParams(window.location.search);
-          params.delete("site-page-anchor");
-          const query = params.toString();
-          history.replaceState(history.state, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
-        }
-      }, delay);
-    });
-
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        if (settled) return;
-        scrollToPageAnchor({ behavior: options.behavior || "auto" });
-      }).catch(() => {});
-    }
-  }
-
-  function rememberPageAnchorScroll(id) {
-    if (!id || id === "home") return;
-    try {
-      window.sessionStorage.setItem("site-shell-anchor-target", id);
-    } catch (error) {
-      // Ignore storage failures; direct same-page scrolling still works.
-    }
-  }
-
-  function consumePageAnchorScroll(active) {
-    if (!active || active === "home") return false;
-    try {
-      const target = window.sessionStorage.getItem("site-shell-anchor-target");
-      if (target !== active) return false;
-      window.sessionStorage.removeItem("site-shell-anchor-target");
-      return true;
-    } catch (error) {
-      return false;
-    }
+  function schedulePageAnchorScroll() {
+    // 兼容旧接口：已废弃跨页强行滚屏劫持，保留空签名以防外部调用报错。
   }
 
   function renderShell(target) {
@@ -147,38 +66,42 @@
       })
       .join("");
 
+    const menuId = "site-shell-menu-" + Math.random().toString(36).slice(2, 7);
+
     target.innerHTML = `
       <nav class="site-shell-inner" aria-label="Primary">
-        <a class="site-shell-brand" href="${joinRoot(root, "index.html")}">VINCENT CHYU</a>
-        <button class="site-shell-toggle" type="button" aria-label="Open main menu" aria-expanded="false">
-          <span class="site-shell-toggle-line"></span>
-          <span class="site-shell-toggle-line"></span>
-          <span class="site-shell-toggle-line"></span>
+        <div class="site-shell-brand-group site-header-music-container" data-music-player>
+          <a class="site-shell-brand" href="${joinRoot(root, "index.html")}"${active === "home" ? ' aria-current="page"' : ""}>Vincent Chyu</a>
+          <button class="site-shell-music-btn" type="button" aria-label="打开或收起音乐空间" aria-expanded="false" title="音乐空间">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+        <button class="site-shell-toggle" type="button" aria-label="切换主导航菜单" aria-expanded="false" aria-controls="${menuId}">
+          <span class="site-shell-toggle-line" aria-hidden="true"></span>
+          <span class="site-shell-toggle-line" aria-hidden="true"></span>
+          <span class="site-shell-toggle-line" aria-hidden="true"></span>
         </button>
-        <div class="site-shell-menu">
+        <div class="site-shell-menu" id="${menuId}">
           <ul>${list}</ul>
         </div>
       </nav>
     `;
 
-    ensurePageAnchor();
-
     const button = target.querySelector(".site-shell-toggle");
+    const closeMenu = (restoreFocus = false) => {
+      if (!target.classList.contains("is-open")) return;
+      target.classList.remove("is-open");
+      button.setAttribute("aria-expanded", "false");
+      if (restoreFocus) button.focus();
+    };
+
     target.querySelectorAll("[data-site-nav-id]").forEach((link) => {
-      const id = link.dataset.siteNavId || "";
-      link.addEventListener("click", (event) => {
-        if (id === "home") return;
-        event.preventDefault();
-        rememberPageAnchorScroll(id);
-
-        target.classList.remove("is-open");
-        button.setAttribute("aria-expanded", "false");
-        if (id !== active) {
-          window.location.assign(link.href);
-          return;
-        }
-
-        schedulePageAnchorScroll({ behavior: "auto" });
+      link.addEventListener("click", () => {
+        closeMenu(false);
       });
     });
 
@@ -187,21 +110,17 @@
       button.setAttribute("aria-expanded", String(isOpen));
     });
 
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 980 && target.classList.contains("is-open")) {
-        target.classList.remove("is-open");
-        button.setAttribute("aria-expanded", "false");
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && target.classList.contains("is-open")) {
+        closeMenu(true);
       }
     });
 
-    const shouldScrollFromStorage = consumePageAnchorScroll(active);
-    const shouldScrollToAnchor = shouldScrollFromStorage
-      || window.location.search.includes("site-page-anchor=1")
-      || window.location.hash === "#site-page-anchor";
-    if (shouldScrollToAnchor) {
-      ensurePageAnchor();
-      schedulePageAnchorScroll({ behavior: "auto", cleanHash: true, cleanQuery: true });
-    }
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > MOBILE_BREAKPOINT) {
+        closeMenu(false);
+      }
+    });
   }
 
   /* --- System-level Music Player Component --- */
@@ -231,7 +150,7 @@
     script.onerror = function () {
       console.error("Failed to load cplayer.min.js");
       document.querySelectorAll(".audio-loading").forEach((el) => {
-        el.innerHTML = '<span style="color: #999;">音乐播放器加载失败</span>';
+        el.innerHTML = '<span style="color: var(--site-shell-muted);">音乐播放器加载失败</span>';
       });
     };
     document.body.appendChild(script);
@@ -282,7 +201,10 @@
   function attachMusicPlayerToContainer(container) {
     if (!container || container.dataset.musicPlayerAttached) return;
     container.dataset.musicPlayerAttached = "true";
-    if (!container.classList.contains("site-header-music-container") && !container.classList.contains("portfolio-header-container")) {
+    if (
+      !container.classList.contains("site-header-music-container") &&
+      !container.classList.contains("portfolio-header-container")
+    ) {
       container.classList.add("site-header-music-container");
     }
 
@@ -307,56 +229,50 @@
       initMusicPlayerInContainer(container);
     });
 
-    // Click Event (Mobile Toggle)
-    let isMobileOpen = false;
-    container.addEventListener("click", (e) => {
-      if (window.innerWidth <= 768) {
-        if (e.target.closest(".app2-music-player") || e.target.closest("#app2") || e.target.closest(".audio-loading")) {
-          return;
+    // Click Event on dedicated music button (Desktop & Mobile)
+    const musicBtn = container.querySelector(".site-shell-music-btn");
+    let isOpen = false;
+    const setPlayerOpen = (open) => {
+      isOpen = open;
+      tooltip.classList.toggle("is-open", open);
+      tooltip.classList.toggle("mobile-show", open);
+      if (musicBtn) musicBtn.setAttribute("aria-expanded", String(open));
+      if (open) initMusicPlayerInContainer(container);
+    };
+
+    if (musicBtn) {
+      musicBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setPlayerOpen(!isOpen);
+      });
+    } else {
+      container.addEventListener("click", (e) => {
+        if (window.innerWidth <= MOBILE_BREAKPOINT) {
+          if (
+            e.target.closest(".app2-music-player") ||
+            e.target.closest("#app2") ||
+            e.target.closest(".audio-loading")
+          ) {
+            return;
+          }
+          setPlayerOpen(!isOpen);
         }
-        isMobileOpen = !isMobileOpen;
-        if (isMobileOpen) {
-          tooltip.classList.add("mobile-show");
-          initMusicPlayerInContainer(container);
-        } else {
-          tooltip.classList.remove("mobile-show");
-        }
-      }
-    });
+      });
+    }
 
     document.addEventListener("click", (e) => {
-      if (window.innerWidth <= 768 && isMobileOpen) {
-        if (!container.contains(e.target)) {
-          tooltip.classList.remove("mobile-show");
-          isMobileOpen = false;
-        }
+      if (isOpen && !container.contains(e.target)) {
+        setPlayerOpen(false);
       }
     });
   }
 
   function autoAttachHeaderMusicPlayer() {
-    const explicitContainers = document.querySelectorAll(".portfolio-header-container, .site-header-music-container, [data-music-player]");
-    if (explicitContainers.length > 0) {
-      explicitContainers.forEach(attachMusicPlayerToContainer);
-    } else {
-      const mainTitle = pageAnchor();
-      if (mainTitle && mainTitle.tagName === "H1") {
-        let parent = mainTitle.parentElement;
-        if (!parent.classList.contains("portfolio-header-container") && !parent.classList.contains("site-header-music-container")) {
-          if (parent.children.length === 1 && (parent.tagName === "DIV" || parent.tagName === "HEADER")) {
-            attachMusicPlayerToContainer(parent);
-          } else {
-            const wrapper = document.createElement("div");
-            wrapper.className = "site-header-music-container";
-            mainTitle.parentNode.insertBefore(wrapper, mainTitle);
-            wrapper.appendChild(mainTitle);
-            attachMusicPlayerToContainer(wrapper);
-          }
-        } else {
-          attachMusicPlayerToContainer(parent);
-        }
-      }
-    }
+    const explicitContainers = document.querySelectorAll(
+      ".site-shell-brand-group, [data-music-player]"
+    );
+    explicitContainers.forEach(attachMusicPlayerToContainer);
   }
 
   window.SiteShell = {
@@ -375,8 +291,5 @@
 
   document.addEventListener("site-shell:content-ready", () => {
     autoAttachHeaderMusicPlayer();
-    if (!pendingPageAnchorScroll) return;
-    schedulePageAnchorScroll({ behavior: "auto" });
   });
 })();
-

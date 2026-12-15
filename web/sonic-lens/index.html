@@ -67,10 +67,10 @@
 
     <link rel="icon" type="image/svg+xml" href="./static/logo_black.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="./static/logo.svg" media="(prefers-color-scheme: dark)" />
-    <link rel="stylesheet" href="/web/shared/styles/site-shell.css?v=2026071724" />
-    <link rel="stylesheet" href="./static/sonic-journal.css?v=2026121501" />
-    <script defer src="/web/shared/scripts/site-shell.js?v=2026071750"></script>
-    <script defer src="./static/sonic-journal.js?v=2026121501"></script>
+    <link rel="stylesheet" href="/web/shared/styles/site-shell.css?v=2026121504" />
+    <link rel="stylesheet" href="./static/sonic-journal.css?v=2026121503" />
+    <script defer src="/web/shared/scripts/site-shell.js?v=2026121504"></script>
+    <script defer src="./static/sonic-journal.js?v=2026121503"></script>
   </head>
   <body class="site-shell-page">
     <header data-site-shell data-site-root="../../" data-site-active="sonic"></header>
@@ -85,12 +85,7 @@
         </div>
       </div>
 
-      <!-- 页面主标题区（对齐博客 MEDIA/PORTFOLIO，并挂载 site-shell 公共音乐组件） -->
-      <section class="sj-page-hero">
-        <div class="site-header-music-container">
-          <h1 id="site-page-anchor" class="sj-page-title" data-site-page-anchor>SONIC LENS</h1>
-        </div>
-      </section>
+      <h1 class="sr-only">Sonic Lens 声景志</h1>
 
       <!-- 第一画布：SONIC JOURNAL · 近期声音切片 -->
       <section aria-labelledby="sjNarrative">
@@ -152,12 +147,12 @@
             </div>
 
             <div>
-              <h3 class="sj-subhead">流派偏好</h3>
+              <h3 class="sj-subhead">流派偏好 <span class="sj-scope-tag">全站累计</span></h3>
               <ul id="sjGenreList" class="sj-genre-list"></ul>
             </div>
 
             <div>
-              <h3 class="sj-subhead">播放渠道占比</h3>
+              <h3 class="sj-subhead">播放渠道占比 <span class="sj-scope-tag">全站累计</span></h3>
               <div id="sjSourceBar" class="sj-source-bar" aria-hidden="true"></div>
               <ul id="sjSourceLegend" class="sj-source-legend"></ul>
             </div>
@@ -225,9 +220,9 @@
         <section class="sj-clock-section" aria-labelledby="sjClockHeading">
           <div class="sj-section-head">
             <h2 id="sjClockHeading" class="sj-section-title">90 天聆听生物钟</h2>
-            <span id="sjClockPeakHint" class="sj-section-kicker">--</span>
+            <span id="sjClockPeakHint" class="sj-section-kicker" aria-live="polite">--</span>
           </div>
-          <div id="sjClockBars" class="sj-clock-bars" role="img" aria-label="24 小时听歌频率分布"></div>
+          <div id="sjClockBars" class="sj-clock-bars" role="group" aria-label="24 小时听歌频率分布"></div>
           <div class="sj-clock-axis" aria-hidden="true">
             <span>00:00</span>
             <span>04:00</span>

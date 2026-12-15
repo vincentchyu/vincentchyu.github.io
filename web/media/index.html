@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="zh-CN" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -26,29 +26,31 @@
       rel="icon"
       href="https://photography.tos-cn-guangzhou.volces.com/info/favicon.png"
     />
-    <link rel="stylesheet" href="/web/shared/styles/site-shell.css?v=2026071724" />
-    <link rel="stylesheet" href="./media.css?v=2026071734" />
-    <script defer src="/web/shared/scripts/site-shell.js?v=2026071750"></script>
-    <script defer src="./media.js?v=2026072301"></script>
+    <link rel="stylesheet" href="/web/shared/styles/site-shell.css?v=2026121504" />
+    <link rel="stylesheet" href="./media.css?v=2026121504" />
+    <script defer src="/web/shared/scripts/site-shell.js?v=2026121504"></script>
+    <script defer src="./media.js?v=2026121504"></script>
   </head>
   <body class="media-page site-shell-page">
     <header data-site-shell data-site-root="../../" data-site-active="media"></header>
 
     <main class="site-shell-main media-main">
-      <section class="media-hero">
-        <div class="site-header-music-container">
-          <h1 class="media-title">MEDIA</h1>
-        </div>
-      </section>
+      <h1 class="sr-only">Media Journal 影音手账</h1>
 
-      <nav class="media-tabs" role="tablist" aria-label="书影音分类">
-        <button class="media-tab" id="media-tab-music" type="button" role="tab" data-media-tab="music" aria-controls="media-music">音乐</button>
-        <button class="media-tab" id="media-tab-movie" type="button" role="tab" data-media-tab="movie" aria-controls="media-movie">电影</button>
-        <button class="media-tab" id="media-tab-tv" type="button" role="tab" data-media-tab="tv" aria-controls="media-tv">剧集</button>
-        <button class="media-tab" id="media-tab-book" type="button" role="tab" data-media-tab="book" aria-controls="media-book">书籍</button>
-        <button class="media-tab" id="media-tab-game" type="button" role="tab" data-media-tab="game" aria-controls="media-game">游戏</button>
-        <button class="media-tab" id="media-tab-podcast" type="button" role="tab" data-media-tab="podcast" aria-controls="media-podcast">播客</button>
-      </nav>
+      <div class="media-toolbar-row">
+        <nav class="media-tabs" role="tablist" aria-label="书影音分类">
+          <button class="media-tab" id="media-tab-music" type="button" role="tab" data-media-tab="music" aria-controls="media-music">音乐</button>
+          <button class="media-tab" id="media-tab-movie" type="button" role="tab" data-media-tab="movie" aria-controls="media-movie">电影</button>
+          <button class="media-tab" id="media-tab-tv" type="button" role="tab" data-media-tab="tv" aria-controls="media-tv">剧集</button>
+          <button class="media-tab" id="media-tab-book" type="button" role="tab" data-media-tab="book" aria-controls="media-book">书籍</button>
+          <button class="media-tab" id="media-tab-game" type="button" role="tab" data-media-tab="game" aria-controls="media-game">游戏</button>
+          <button class="media-tab" id="media-tab-podcast" type="button" role="tab" data-media-tab="podcast" aria-controls="media-podcast">播客</button>
+        </nav>
+        <div class="media-filter-group" role="group" aria-label="按笔记筛选">
+          <button class="media-filter-btn is-active" type="button" data-media-filter="all" aria-pressed="true">全部</button>
+          <button class="media-filter-btn" id="media-filter-commented" type="button" data-media-filter="commented" aria-pressed="false">有短评</button>
+        </div>
+      </div>
       <p class="media-intro">
         记录这些已经看过、听过或玩过的书籍、电影、专辑、剧集、游戏和播客记录。放在这里，也只是放在这里。给自己看或给你看。
       </p>
@@ -111,5 +113,23 @@
         </div>
       </div>
     </main>
+
+    <dialog id="media-note-dialog" class="media-note-dialog" aria-labelledby="media-dialog-title">
+      <div class="media-dialog-shell">
+        <button id="media-dialog-close" class="media-dialog-close" type="button" aria-label="关闭笔记详情">✕</button>
+        <div class="media-dialog-body">
+          <img id="media-dialog-cover" class="media-dialog-cover" src="" alt="" />
+          <div class="media-dialog-content">
+            <div id="media-dialog-kicker" class="media-dialog-kicker"></div>
+            <h3 id="media-dialog-title" class="media-dialog-title"></h3>
+            <div id="media-dialog-meta" class="media-dialog-meta"></div>
+            <div id="media-dialog-comment" class="media-dialog-comment"></div>
+            <div class="media-dialog-actions">
+              <a id="media-dialog-link" class="media-dialog-link" href="https://neodb.social/" target="_blank" rel="noreferrer">在 NeoDB 查看条目 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>

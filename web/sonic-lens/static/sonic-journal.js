@@ -407,10 +407,53 @@
     });
   }
 
+  function aggregatePulseSeries(rawSeries, days) {
+    if (!Array.isArray(rawSeries) || rawSeries.length === 0) {
+      return { series: [], hint: "按日 · 最新在左 → 向右回溯" };
+    }
+    const bucketSize = days >= 365 ? 7 : days >= 90 ? 3 : 1;
+    if (bucketSize === 1) {
+      return { series: rawSeries, hint: "按日 · 最新在左 → 向右回溯" };
+    }
+
+    const aggregated = [];
+    for (let i = 0; i < rawSeries.length; i += bucketSize) {
+      const slice = rawSeries.slice(i, i + bucketSize);
+      const newestDate = slice[0].date;
+      const oldestDate = slice[slice.length - 1].date;
+      const mergedHours = {};
+      let sumCount = 0;
+      slice.forEach((entry) => {
+        sumCount += Number(entry.count || 0);
+        const hMap = entry.hours || {};
+        for (let h = 0; h < 24; h++) {
+          const key = String(h).padStart(2, "0");
+          mergedHours[key] = (mergedHours[key] || 0) + Number(hMap[key] || 0);
+        }
+      });
+      const label =
+        oldestDate === newestDate
+          ? newestDate
+          : `${oldestDate.slice(5)} ~ ${newestDate.slice(5)}`;
+      aggregated.push({
+        date: label,
+        count: sumCount,
+        hours: mergedHours,
+      });
+    }
+
+    const hint =
+      bucketSize === 7
+        ? "按周聚合 · 最新在左 → 向右回溯"
+        : "按 3 日聚合 · 最新在左 → 向右回溯";
+    return { series: aggregated, hint };
+  }
+
   // 渲染右栏脉冲面板
   function renderPulsePanel() {
-    const series = buildPulseSeries(state.cache.trend, state.periodDays);
-    el.pulseRangeHint.textContent = "最新在左 → 向右回溯";
+    const rawSeries = buildPulseSeries(state.cache.trend, state.periodDays);
+    const { series, hint } = aggregatePulseSeries(rawSeries, state.periodDays);
+    el.pulseRangeHint.textContent = hint;
 
     clearNode(el.pulseBars);
     if (series.length === 0) {
@@ -424,11 +467,14 @@
       state.activePulseDate = firstActive.date;
     }
 
-    series.forEach((item) => {
+    const buttons = [];
+    series.forEach((item, idx) => {
+      const isActive = item.date === state.activePulseDate;
       const btn = createEl("button", "sj-pulse-bar-btn");
       btn.type = "button";
+      btn.tabIndex = isActive ? 0 : -1;
       btn.setAttribute("aria-label", `${item.date} 播放 ${item.count} 次`);
-      btn.dataset.active = String(item.date === state.activePulseDate);
+      btn.dataset.active = String(isActive);
       btn.dataset.empty = String(item.count === 0);
 
       const fill = createEl("span", "sj-pulse-bar-fill");
@@ -437,16 +483,42 @@
         : "3px";
       btn.appendChild(fill);
 
-      const activate = () => {
+      const activate = (shouldFocus = false) => {
         state.activePulseDate = item.date;
-        el.pulseBars.querySelectorAll(".sj-pulse-bar-btn").forEach((node) => {
-          node.dataset.active = String(node === btn);
+        buttons.forEach((node) => {
+          const matched = node === btn;
+          node.dataset.active = String(matched);
+          node.tabIndex = matched ? 0 : -1;
         });
         renderPulseDetail(item);
+        if (shouldFocus) btn.focus();
       };
-      btn.addEventListener("mouseenter", activate);
-      btn.addEventListener("focus", activate);
-      btn.addEventListener("click", activate);
+      btn.addEventListener("mouseenter", () => activate(false));
+      btn.addEventListener("focus", () => activate(false));
+      btn.addEventListener("click", () => activate(false));
+      btn.addEventListener("keydown", (event) => {
+        let nextIdx = -1;
+        if (event.key === "ArrowRight") nextIdx = Math.min(buttons.length - 1, idx + 1);
+        else if (event.key === "ArrowLeft") nextIdx = Math.max(0, idx - 1);
+        else if (event.key === "Home") nextIdx = 0;
+        else if (event.key === "End") nextIdx = buttons.length - 1;
+        if (nextIdx >= 0 && nextIdx !== idx) {
+          event.preventDefault();
+          const targetItem = series[nextIdx];
+          const targetBtn = buttons[nextIdx];
+          if (targetItem && targetBtn) {
+            state.activePulseDate = targetItem.date;
+            buttons.forEach((node) => {
+              const matched = node === targetBtn;
+              node.dataset.active = String(matched);
+              node.tabIndex = matched ? 0 : -1;
+            });
+            renderPulseDetail(targetItem);
+            targetBtn.focus();
+          }
+        }
+      });
+      buttons.push(btn);
       el.pulseBars.appendChild(btn);
     });
 
@@ -533,9 +605,14 @@
 
   function renderTracks() {
     const tracks = state.cache.tracks || [];
-    el.trackKicker.textContent = state.trackMode === "period"
-      ? `${periodLabel(state.periodDays)} TOP ${tracks.length}`
-      : `历史累计 TOP ${tracks.length}`;
+    if (state.trackMode === "period") {
+      el.trackKicker.textContent =
+        state.periodDays === 90
+          ? `近 30 天 TOP ${tracks.length}（月度口径）`
+          : `${periodLabel(state.periodDays)} TOP ${tracks.length}`;
+    } else {
+      el.trackKicker.textContent = `历史累计 TOP ${tracks.length}`;
+    }
 
     clearNode(el.trackList);
     if (tracks.length === 0) {
@@ -627,19 +704,38 @@
     });
 
     const total90 = buckets.reduce((a, b) => a + b, 0);
-    el.clockPeakHint.textContent = total90 > 0
+    const defaultSummary = total90 > 0
       ? `黄金时段 ${String(peakHour).padStart(2, "0")}:00 – ${String((peakHour + 1) % 24).padStart(2, "0")}:00（${formatNumber(buckets[peakHour])} 次）`
       : "近 90 天暂无分时记录";
+    el.clockPeakHint.textContent = defaultSummary;
 
     clearNode(el.clockBars);
     buckets.forEach((val, hour) => {
-      const col = createEl("div", "sj-clock-col");
+      const col = createEl("button", "sj-clock-col");
+      col.type = "button";
       col.dataset.peak = String(val > 0 && val >= maxVal * 0.72);
+      const hourLabel = `${String(hour).padStart(2, "0")}:00 – ${String((hour + 1) % 24).padStart(2, "0")}:00`;
+      const pct = total90 > 0 ? Math.round((val / total90) * 100) : 0;
+      col.setAttribute("aria-label", `${hourLabel} 累计播放 ${formatNumber(val)} 次（占 ${pct}%）`);
       col.title = `${String(hour).padStart(2, "0")}:00 · ${formatNumber(val)} 次`;
 
       const bar = createEl("span", "sj-clock-bar");
       bar.style.height = val > 0 ? `${Math.max(8, Math.round((val / maxVal) * 100))}%` : "3px";
       col.appendChild(bar);
+
+      const showHour = () => {
+        el.clockPeakHint.textContent = `${hourLabel} · ${formatNumber(val)} 次（占 ${pct}%）`;
+        el.clockBars.querySelectorAll(".sj-clock-col").forEach((n) => {
+          n.dataset.active = String(n === col);
+        });
+      };
+      col.addEventListener("mouseenter", showHour);
+      col.addEventListener("focus", showHour);
+      col.addEventListener("click", showHour);
+      col.addEventListener("mouseleave", () => {
+        col.dataset.active = "false";
+        el.clockPeakHint.textContent = defaultSummary;
+      });
       el.clockBars.appendChild(col);
     });
   }

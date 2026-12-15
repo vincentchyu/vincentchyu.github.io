@@ -86,6 +86,18 @@ window.GalleryData = (() => {
     }
 
     async function ensureRemoteGallerySourceConfig() {
+        if (window.PhotoSource && typeof window.PhotoSource.ensureSourceConfig === "function") {
+            try {
+                const sharedConfig = await window.PhotoSource.ensureSourceConfig();
+                if (sharedConfig) {
+                    gallerySourceConfig = sharedConfig;
+                    return gallerySourceConfig;
+                }
+            } catch (error) {
+                console.warn("PhotoSource.ensureSourceConfig failed, falling back:", error);
+            }
+        }
+
         if (getGalleryDataMode() === "local") {
             gallerySourceConfig = null;
             return null;
@@ -174,6 +186,15 @@ window.GalleryData = (() => {
         }
 
         const normalized = {...photo};
+        if (window.PhotoSource && typeof window.PhotoSource.resolvePhotoUrls === "function") {
+            const urls = window.PhotoSource.resolvePhotoUrls(normalized);
+            normalized.path = urls.full || resolveLocalOriginalUrl(normalized);
+            normalized.thumbnail = urls.thumb || normalized.path;
+            normalized.fallbackPath = urls.fallbackFull || normalized.path;
+            normalized.fallbackThumbnail = urls.fallbackThumb || normalized.thumbnail;
+            return normalized;
+        }
+
         if (getGalleryDataMode() === "local") {
             normalized.path = resolveLocalOriginalUrl(normalized);
             normalized.thumbnail = normalized.path;

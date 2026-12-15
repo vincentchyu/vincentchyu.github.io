@@ -45,6 +45,7 @@ GalleryLightboxApi.configure({
     },
     scheduleYearLoad: (options) => scheduleYearLoad(options),
     createMetadataPanel: (...args) => GalleryMetadataApi.createMetadataPanel(...args),
+    updateMetadataPanel: (...args) => GalleryMetadataApi.updateMetadataPanel(...args),
 });
 
 GalleryTimelineApi.configure({

@@ -10,18 +10,19 @@
 
   const GRID_MIN_CARD_WIDTH = 140;
   const MIN_PAGE_ROWS = 1;
-  const MAX_PAGE_ROWS = 4;
+  const MAX_PAGE_ROWS = 6;
   const DEFAULT_CARD_TEXT_HEIGHT = 56;
+  const GRID_BOTTOM_GAP = 16;
+  const MOBILE_PAGE_SIZE = 16;
   const MOBILE_MEDIA_QUERY = "(max-width: 720px)";
-  const GRID_BOTTOM_GAP = 14;
 
   const state = {
     activeCategoryId: "music",
+    filterMode: "all",
     categories: {},
-    anchorNavigationRequested: false,
-    pendingScrollCategoryId: "",
     total: 0,
     loaded: 0,
+    lastOpener: null,
   };
 
   function normalizeRecords(value) {
@@ -67,16 +68,6 @@
     return `${rating.toLocaleString("zh-CN")}/10`;
   }
 
-  function fallbackCover(title) {
-    const svg = `
-      <svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450">
-        <rect width="300" height="450" fill="#f3f4f6"/>
-        <text x="30" y="220" font-family="Arial, sans-serif" font-size="24" fill="#111827">${escapeHTML(title || "NeoDB")}</text>
-      </svg>
-    `;
-    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-  }
-
   function escapeHTML(value) {
     return String(value || "")
       .replace(/&/g, "&amp;")
@@ -86,84 +77,188 @@
       .replace(/'/g, "&#039;");
   }
 
-  function renderCard(record, category) {
+  function fallbackCover(title, isSquare = false) {
+    const height = isSquare ? 300 : 450;
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="300" height="${height}" viewBox="0 0 300 ${height}">
+        <rect width="300" height="${height}" fill="#1E232B"/>
+        <text x="24" y="${Math.round(height / 2)}" font-family="sans-serif" font-size="18" fill="#CBD5E1">${escapeHTML(String(title || "NeoDB").slice(0, 18))}</text>
+      </svg>
+    `;
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  }
+
+  function hasPersonalNote(record) {
+    const commentText = (record.comment_text || record.comment || "").trim();
+    const rating = Number(record.rating_grade || record.rating || 0);
+    return Boolean(commentText || rating > 0);
+  }
+
+  function getFilteredRecords(categoryState) {
+    if (!categoryState) return [];
+    if (state.filterMode === "commented") {
+      return categoryState.records.filter(hasPersonalNote);
+    }
+    return categoryState.records;
+  }
+
+  function updateFilterStats() {
+    const categoryState = state.categories[state.activeCategoryId];
+    const commentedBtn = document.getElementById("media-filter-commented");
+    if (commentedBtn) {
+      const count = categoryState ? categoryState.records.filter(hasPersonalNote).length : 0;
+      commentedBtn.textContent = count > 0 ? `有短评 (${count})` : "有短评";
+    }
+
+    document.querySelectorAll("[data-media-filter]").forEach((btn) => {
+      const active = btn.dataset.mediaFilter === state.filterMode;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function renderCard(record, category, recordIndex) {
     const item = record.item || {};
     const title = item.title || "未命名条目";
     const markedDate = formatDate(record.created_time);
     const releaseDate = formatDate(item.release_date);
     const itemRating = itemRatingText(record);
     const personalRating = personalRatingText(record);
-    const commentText = record.comment_text || record.comment || "";
+    const commentText = (record.comment_text || record.comment || "").trim();
     const meta = [
       itemRating ? `<span class="media-rating">${escapeHTML(itemRating)}</span>` : "",
       releaseDate ? `<span class="media-date">${escapeHTML(releaseDate)}</span>` : "",
-    ].filter(Boolean).join(" · ");
+    ]
+      .filter(Boolean)
+      .join(" · ");
     const url = normalizeNeoDBURL(item.url);
-    const fallback = fallbackCover(title);
+    const fallback = fallbackCover(title, category.coverHeightRatio === 1);
     const cover = item.cover_image_url || item.cover || fallback;
     const hoverRows = [
       personalRating ? `<div class="media-hover-row"><span>我的评分</span><strong>${escapeHTML(personalRating)}</strong></div>` : "",
       commentText ? `<p class="media-hover-comment">${escapeHTML(commentText)}</p>` : "",
       markedDate ? `<div class="media-hover-row"><span>标记日期</span><strong>${escapeHTML(markedDate)}</strong></div>` : "",
-    ].filter(Boolean).join("");
+    ]
+      .filter(Boolean)
+      .join("");
     const hoverCard = hoverRows
       ? `<div class="media-hover-card" aria-hidden="true">${hoverRows}</div>`
       : "";
     const commentIndicator = commentText
-      ? `<span class="media-comment-indicator" title="有我的短评" aria-hidden="true"></span>`
+      ? `<span class="media-comment-indicator" title="点击查看我的短评" aria-hidden="true"></span>`
       : "";
     const hasPersonalDetails = Boolean(personalRating || commentText);
 
+    const coverMarkup = `
+      <span class="media-cover-wrap">
+        <img class="media-cover" src="${escapeHTML(cover)}" data-fallback-cover="${escapeHTML(fallback)}" alt="${escapeHTML(title)}封面" loading="lazy" />
+        ${commentIndicator}
+        ${hoverCard}
+      </span>
+      <h3 class="media-card-title" title="${escapeHTML(title)}">${escapeHTML(title)}</h3>
+    `;
+
+    if (hasPersonalDetails) {
+      return `
+        <article class="media-card media-card--${category.id}">
+          <button
+            class="media-cover-link media-note-trigger"
+            type="button"
+            data-media-note-index="${recordIndex}"
+            data-media-category="${category.id}"
+            aria-label="查看《${escapeHTML(title)}》个人短评与评分"
+          >
+            ${coverMarkup}
+          </button>
+          <div class="media-meta">${meta || escapeHTML(item.category || "")}</div>
+        </article>
+      `;
+    }
+
     return `
-      <article class="media-card media-card--${category.id}"${hasPersonalDetails ? ' data-touch-preview="true"' : ""}>
+      <article class="media-card media-card--${category.id}">
         <a class="media-cover-link" href="${url}" target="_blank" rel="noreferrer">
-          <span class="media-cover-wrap">
-            <img class="media-cover" src="${escapeHTML(cover)}" data-fallback-cover="${escapeHTML(fallback)}" alt="${escapeHTML(title)}封面" loading="lazy" />
-            ${commentIndicator}
-            ${hoverCard}
-          </span>
-          <h3 class="media-card-title" title="${escapeHTML(title)}">${escapeHTML(title)}</h3>
+          ${coverMarkup}
         </a>
         <div class="media-meta">${meta || escapeHTML(item.category || "")}</div>
       </article>
     `;
   }
 
-  function isTouchPreviewDevice() {
-    return window.matchMedia("(hover: none), (pointer: coarse)").matches;
-  }
+  function openNoteDialog(record, category, opener) {
+    const dialog = document.getElementById("media-note-dialog");
+    if (!dialog || !record) return;
 
-  function clearActiveCards(exceptCard) {
-    document.querySelectorAll(".media-card.is-active").forEach((card) => {
-      if (card !== exceptCard) card.classList.remove("is-active");
-    });
-  }
+    state.lastOpener = opener || document.activeElement;
+    const item = record.item || {};
+    const title = item.title || "未命名条目";
+    const markedDate = formatDate(record.created_time);
+    const releaseDate = formatDate(item.release_date);
+    const personalRating = personalRatingText(record);
+    const itemRating = itemRatingText(record);
+    const commentText = (record.comment_text || record.comment || "").trim();
+    const fallback = fallbackCover(title, category?.coverHeightRatio === 1);
 
-  function handleTouchPreviewClick(event) {
-    if (!isTouchPreviewDevice()) return;
+    const coverEl = document.getElementById("media-dialog-cover");
+    const kickerEl = document.getElementById("media-dialog-kicker");
+    const titleEl = document.getElementById("media-dialog-title");
+    const metaEl = document.getElementById("media-dialog-meta");
+    const commentEl = document.getElementById("media-dialog-comment");
+    const linkEl = document.getElementById("media-dialog-link");
 
-    const link = event.target.closest(".media-cover-link");
-    if (!link || !event.target.closest(".media-cover-wrap")) {
-      clearActiveCards(null);
-      return;
+    if (coverEl) {
+      coverEl.src = item.cover_image_url || item.cover || fallback;
+      coverEl.alt = `${title} 封面`;
+      coverEl.dataset.fallbackCover = fallback;
+      coverEl.classList.toggle("is-square", category?.coverHeightRatio === 1);
+    }
+    if (kickerEl) {
+      kickerEl.textContent = [category?.label, releaseDate].filter(Boolean).join(" · ");
+    }
+    if (titleEl) {
+      titleEl.textContent = title;
+    }
+    if (metaEl) {
+      const parts = [];
+      if (personalRating) parts.push(`我的评分 ${personalRating}`);
+      if (itemRating) parts.push(`NeoDB ${itemRating}`);
+      if (markedDate) parts.push(`标记于 ${markedDate}`);
+      metaEl.textContent = parts.join("  ·  ");
+    }
+    if (commentEl) {
+      commentEl.textContent = commentText || "暂无文字短评。";
+    }
+    if (linkEl) {
+      linkEl.href = normalizeNeoDBURL(item.url);
     }
 
-    const card = link.closest('.media-card[data-touch-preview="true"]');
-    if (!card) return;
+    if (typeof dialog.showModal === "function") {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
+  }
 
-    if (!card.classList.contains("is-active")) {
-      event.preventDefault();
-      clearActiveCards(card);
-      card.classList.add("is-active");
+  function closeNoteDialog() {
+    const dialog = document.getElementById("media-note-dialog");
+    if (!dialog) return;
+    if (typeof dialog.close === "function" && dialog.open) {
+      dialog.close();
+    } else {
+      dialog.removeAttribute("open");
+    }
+    if (state.lastOpener && typeof state.lastOpener.focus === "function") {
+      state.lastOpener.focus();
+      state.lastOpener = null;
     }
   }
 
   function handleCoverError(event) {
-    const image = event.target.closest?.(".media-cover");
+    const image = event.target.closest?.(".media-cover, .media-dialog-cover");
     if (!image || image.dataset.fallbackApplied === "true") return;
 
     image.dataset.fallbackApplied = "true";
-    image.src = image.dataset.fallbackCover || fallbackCover(image.alt);
+    image.src = image.dataset.fallbackCover || fallbackCover(image.alt, image.classList.contains("is-square"));
   }
 
   function paginationItems(page, totalPages) {
@@ -199,22 +294,24 @@
   function renderPagination(category, page, totalPages) {
     if (totalPages <= 1) return "";
 
-    const pageButtons = paginationItems(page, totalPages).map((item, index) => {
-      if (item === "ellipsis") {
-        return `<span class="media-page-ellipsis" aria-hidden="true" data-ellipsis-index="${index}">...</span>`;
-      }
+    const pageButtons = paginationItems(page, totalPages)
+      .map((item, index) => {
+        if (item === "ellipsis") {
+          return `<span class="media-page-ellipsis" aria-hidden="true" data-ellipsis-index="${index}">...</span>`;
+        }
 
-      const pageNumber = item;
-      return `
-        <button
-          class="media-page-button${pageNumber === page ? " is-active" : ""}"
-          type="button"
-          data-media-page="${pageNumber}"
-          data-media-category="${category.id}"
-          aria-current="${pageNumber === page ? "page" : "false"}"
-        >${pageNumber}</button>
-      `;
-    }).join("");
+        const pageNumber = item;
+        return `
+          <button
+            class="media-page-button${pageNumber === page ? " is-active" : ""}"
+            type="button"
+            data-media-page="${pageNumber}"
+            data-media-category="${category.id}"
+            aria-current="${pageNumber === page ? "page" : "false"}"
+          >${pageNumber}</button>
+        `;
+      })
+      .join("");
 
     return `
       <nav class="media-pagination" aria-label="${escapeHTML(category.label)}分页">
@@ -245,6 +342,34 @@
     return window.matchMedia(MOBILE_MEDIA_QUERY).matches;
   }
 
+  function calculatePageSize(category, section) {
+    if (isMobileViewport()) return MOBILE_PAGE_SIZE;
+
+    const body = section?.querySelector(".media-section-body");
+    const grid = body?.querySelector(".media-grid");
+    const firstCard = grid?.querySelector(".media-card");
+    const width = body?.clientWidth || section?.clientWidth || window.innerWidth;
+    const columnGap = parseFloat(grid ? getComputedStyle(grid).columnGap : "") || 16;
+    const rowGap = parseFloat(grid ? getComputedStyle(grid).rowGap : "") || 21.6;
+    const columns = Math.max(1, Math.floor((width + columnGap) / (GRID_MIN_CARD_WIDTH + columnGap)));
+    const cardWidth = (width - columnGap * (columns - 1)) / columns;
+    const measuredRowHeight = firstCard?.getBoundingClientRect().height || 0;
+    const estimatedRowHeight = cardWidth * (category?.coverHeightRatio || 1.5) + DEFAULT_CARD_TEXT_HEIGHT;
+    const rowHeight = measuredRowHeight > 0 ? measuredRowHeight : estimatedRowHeight;
+
+    const bottomBar = document.querySelector(".media-bottom-bar");
+    const bottomBarHeight = bottomBar?.getBoundingClientRect().height || 86;
+    const bodyTopInDoc = body ? body.getBoundingClientRect().top + window.scrollY : 180;
+    const availableHeight = Math.max(rowHeight, window.innerHeight - bodyTopInDoc - bottomBarHeight - GRID_BOTTOM_GAP);
+    const rows = clamp(
+      Math.floor((availableHeight + rowGap) / (rowHeight + rowGap)),
+      MIN_PAGE_ROWS,
+      MAX_PAGE_ROWS
+    );
+
+    return Math.max(1, columns * rows);
+  }
+
   function renderBottomPagination(markup) {
     const slot = document.getElementById("media-pagination-slot");
     if (slot) slot.innerHTML = markup || "";
@@ -252,79 +377,6 @@
 
   function notifyPageContentReady() {
     document.dispatchEvent(new CustomEvent("site-shell:content-ready"));
-    if (!state.anchorNavigationRequested) return;
-
-    state.anchorNavigationRequested = false;
-    window.SiteShell?.schedulePageAnchorScroll({
-      behavior: "auto",
-      cleanHash: true,
-      cleanQuery: true,
-    });
-  }
-
-  function pageAnchorTop() {
-    if (window.SiteShell?.pageAnchorTop) return window.SiteShell.pageAnchorTop();
-    const title = document.querySelector(".media-title");
-    return title ? title.getBoundingClientRect().top + window.scrollY : 0;
-  }
-
-  function activePageGridHeight(section) {
-    const body = section.querySelector(".media-section-body");
-    const bottomBar = document.querySelector(".media-bottom-bar");
-    if (!body) return 0;
-
-    const mediaTop = pageAnchorTop();
-    const bodyTop = body.getBoundingClientRect().top + window.scrollY;
-    const bodyTopAfterScroll = Math.max(0, bodyTop - mediaTop);
-    const bottomBarHeight = bottomBar?.getBoundingClientRect().height || 0;
-    const bottomBarTop = isMobileViewport()
-      ? window.innerHeight
-      : window.innerHeight - bottomBarHeight;
-
-    return Math.max(0, bottomBarTop - bodyTopAfterScroll - GRID_BOTTOM_GAP);
-  }
-
-  function updateScrollSpacer() {
-    const main = document.querySelector(".media-main");
-    if (!main) return;
-
-    main.style.paddingBottom = "";
-    if (isMobileViewport()) return;
-
-    const mediaOffset = pageAnchorTop();
-    const mainBottom = main.getBoundingClientRect().bottom + window.scrollY;
-    const requiredBottom = window.innerHeight + mediaOffset;
-    const spacer = Math.max(0, Math.ceil(requiredBottom - mainBottom));
-    main.style.paddingBottom = `calc(2rem + ${spacer}px)`;
-  }
-
-  function calculatePageSize(category, section) {
-    const categoryState = state.categories[category.id];
-    if (isMobileViewport() && categoryState) return Math.max(1, categoryState.records.length);
-
-    const body = section.querySelector(".media-section-body");
-    const grid = body?.querySelector(".media-grid");
-    const firstCard = grid?.querySelector(".media-card");
-    const width = body?.clientWidth || section.clientWidth || window.innerWidth;
-    const columnGap = parseFloat(grid ? getComputedStyle(grid).columnGap : "") || 16;
-    const rowGap = parseFloat(grid ? getComputedStyle(grid).rowGap : "") || 22;
-    const columns = Math.max(1, Math.floor((width + columnGap) / (GRID_MIN_CARD_WIDTH + columnGap)));
-    const cardWidth = (width - columnGap * (columns - 1)) / columns;
-    const measuredRowHeight = firstCard?.getBoundingClientRect().height || 0;
-    const estimatedRowHeight = cardWidth * category.coverHeightRatio + DEFAULT_CARD_TEXT_HEIGHT;
-    const rowHeight = measuredRowHeight > 0 ? measuredRowHeight : estimatedRowHeight;
-    const availableHeight = Math.max(rowHeight, activePageGridHeight(section));
-    const rows = clamp(
-      Math.floor((availableHeight + rowGap) / (rowHeight + rowGap)),
-      MIN_PAGE_ROWS,
-      MAX_PAGE_ROWS,
-    );
-
-    return Math.max(1, columns * rows);
-  }
-
-  function scrollMediaIntoView() {
-    window.SiteShell?.scrollToPageAnchor({ behavior: "auto" });
   }
 
   function renderCategoryPage(category) {
@@ -333,13 +385,22 @@
     if (!section || !categoryState) return;
 
     const body = section.querySelector(".media-section-body");
-    const { records } = categoryState;
+    const filteredRecords = getFilteredRecords(categoryState);
+
+    if (filteredRecords.length === 0) {
+      categoryState.renderKey = `empty:${state.filterMode}`;
+      body.innerHTML = `<div class="media-empty">当前筛选下还没有${category.label}记录。</div>`;
+      renderBottomPagination("");
+      notifyPageContentReady();
+      return;
+    }
+
     const pageSize = calculatePageSize(category, section);
-    const totalPages = Math.max(1, Math.ceil(records.length / pageSize));
+    const totalPages = Math.max(1, Math.ceil(filteredRecords.length / pageSize));
     const page = clamp(categoryState.page, 1, totalPages);
     const start = (page - 1) * pageSize;
-    const pageRecords = records.slice(start, start + pageSize);
-    const renderKey = `${page}:${pageSize}:${records.length}`;
+    const pageRecords = filteredRecords.slice(start, start + pageSize);
+    const renderKey = `${page}:${pageSize}:${filteredRecords.length}:${state.filterMode}`;
     categoryState.page = page;
     categoryState.pageSize = pageSize;
 
@@ -350,23 +411,30 @@
 
     categoryState.renderKey = renderKey;
     body.innerHTML = `
-      <div class="media-grid">${pageRecords.map((record) => renderCard(record, category)).join("")}</div>
+      <div class="media-grid">${pageRecords
+        .map((record) => {
+          const rawIdx = categoryState.records.indexOf(record);
+          return renderCard(record, category, rawIdx);
+        })
+        .join("")}</div>
     `;
     renderBottomPagination(renderPagination(category, page, totalPages));
     notifyPageContentReady();
-    requestAnimationFrame(() => {
-      if (state.activeCategoryId !== category.id) return;
-      const nextPageSize = calculatePageSize(category, section);
-      if (nextPageSize === categoryState.pageSize) return;
 
-      categoryState.renderKey = "";
-      renderCategoryPage(category);
-      updateScrollSpacer();
-      notifyPageContentReady();
-    });
+    if (!isMobileViewport()) {
+      requestAnimationFrame(() => {
+        if (state.activeCategoryId !== category.id) return;
+        const nextPageSize = calculatePageSize(category, section);
+        if (nextPageSize !== categoryState.pageSize) {
+          categoryState.renderKey = "";
+          renderCategoryPage(category);
+        }
+      });
+    }
   }
 
   function renderActiveCategory() {
+    updateFilterStats();
     const category = categoryById(state.activeCategoryId);
     const categoryState = category ? state.categories[category.id] : null;
     if (!category || !categoryState) return;
@@ -388,23 +456,9 @@
     renderCategoryPage(category);
   }
 
-  function syncActiveView(options = {}) {
-    renderActiveCategory();
-    updateScrollSpacer();
-
-    if (!options.scrollToMedia) return;
-
-    requestAnimationFrame(() => {
-      updateScrollSpacer();
-      scrollMediaIntoView();
-      requestAnimationFrame(scrollMediaIntoView);
-    });
-  }
-
   function setActiveCategory(categoryId, options = {}) {
     const category = categoryById(categoryId) || categories[0];
     state.activeCategoryId = category.id;
-    clearActiveCards(null);
 
     categories.forEach((item) => {
       const isActive = item.id === category.id;
@@ -424,12 +478,7 @@
       history.pushState({ mediaCategory: category.id }, "", `#${category.id}`);
     }
 
-    if (options.scrollToMedia) {
-      state.pendingScrollCategoryId = category.id;
-    }
-
-    syncActiveView({ scrollToMedia: options.scrollToMedia });
-    if (state.categories[category.id]) state.pendingScrollCategoryId = "";
+    renderActiveCategory();
   }
 
   function renderCategory(category, records) {
@@ -449,15 +498,12 @@
     const body = section.querySelector(".media-section-body");
     body.innerHTML = "";
     if (category.id === state.activeCategoryId) {
-      const shouldScroll = state.pendingScrollCategoryId === category.id;
-      syncActiveView({ scrollToMedia: shouldScroll });
-      if (shouldScroll) state.pendingScrollCategoryId = "";
+      renderActiveCategory();
     }
 
     if (state.loaded === categories.length) {
       const total = document.getElementById("media-total");
       if (total) total.textContent = `${state.total} 条记录`;
-      updateScrollSpacer();
       notifyPageContentReady();
     }
   }
@@ -471,22 +517,55 @@
     const category = categories.find((item) => item.id === categoryId);
     if (!categoryState || !category) return;
 
+    const filteredRecords = getFilteredRecords(categoryState);
     const section = document.getElementById(`media-${category.id}`);
-    const pageSize = section ? calculatePageSize(category, section) : categoryState.pageSize;
-    const totalPages = Math.max(1, Math.ceil(categoryState.records.length / pageSize));
+    const pageSize = calculatePageSize(category, section);
+    const totalPages = Math.max(1, Math.ceil(filteredRecords.length / pageSize));
     const nextPage = Number(button.dataset.mediaPage);
     if (!Number.isInteger(nextPage) || nextPage < 1 || nextPage > totalPages) return;
 
-    clearActiveCards(null);
     categoryState.page = nextPage;
-    syncActiveView({ scrollToMedia: true });
+    renderActiveCategory();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function handleTabClick(event) {
     const tab = event.target.closest("[data-media-tab]");
     if (!tab) return;
 
-    setActiveCategory(tab.dataset.mediaTab, { updateURL: true, scrollToMedia: true });
+    setActiveCategory(tab.dataset.mediaTab, { updateURL: true });
+  }
+
+  function handleFilterClick(event) {
+    const filterBtn = event.target.closest("[data-media-filter]");
+    if (!filterBtn) return;
+
+    const nextFilter = filterBtn.dataset.mediaFilter;
+    if (!nextFilter || nextFilter === state.filterMode) return;
+
+    state.filterMode = nextFilter;
+    const categoryState = state.categories[state.activeCategoryId];
+    if (categoryState) {
+      categoryState.page = 1;
+      categoryState.renderKey = "";
+    }
+    renderActiveCategory();
+  }
+
+  function handleNoteTriggerClick(event) {
+    const trigger = event.target.closest("[data-media-note-index][data-media-category]");
+    if (!trigger) return;
+
+    const categoryId = trigger.dataset.mediaCategory;
+    const idx = Number(trigger.dataset.mediaNoteIndex);
+    const category = categoryById(categoryId);
+    const categoryState = state.categories[categoryId];
+    if (!category || !categoryState || !Number.isInteger(idx)) return;
+
+    const record = categoryState.records[idx];
+    if (record) {
+      openNoteDialog(record, category, trigger);
+    }
   }
 
   function handleTabKeydown(event) {
@@ -509,11 +588,15 @@
     const nextIndex = (currentIndex + offset + categories.length) % categories.length;
     const nextTab = document.querySelector(`[data-media-tab="${categories[nextIndex].id}"]`);
     nextTab?.focus();
-    setActiveCategory(categories[nextIndex].id, { updateURL: true, scrollToMedia: true });
+    setActiveCategory(categories[nextIndex].id, { updateURL: true });
   }
 
+  let resizeTimer = null;
   function handleResize() {
-    syncActiveView();
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      renderActiveCategory();
+    }, 150);
   }
 
   async function loadCategory(category) {
@@ -533,16 +616,31 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     state.activeCategoryId = categoryIdFromHash();
-    state.anchorNavigationRequested = window.location.search.includes("site-page-anchor=1")
-      || window.location.hash === "#site-page-anchor";
     setActiveCategory(state.activeCategoryId);
     document.addEventListener("error", handleCoverError, true);
-    document.addEventListener("click", handleTouchPreviewClick);
+    document.addEventListener("click", handleNoteTriggerClick);
     document.addEventListener("click", handlePaginationClick);
     document.addEventListener("click", handleTabClick);
+    document.addEventListener("click", handleFilterClick);
     document.addEventListener("keydown", handleTabKeydown);
+
+    const dialog = document.getElementById("media-note-dialog");
+    const dialogClose = document.getElementById("media-dialog-close");
+    if (dialogClose) {
+      dialogClose.addEventListener("click", closeNoteDialog);
+    }
+    if (dialog) {
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) closeNoteDialog();
+      });
+      dialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        closeNoteDialog();
+      });
+    }
+
     window.addEventListener("popstate", () => {
-      setActiveCategory(categoryIdFromHash(), { scrollToMedia: true });
+      setActiveCategory(categoryIdFromHash());
     });
     window.addEventListener("resize", handleResize);
     categories.forEach(loadCategory);

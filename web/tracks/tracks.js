@@ -48,6 +48,9 @@
   let anchorHoverPopup = null;
   let clusterPickerPopup = null;
   let hoverRequestSeq = 0;
+  let pinnedProfileIdx = -1;
+  let currentLightboxPhotos = [];
+  let currentLightboxPhotoIndex = -1;
 
   const ANCHOR_LAYER_IDS = [
     "track-anchor-glow",
@@ -97,6 +100,7 @@
     if (!workspace) return;
     const shouldUseCockpitDark = isDarkBasemap(currentTheme) || (!activeTrackId && Boolean(overlayConfig.provinces));
     workspace.classList.toggle("cockpit-dark", shouldUseCockpitDark);
+    workspace.setAttribute("data-hud-theme", shouldUseCockpitDark ? "dark" : "light");
   }
 
   function getAnchorGlowOpacityExpr() {
@@ -304,18 +308,8 @@
       document.body.style.minHeight = "";
     }
 
-    // 锚点元素 (页面置顶时的视口顶端参考基准)
-    const anchor = document.getElementById("site-page-anchor") || document.querySelector(".footprint-title");
-    let headerOffset = 130; // 默认合理间距兜底
-
-    if (anchor) {
-      const anchorRect = anchor.getBoundingClientRect();
-      const workspaceRect = workspace.getBoundingClientRect();
-      // 使用文档绝对坐标差值，与当前页面滚动位置完全解耦
-      const anchorTopInDoc = anchorRect.top + window.scrollY;
-      const workspaceTopInDoc = workspaceRect.top + window.scrollY;
-      headerOffset = Math.max(0, workspaceTopInDoc - anchorTopInDoc);
-    }
+    const workspaceRect = workspace.getBoundingClientRect();
+    const workspaceTopInDoc = Math.max(0, workspaceRect.top + window.scrollY);
 
     // 获取 footprint-main 的底部 padding (通常为 1rem 即 16px)
     const mainEl = document.querySelector(".footprint-main");
@@ -327,8 +321,8 @@
       }
     }
 
-    // 置顶状态下，视口内剩余给地图工作区的完美高度 (向上取整确保高度充足，绝不触发 missingScroll 垫高产生黑边)
-    const targetHeight = Math.max(360, Math.ceil(window.innerHeight - headerOffset - bottomGap));
+    // 精确计算视口剩余高度（包含顶部 site-shell 导航壳高度），严丝合缝铺满单屏
+    const targetHeight = Math.max(380, Math.floor(window.innerHeight - workspaceTopInDoc - bottomGap));
     workspace.style.height = `${targetHeight}px`;
 
     if (map) {
@@ -2669,6 +2663,7 @@
     activeTrackId = null;
     activeTrackDetail = null;
       pendingSelectedTrackDetail = null;
+    pinnedProfileIdx = -1;
 
     hideProfileHUD(false);
     document.querySelectorAll(".track-card").forEach((c) => c.classList.remove("active"));
@@ -2735,14 +2730,51 @@
     };
   }
 
-  function openPhotoLightbox(photo) {
-    const modal = document.getElementById("photo_lightbox");
-    if (!modal) return;
+  function findMatchedProfilePointForPhoto(photo) {
+    if (!photo || !activeTrackDetail || !Array.isArray(activeTrackDetail.profile) || activeTrackDetail.profile.length === 0) {
+      return null;
+    }
+    const coords = activeTrackDetail.coordinates || [];
+    if (photo.lat != null && photo.lng != null && coords.length > 0) {
+      let bestDistSq = Infinity;
+      let bestPointIdx = -1;
+      for (let i = 0; i < coords.length; i++) {
+        const dLng = coords[i][0] - photo.lng;
+        const dLat = coords[i][1] - photo.lat;
+        const dSq = dLng * dLng + dLat * dLat;
+        if (dSq < bestDistSq) {
+          bestDistSq = dSq;
+          bestPointIdx = i;
+        }
+      }
+      if (bestPointIdx >= 0) {
+        let bestProfile = activeTrackDetail.profile[0];
+        let minDiff = Infinity;
+        for (const pt of activeTrackDetail.profile) {
+          const diff = Math.abs(pt.i - bestPointIdx);
+          if (diff < minDiff) {
+            minDiff = diff;
+            bestProfile = pt;
+          }
+        }
+        return bestProfile;
+      }
+    }
+    return null;
+  }
+
+  function renderLightboxPhotoAt(index) {
+    if (!Array.isArray(currentLightboxPhotos) || currentLightboxPhotos.length === 0) return;
+    const bounded = Math.max(0, Math.min(currentLightboxPhotos.length - 1, index));
+    currentLightboxPhotoIndex = bounded;
+    const photo = currentLightboxPhotos[bounded];
+    if (!photo) return;
 
     const urls = getPhotoUrls(photo);
     const imgEl = document.getElementById("lightbox_img");
     if (imgEl) {
       imgEl.src = urls.full;
+      imgEl.alt = photo.filename || "轨迹沿途照片";
       imgEl.onerror = function () {
         if (this.src !== urls.fallbackFull) {
           this.src = urls.fallbackFull;
@@ -2753,13 +2785,63 @@
     const titleEl = document.getElementById("lightbox_title");
     if (titleEl) titleEl.textContent = photo.filename || "";
 
+    const counterEl = document.getElementById("lightbox_counter");
+    if (counterEl) {
+      counterEl.textContent =
+        currentLightboxPhotos.length > 1
+          ? `${String(bounded + 1).padStart(2, "0")} / ${String(currentLightboxPhotos.length).padStart(2, "0")}`
+          : "";
+    }
+
     const exifEl = document.getElementById("lightbox_exif");
     if (exifEl) exifEl.textContent = [photo.camera, photo.lens, photo.params].filter(Boolean).join(" · ");
 
     const timeEl = document.getElementById("lightbox_time");
     if (timeEl) timeEl.textContent = photo.time ? `📅 拍摄时间: ${photo.time}` : "";
 
+    const altEl = document.getElementById("lightbox_altitude");
+    if (altEl) {
+      const matchedPt = findMatchedProfilePointForPhoto(photo);
+      if (matchedPt) {
+        const eleText = `${Math.round(matchedPt.e)} m`;
+        const distText = `${Number(matchedPt.d).toFixed(2)} km`;
+        const hrText = matchedPt.hr > 0 ? ` · 心率 ${matchedPt.hr} bpm` : "";
+        altEl.textContent = `📍 轨迹里程 ${distText} · 海拔 ${eleText}${hrText}`;
+        altEl.style.display = "block";
+      } else {
+        altEl.style.display = "none";
+      }
+    }
+
+    const prevBtn = document.getElementById("lightbox_prev");
+    const nextBtn = document.getElementById("lightbox_next");
+    if (prevBtn) {
+      prevBtn.style.display = currentLightboxPhotos.length > 1 ? "inline-flex" : "none";
+      prevBtn.disabled = bounded <= 0;
+    }
+    if (nextBtn) {
+      nextBtn.style.display = currentLightboxPhotos.length > 1 ? "inline-flex" : "none";
+      nextBtn.disabled = bounded >= currentLightboxPhotos.length - 1;
+    }
+  }
+
+  function openPhotoLightbox(photo) {
+    const modal = document.getElementById("photo_lightbox");
+    if (!modal || !photo) return;
+
+    const list =
+      activeTrackDetail && Array.isArray(activeTrackDetail.photos) && activeTrackDetail.photos.length > 0
+        ? activeTrackDetail.photos
+        : [photo];
+    currentLightboxPhotos = list;
+    const foundIdx = list.findIndex(
+      (item) => item === photo || (item.filename && item.filename === photo.filename && item.time === photo.time)
+    );
+    renderLightboxPhotoAt(foundIdx >= 0 ? foundIdx : 0);
+
     modal.style.display = "flex";
+    const closeBtn = document.getElementById("lightbox_close");
+    if (closeBtn) closeBtn.focus();
   }
 
   function closePhotoLightbox() {
@@ -3001,6 +3083,9 @@
 
   function showProfileHUD(detail) {
     if (!detail) return;
+    pinnedProfileIdx = -1;
+    const workspace = document.getElementById("footprint_workspace");
+    if (workspace) workspace.dataset.detailOpen = "true";
     const hud = document.getElementById("profile_hud");
     const toggleBtn = document.getElementById("profile_toggle_btn");
     if (hud) hud.classList.add("visible");
@@ -3082,6 +3167,11 @@
   }
 
   function hideProfileHUD(retainSelection = true) {
+    pinnedProfileIdx = -1;
+    const workspace = document.getElementById("footprint_workspace");
+    if (workspace) {
+      workspace.dataset.detailOpen = retainSelection && activeTrackDetail ? "true" : "false";
+    }
     const hud = document.getElementById("profile_hud");
     const toggleBtn = document.getElementById("profile_toggle_btn");
     if (hud) hud.classList.remove("visible");
@@ -3145,6 +3235,37 @@
 
     const eleRange = Math.max(maxEle - minEle, 1);
     const totalDist = detail.distance_km || 1;
+    const workspace = document.getElementById("footprint_workspace");
+    const isDark = Boolean(
+      (workspace && workspace.dataset.hudTheme === "dark") ||
+        (workspace && workspace.classList.contains("cockpit-dark")) ||
+        (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+    );
+
+    // 遥测参考网格与右对齐等宽海拔刻度
+    const midEle = Math.round((minEle + maxEle) / 2);
+    const gridLevels = [
+      { ele: maxEle, y: padY },
+      { ele: midEle, y: h / 2 },
+      { ele: minEle, y: h - padY },
+    ];
+    ctx.save();
+    ctx.font = '10px ui-monospace, "SF Mono", Menlo, monospace';
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    gridLevels.forEach((lvl) => {
+      ctx.beginPath();
+      ctx.moveTo(padX, lvl.y);
+      ctx.lineTo(w - padX, lvl.y);
+      ctx.strokeStyle = isDark ? "rgba(148, 163, 184, 0.14)" : "rgba(15, 23, 42, 0.09)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 3]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = isDark ? "rgba(148, 163, 184, 0.78)" : "rgba(71, 85, 105, 0.85)";
+      ctx.fillText(`${Math.round(lvl.ele)}m`, w - padX - 2, lvl.y === padY ? lvl.y + 6 : lvl.y === h - padY ? lvl.y - 6 : lvl.y);
+    });
+    ctx.restore();
 
     const color = activityColors[detail.type] || "#00d2ff";
     const gradient = ctx.createLinearGradient(0, padY, 0, h - padY);
@@ -3182,10 +3303,43 @@
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // Hover 垂直线与指示圆点
-    if (highlightIdx >= 0 && highlightIdx < profile.length) {
-      const isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const hp = profile[highlightIdx];
+    // 心率第二轨叠加折线（存在有效心率数据时）
+    const validHrPoints = profile.filter((p) => p.hr > 0);
+    if (validHrPoints.length >= 2) {
+      const hrs = validHrPoints.map((p) => p.hr);
+      const minHr = Math.min(...hrs);
+      const maxHr = Math.max(...hrs);
+      const hrSpan = Math.max(maxHr - minHr, 12);
+      ctx.save();
+      ctx.beginPath();
+      let started = false;
+      profile.forEach((p) => {
+        if (!(p.hr > 0)) return;
+        const ratio = Math.min(Math.max(p.d / totalDist, 0), 1);
+        const x = padX + ratio * (w - padX * 2);
+        const y = h - padY - ((p.hr - minHr) / hrSpan) * (h - padY * 2);
+        if (!started) {
+          ctx.moveTo(x, y);
+          started = true;
+        } else {
+          ctx.lineTo(x, y);
+        }
+      });
+      ctx.strokeStyle = "rgba(244, 63, 94, 0.78)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.font = '10px ui-monospace, "SF Mono", Menlo, monospace';
+      ctx.fillStyle = "rgba(244, 63, 94, 0.92)";
+      ctx.textAlign = "left";
+      ctx.fillText("♥ HR", padX + 2, padY + 8);
+      ctx.restore();
+    }
+
+    // Hover / 锁定 垂直线与指示圆点
+    const activeIdx = highlightIdx >= 0 ? highlightIdx : pinnedProfileIdx;
+    if (activeIdx >= 0 && activeIdx < profile.length) {
+      const hp = profile[activeIdx];
       const hRatio = Math.min(Math.max(hp.d / totalDist, 0), 1);
       const hx = padX + hRatio * (w - padX * 2);
       const hy = h - padY - ((hp.e - minEle) / eleRange) * (h - padY * 2);
@@ -3380,13 +3534,6 @@
       });
     }
 
-    // ESC 键退出全屏
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && isFullscreen) {
-        setFullscreenMode(false);
-      }
-    });
-
     // 5. 分类 Tabs
     const filterTabs = document.getElementById("filter_tabs");
     if (filterTabs) {
@@ -3441,6 +3588,44 @@
     if (closeBtn) closeBtn.addEventListener("click", closeSidebar);
     if (toggleBtn) toggleBtn.addEventListener("click", openSidebar);
     if (sidebarBackdrop) sidebarBackdrop.addEventListener("click", closeSidebar);
+
+    // 移动端真手势 Bottom Sheet 下滑收起
+    if (sidebar) {
+      const trackListEl = document.getElementById("track_list");
+      let sheetStartY = 0;
+      let sheetTracking = false;
+
+      sidebar.addEventListener(
+        "touchstart",
+        (e) => {
+          if (window.innerWidth > 768) {
+            sheetTracking = false;
+            return;
+          }
+          const inList = trackListEl && trackListEl.contains(e.target);
+          if (inList && trackListEl.scrollTop > 2) {
+            sheetTracking = false;
+            return;
+          }
+          sheetStartY = e.touches[0].clientY;
+          sheetTracking = true;
+        },
+        { passive: true }
+      );
+
+      sidebar.addEventListener(
+        "touchend",
+        (e) => {
+          if (!sheetTracking) return;
+          sheetTracking = false;
+          const endY = e.changedTouches[0]?.clientY || sheetStartY;
+          if (endY - sheetStartY > 60) {
+            closeSidebar();
+          }
+        },
+        { passive: true }
+      );
+    }
 
     // 移动端初始加载：默认收起抽屉，展示开阔的全景地图
     if (window.innerWidth <= 768) {
@@ -3529,34 +3714,62 @@
       });
     }
 
-    // 12. 高程 Canvas Hover 与移动端 Touch 联动
+    // 12. 高程 Canvas Hover、点击锁定与移动端 Touch 联动
     const canvas = document.getElementById("elevation_canvas");
     if (canvas) {
       canvas.addEventListener("mousemove", onCanvasHover);
+      canvas.addEventListener("click", (e) => {
+        const idx = onCanvasHover(e);
+        if (typeof idx === "number" && idx >= 0) {
+          pinnedProfileIdx = pinnedProfileIdx === idx ? -1 : idx;
+          if (activeTrackDetail) drawElevationProfile(activeTrackDetail, pinnedProfileIdx);
+          if (pinnedProfileIdx < 0 && hoverMarker) hoverMarker.remove();
+        }
+      });
       canvas.addEventListener("mouseleave", () => {
-        if (activeTrackDetail) drawElevationProfile(activeTrackDetail, -1);
-        if (hoverMarker) hoverMarker.remove();
+        if (activeTrackDetail) drawElevationProfile(activeTrackDetail, pinnedProfileIdx);
+        if (pinnedProfileIdx < 0 && hoverMarker) hoverMarker.remove();
       });
 
       canvas.addEventListener("touchstart", (e) => {
-        onCanvasHover(e);
+        const idx = onCanvasHover(e);
+        if (typeof idx === "number" && idx >= 0) {
+          pinnedProfileIdx = idx;
+        }
       }, { passive: true });
 
       canvas.addEventListener("touchmove", (e) => {
-        onCanvasHover(e);
+        const idx = onCanvasHover(e);
+        if (typeof idx === "number" && idx >= 0) {
+          pinnedProfileIdx = idx;
+        }
       }, { passive: true });
 
       canvas.addEventListener("touchend", () => {
-        if (activeTrackDetail) drawElevationProfile(activeTrackDetail, -1);
-        if (hoverMarker) hoverMarker.remove();
+        if (activeTrackDetail) drawElevationProfile(activeTrackDetail, pinnedProfileIdx);
+        if (pinnedProfileIdx < 0 && hoverMarker) hoverMarker.remove();
       });
     }
 
-    // 13. 照片大图预览 Lightbox 事件
+    // 13. 照片大图预览 Lightbox 事件与统一栈式键盘处理
     const lightbox = document.getElementById("photo_lightbox");
     const lightboxClose = document.getElementById("lightbox_close");
+    const lightboxPrev = document.getElementById("lightbox_prev");
+    const lightboxNext = document.getElementById("lightbox_next");
     if (lightboxClose) {
       lightboxClose.addEventListener("click", closePhotoLightbox);
+    }
+    if (lightboxPrev) {
+      lightboxPrev.addEventListener("click", (e) => {
+        e.stopPropagation();
+        renderLightboxPhotoAt(currentLightboxPhotoIndex - 1);
+      });
+    }
+    if (lightboxNext) {
+      lightboxNext.addEventListener("click", (e) => {
+        e.stopPropagation();
+        renderLightboxPhotoAt(currentLightboxPhotoIndex + 1);
+      });
     }
     if (lightbox) {
       lightbox.addEventListener("click", (e) => {
@@ -3564,13 +3777,51 @@
       });
     }
     document.addEventListener("keydown", (e) => {
+      const isLightboxOpen = Boolean(lightbox && lightbox.style.display === "flex");
+      if (isLightboxOpen) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closePhotoLightbox();
+          return;
+        }
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          renderLightboxPhotoAt(currentLightboxPhotoIndex - 1);
+          return;
+        }
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          renderLightboxPhotoAt(currentLightboxPhotoIndex + 1);
+          return;
+        }
+      }
+
       if (e.key === "Escape") {
-        closePhotoLightbox();
-        closeMapSettingsModal();
+        const settingsModal = document.getElementById("map_settings_modal");
+        if (settingsModal && settingsModal.style.display === "flex") {
+          closeMapSettingsModal();
+          return;
+        }
+        const basemapDd = document.getElementById("basemap_dropdown");
+        const overlaysDd = document.getElementById("overlays_dropdown");
+        if ((basemapDd && basemapDd.style.display !== "none") || (overlaysDd && overlaysDd.style.display !== "none")) {
+          if (basemapDd) basemapDd.style.display = "none";
+          if (overlaysDd) overlaysDd.style.display = "none";
+          return;
+        }
+        if (isFullscreen) {
+          setFullscreenMode(false);
+        }
       }
     });
 
+    let lastViewportWidth = window.innerWidth;
     window.addEventListener("resize", () => {
+      const nextWidth = window.innerWidth;
+      if (lastViewportWidth > 768 && nextWidth <= 768) {
+        closeSidebar();
+      }
+      lastViewportWidth = nextWidth;
       adjustWorkspaceHeight();
       if (activeTrackDetail) drawElevationProfile(activeTrackDetail);
     });
@@ -3615,12 +3866,7 @@
       backdrop.addEventListener("click", closeMapSettingsModal);
     }
 
-    // 支持 ESC 键关闭弹窗
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal && modal.style.display === "flex") {
-        closeMapSettingsModal();
-      }
-    });
+    // 支持 ESC 键已在统一栈式键盘监听器中处理
 
     // Thunderforest Token 保存与清除
     const inputTf = document.getElementById("input_token_thunderforest");
@@ -3796,6 +4042,7 @@
         if (!hoverMarker._map) hoverMarker.addTo(map);
       }
     }
+    return closestIdx;
   }
 
   function toggleTrackFlyAnimation() {

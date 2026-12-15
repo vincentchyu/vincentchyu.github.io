@@ -1,8 +1,9 @@
 <!doctype html>
+<html lang="zh-CN">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VINCENT CHYU - Home</title>
     <!-- og -->
     <meta property="og:title" content="VINCENT CHYU 个人主页" />
@@ -65,427 +66,93 @@
     <link rel="icon" href="https://photography.tos-cn-guangzhou.volces.com/info/favicon.png" />
     <link rel="apple-touch-icon" href="https://photography.tos-cn-guangzhou.volces.com/info/favicon.png">
     <link rel="apple-touch-icon-precomposed" href="https://photography.tos-cn-guangzhou.volces.com/info/favicon.png">
-    <link rel="stylesheet" href="web/shared/styles/site-shell.css?v=2026071724" />
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-        }
+    <link rel="stylesheet" href="web/shared/styles/site-shell.css?v=2026121504" />
+    <link rel="stylesheet" href="web/home/styles/home.css?v=2026121504" />
 
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
-
-        #container {
-            overflow: hidden;
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-        }
-
-        #background_video {
-            position: absolute;
-
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-
-            object-fit: cover;
-            height: 100%;
-            width: 100%;
-        }
-
-        #video_cover {
-            position: absolute;
-
-            width: 100%;
-            height: 100%;
-
-            background: url('web/home/assets/video_cover.jpeg') no-repeat;
-            background-size: cover;
-            background-position: center;
-        }
-
-        #video_controls {
-            position: absolute;
-            left: 50%;
-            transform: translate(-50%, 0);
-        }
-
-        #play img {
-            width: 100px;
-        }
-
-        #pause img {
-            width: 90px;
-        }
-
-        #pause {
-            display: none;
-        }
-
-        @media (min-width: 768px) {
-            #video_controls {
-                display: none;
-            }
-        }
-
-        /* Mobile Responsive Styles */
-        @media (max-width: 768px) {
-            /* Enable scrolling */
-            #container {
-                overflow-y: auto;
-                -webkit-overflow-scrolling: touch;
-                padding-bottom: 100px; /* Ensure enough space at bottom */
-                padding-top: 120px;
-                /* Ensure container is above fixed background overlay (z-index: 1) */
-                position: relative; 
-                z-index: 2;
-            }
-
-            /* Fix background video position so it doesn't scroll */
-            #background_video,
-            #overlay,
-            #video_cover {
-                position: fixed;
-                z-index: 0;
-                top: 0;
-                left: 0;
-                bottom: 0;
-                right: 0;
-                /* Reset desktop centering transform */
-                transform: none;
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
-            
-            /* Ensure the overlay is above the video but behind content */
-            #overlay {
-                z-index: 1;
-            }
-
-            /* Adjust main content layout */
-            #main_content {
-                width: 90%;
-                max-width: 90%;
-                /* Reset centering */
-                position: relative;
-                top: auto;
-                transform: none;
-                margin: 0 auto 40px;
-                display: block;
-                height: auto;
-            }
-
-            #main_content h1 {
-                font-size: 8vw; /* Use vw units for better scaling, max ~30px */
-                max-width: 100%;
-                word-wrap: break-word;
-                overflow-wrap: break-word;
-                hyphens: auto;
-                line-height: 1.2;
-                margin-bottom: 15px;
-            }
-
-            #main_content .sub_head {
-                font-size: 14px;
-                line-height: 1.4;
-            }
-
-            #main_content .info {
-                font-size: 11px;
-            }
-
-            #links {
-                margin-top: 30px;
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 10px;
-            }
-
-            #links a {
-                margin-right: 0;
-                padding: 8px 15px;
-                font-size: 11px;
-            }
-
-            /* Adjust footer */
-            #footer {
-                position: relative;
-                bottom: auto;
-                margin-top: 30px;
-                margin-bottom: 20px;
-                width: 100%;
-                display: flex;
-                justify-content: center;
-                text-align: center;
-                padding: 0 20px;
-                box-sizing: border-box;
-            }
-            
-            /* Hide manual controls on mobile since we enabled autoplay */
-            #video_controls {
-                display: none;
-            }
-        }
-
-        /* Demo page specific styles */
-
-        body {
-            text-align: center;
-            font-family: 'proxima-nova', Helvetica;
-        }
-
-        #container {
-            height: 100%;
-        }
-
-        #overlay {
-            position: absolute;
-            top: 0;
-            right: 0;
-            left: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-        }
-
-        #main_content {
-            z-index: 2;
-            position: relative;
-            display: inline-block;
-
-            /* Vertical center */
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        #main_content h1 {
-            font-weight: 600;
-            font-family: 'proxima-nova-condensed', Helvetica;
-            color: #fff;
-            font-size: 35px;
-        }
-
-        #main_content .sub_head {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 18px;
-        }
-
-        #main_content .info {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 12px;
-            margin-top: 10px;
-        }
-
-        #links {
-            margin-top: 50px;
-        }
-
-        #links a {
-            border: 2px solid rgba(255, 255, 255, 0.20);
-            border-radius: 61px;
-            font-size: 12px;
-            color: #FFFFFF;
-            letter-spacing: 1px;
-            text-decoration: none;
-            text-transform: uppercase;
-            padding: 10px 25px;
-            display: inline-block;
-            margin-right: 15px;
-        }
-
-        #footer {
-            position: absolute;
-            bottom: 20px;
-            left: 0;
-            right: 0;
-            z-index: 10;
-            text-align: center;
-            pointer-events: none;
-        }
-
-        .site-running-info {
-            display: inline-block;
-            pointer-events: auto;
-        }
-
-        .site-running-info .info {
-            color: rgba(255, 255, 255, 0.38);
-            font-size: 11px;
-            margin-top: 3px;
-            line-height: 1.4;
-            letter-spacing: 0.5px;
-            transition: color 0.3s ease;
-        }
-
-        .site-running-info:hover .info {
-            color: rgba(255, 255, 255, 0.75);
-        }
-
-        /* Language Switcher Styles */
-        .lang-switch-wrapper {
-            margin-bottom: 25px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .lang-toggle-btn {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: #ffffff;
-            padding: 5px 16px;
-            border-radius: 20px;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            outline: none;
-            display: inline-flex;
-            align-items: center;
-            letter-spacing: 0.5px;
-        }
-
-        .lang-toggle-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .lang-toggle-btn .lang-option {
-            opacity: 0.5;
-            transition: opacity 0.3s ease, font-weight 0.3s ease;
-        }
-
-        .lang-toggle-btn .lang-option.active {
-            opacity: 1;
-            font-weight: 700;
-        }
-
-        .lang-toggle-btn .lang-divider {
-            margin: 0 6px;
-            opacity: 0.4;
-        }
-    </style>
-
-    <script src="web/shared/scripts/index.js"></script>
-    <script defer src="web/shared/scripts/site-shell.js?v=2026071750"></script>
-    <script src="https://use.typekit.net/nlq1kdt.js"></script>
-    <script>try {
-        Typekit.load({async: true});
-    } catch (e) {
-    }</script>
+    <script defer src="web/shared/scripts/photo-source.js?v=2026121501"></script>
+    <script defer src="web/shared/scripts/site-shell.js?v=2026121504"></script>
+    <script defer src="web/home/scripts/hero-viewfinder.js?v=2026121501"></script>
+    <script defer src="web/shared/scripts/index.js"></script>
 </head>
-<body style="overflow:hidden">
-<header data-site-shell data-site-root="./" data-site-active="home" data-site-shell-theme="overlay"></header>
-<video id="background_video" loop muted playsinline></video>
-<div id="video_cover"></div>
-<div id="overlay"></div>
+<body class="home-page">
+    <header data-site-shell data-site-root="./" data-site-active="home" data-site-shell-theme="overlay"></header>
 
-<div id="container">
-
-    <div id="video_controls">
-      <span id="play">
-        <img src="web/home/assets/play.png">
-      </span>
-        <span id="pause">
-        <img src="web/home/assets/pause.png">
-      </span>
+    <div class="home-backdrop" aria-hidden="true">
+        <img id="hero_viewfinder_img" class="home-backdrop-img" alt="" decoding="async" fetchpriority="high" />
     </div>
+    <div class="home-backdrop-scrim" aria-hidden="true"></div>
 
-    <section id="main_content">
-        <div id="head">
-            <div class="site-header-music-container">
-                <h1 class="sub_head" style="font-size: 18px; font-weight: normal; margin-bottom: 0;" data-en="Welcome to my digital world" data-zh="欢迎来到我的数字世界">Welcome to my digital world</h1>
-            </div>
-            <br><br>
-            <p class="sub_head" data-en="📷 <b>Photographer:</b> Capturing light and raw emotion through lenses" data-zh="📷 <b>光绘记录员：</b> 用镜头捕捉光影与真实情感">📷 <b>Nikon Photographer:</b> Capturing light and raw emotion through lenses</p><br>
-            <p class="sub_head" data-en="💻 <b>Golang Architect:</b> Engineering high-performance services, clean APIs & developer tools" data-zh="💻 <b>Golang 程序员：</b> 打造高性能微服务、干净 API 与开发者工具集">💻 <b>Golang Architect:</b> Engineering high-performance services, clean APIs & developer tools</p><br>
-            <p class="sub_head" data-en="🎸 <b>Sonic Lens:</b> Rock attitude, Jazz freedom, recording life" data-zh="🎸 <b>Sonic Lens 音乐：</b> 摇滚态度，爵士自由，将生活记录">🎸 <b>Sonic Lens:</b> Rock attitude, Jazz freedom, recording life</p><br>
-            <p class="sub_head" data-en="📚 <b>Media Journal:</b> Cataloging books, movies, games, podcasts & personal thoughts" data-zh="📚 <b>Media Journal 书影音：</b> 归档阅读、电影、游戏、播客与个人思考">📚 <b>Media Journal:</b> Cataloging books, movies, games, podcasts & personal thoughts</p><br>
-            <p class="sub_head" data-en="🏃 <b><a href='web/tracks/' style='color:inherit;text-decoration:underline;'>Digital Footprint</a>:</b> Trail running, hiking, cycling, road trips & mountain tracks" data-zh="🏃 <b><a href='web/tracks/' style='color:inherit;text-decoration:underline;'>山河足迹</a>：</b> 越野跑、山野徒步、公路骑行与自驾巡游的轨迹资产">🏃 <b><a href="web/tracks/" style="color:inherit;text-decoration:underline;">Digital Footprint</a>:</b> Trail running, hiking, cycling, road trips & mountain tracks</p><br>
-            <p class="sub_head" data-en="🎯 <b>Core Values:</b> Rigorous logic, closed-loop thinking, walking the talk, and endless tinkering" data-zh="🎯 <b>核心价值观：</b> 严密逻辑、闭环思维、知行合一与终身折腾">🎯 <b>Core Values:</b> Rigorous logic, closed-loop thinking, walking the talk, and endless tinkering</p>
-            <br>
-            <div class="lang-switch-wrapper">
-                <button id="lang_toggle" class="lang-toggle-btn" type="button" aria-label="Toggle Language">
-                    <span class="lang-option lang-zh">中</span>
-                    <span class="lang-divider">/</span>
-                    <span class="lang-option lang-en">EN</span>
-                </button>
-            </div>
-           <!-- <p class="info" data-en="Code mirrors life, striving for high-concurrency logical loops" data-zh="代码即生活，追求高并发与完美的逻辑闭环">Code mirrors life, striving for high-concurrency logical loops</p>-->
+    <main class="home-stage">
+        <div class="viewfinder-frame">
+            <span class="vf-corner vf-corner-tl" aria-hidden="true"></span>
+            <span class="vf-corner vf-corner-tr" aria-hidden="true"></span>
+            <span class="vf-corner vf-corner-bl" aria-hidden="true"></span>
+            <span class="vf-corner vf-corner-br" aria-hidden="true"></span>
+            <span class="vf-reticle" aria-hidden="true"></span>
+
+            <section class="home-hero" aria-labelledby="home_main_title">
+                <p class="home-kicker" data-zh="光学暗房 × 工程系统" data-en="OPTICAL CHAMBER · GO ARCHITECTURE">光学暗房 × 工程系统</p>
+                <h1 id="home_main_title" class="home-title">Vincent Chyu</h1>
+                <p class="home-subtitle" data-zh="Golang 架构师 × 尼康摄影师" data-en="Golang Architect &amp; Nikon Photographer.">Golang 架构师 × 尼康摄影师</p>
+                <p class="home-summary" data-zh="用 Go 构建高并发与严密的逻辑闭环，用镜头定格山河、声景与日常光影。" data-en="Engineering resilient Go systems with closed-loop rigor, framing mountains, soundscapes, and fleeting light through Nikon glass.">用 Go 构建高并发与严密的逻辑闭环，用镜头定格山河、声景与日常光影。</p>
+
+                <div class="home-actions">
+                    <a class="home-btn home-btn-primary" href="web/photography/" data-zh="浏览摄影作品集" data-en="Explore Portfolio">浏览摄影作品集</a>
+                    <a class="home-btn home-btn-secondary" href="web/tracks/" data-zh="探索山河足迹" data-en="Explore Footprint">探索山河足迹</a>
+                </div>
+
+                <nav class="home-directory" aria-label="站内频道直达">
+                    <a class="home-dir-link" href="web/photography/">
+                        <span>Portfolio</span>
+                        <span class="home-dir-tag" data-zh="摄影作品" data-en="Frames">摄影作品</span>
+                    </a>
+                    <a class="home-dir-link" href="web/tracks/">
+                        <span>Footprint</span>
+                        <span class="home-dir-tag" data-zh="轨迹地图" data-en="Tracks">轨迹地图</span>
+                    </a>
+                    <a class="home-dir-link" href="web/sonic-lens/">
+                        <span>Sonic Lens</span>
+                        <span class="home-dir-tag" data-zh="声景志" data-en="Audio">声景志</span>
+                    </a>
+                    <a class="home-dir-link" href="web/media/">
+                        <span>Media</span>
+                        <span class="home-dir-tag" data-zh="书影音" data-en="Journal">书影音</span>
+                    </a>
+                    <a class="home-dir-link" href="web/tools/">
+                        <span>Tools</span>
+                        <span class="home-dir-tag" data-zh="工具箱" data-en="Utilities">工具箱</span>
+                    </a>
+                </nav>
+            </section>
+
+            <footer class="home-telemetry">
+                <div class="telemetry-exif-group">
+                    <span id="hero_exif_readout" class="telemetry-exif-readout">NIKON Z6_3 · 34mm · f/18 · 3s · ISO 100</span>
+                    <div class="telemetry-frame-controls" role="group" aria-label="切换取景器实拍样片">
+                        <button id="vf_prev_btn" class="vf-step-btn" type="button" aria-label="上一张取景器样片">←</button>
+                        <span id="hero_frame_index" class="telemetry-frame-index">01 / 03</span>
+                        <button id="vf_next_btn" class="vf-step-btn" type="button" aria-label="下一张取景器样片">→</button>
+                    </div>
+                </div>
+
+                <div class="telemetry-meta-group">
+                    <span id="sitetime" class="telemetry-uptime"></span>
+                    <span class="telemetry-since" data-zh="始于 1993" data-en="since 1993">始于 1993</span>
+                    <button id="lang_toggle" class="lang-toggle-btn" type="button" aria-label="切换中英文界面">
+                        <span class="lang-option lang-zh">中</span>
+                        <span class="lang-divider" aria-hidden="true">/</span>
+                        <span class="lang-option lang-en">EN</span>
+                    </button>
+                </div>
+            </footer>
         </div>
-    </section>
+    </main>
 
-    <footer id="footer">
-        <div class="site-running-info">
-            <p class="info"><span id="sitetime"></span></p>
-            <p class="info" data-en="since 1993" data-zh="始于 1993 年">since 1993</p>
-        </div>
-    </footer>
-</div>
-
-
-<script src="web/shared/vendor/bideo.js"></script>
-<script src="web/home/scripts/main.js"></script>
-
-<script>
-    (function () {
-        function getPreferredLanguage() {
-            var saved = localStorage.getItem('site_lang');
-            if (saved === 'zh' || saved === 'en') return saved;
-            return navigator.language && navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    <script>
+        if (window.location.host.indexOf('github.io') !== -1 && window.location.protocol !== "https:") {
+            window.location.protocol = "https";
         }
-
-        function setLanguage(lang) {
-            document.querySelectorAll('[data-zh]').forEach(function (el) {
-                var text = el.getAttribute('data-' + lang);
-                if (text) {
-                    el.innerHTML = text;
-                }
-            });
-
-            var btn = document.getElementById('lang_toggle');
-            if (btn) {
-                var zhOption = btn.querySelector('.lang-zh');
-                var enOption = btn.querySelector('.lang-en');
-                if (zhOption && enOption) {
-                    if (lang === 'zh') {
-                        zhOption.classList.add('active');
-                        enOption.classList.remove('active');
-                    } else {
-                        enOption.classList.add('active');
-                        zhOption.classList.remove('active');
-                    }
-                }
-            }
-            localStorage.setItem('site_lang', lang);
-        }
-
-        document.addEventListener('DOMContentLoaded', function () {
-            var currentLang = getPreferredLanguage();
-            setLanguage(currentLang);
-
-            var toggleBtn = document.getElementById('lang_toggle');
-            if (toggleBtn) {
-                toggleBtn.addEventListener('click', function () {
-                    currentLang = (currentLang === 'zh') ? 'en' : 'zh';
-                    setLanguage(currentLang);
-                });
-            }
-        });
-    })();
-
-    if (window.location.host.indexOf('github.io') !== -1 && window.location.protocol !== "https:") {
-        window.location.protocol = "https";
-    }
-</script>
+    </script>
 </body>
 </html>

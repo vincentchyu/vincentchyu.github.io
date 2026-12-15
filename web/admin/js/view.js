@@ -14,6 +14,76 @@ let imageObserver = null;
 let virtualGrid = null;
 let actions = null;
 let gridEventsBound = false;
+let lastCheckboxShiftKey = false;
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function createPhotoCardMarkup(photo) {
+  const safeFilename = escapeHtml(photo.filename);
+  const safeAlt = escapeHtml(photo.alt || photo.filename);
+  const safeDate = escapeHtml(photo.date || "");
+  const isSelected = state.selectedPhotos.has(photo.filename);
+
+  return `
+        <div class="photo-card ${photo.is_hidden ? "hidden" : ""} ${
+          isSelected ? "selected" : ""
+        }" data-filename="${safeFilename}">
+          <input type="checkbox" class="photo-checkbox" aria-label="选择 ${safeFilename}" data-filename="${safeFilename}" ${
+            isSelected ? "checked" : ""
+          }>
+          <img class="photo-thumbnail lazy"
+               loading="lazy"
+               decoding="async"
+               data-src="/api/images/${escapeHtml(photo.year)}/${safeFilename}"
+               alt="${safeAlt}">
+          <div class="photo-info">
+            <div class="photo-filename" title="${safeFilename}">${safeFilename}</div>
+            <div class="photo-meta">
+              <span>${safeDate}</span>
+              <span>${Number(photo.width) || 0}×${Number(photo.height) || 0}</span>
+            </div>
+          </div>
+          <div class="photo-actions">
+            <button class="btn btn-small btn-preview-remote" type="button" data-filename="${safeFilename}">
+              预览缩略图
+            </button>
+          </div>
+        </div>
+      `;
+}
+
+export function showToast(message, type = "info") {
+  let container = document.getElementById("adminToastContainer");
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "adminToastContainer";
+    container.className = "admin-toast-container";
+    container.setAttribute("aria-live", "polite");
+    document.body.appendChild(container);
+  }
+
+  const toast = document.createElement("div");
+  toast.className = `admin-toast ${type}`;
+  toast.setAttribute("role", "status");
+  toast.textContent = message;
+  container.appendChild(toast);
+
+  requestAnimationFrame(() => {
+    toast.classList.add("show");
+  });
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+    setTimeout(() => toast.remove(), 220);
+  }, 2600);
+}
 
 export function bindViewActions(nextActions) {
   actions = nextActions;
@@ -59,39 +129,18 @@ export function renderPhotos(options = {}) {
     elements.photoGrid.classList.remove("virtual-scroll-enabled");
   }
 
+  const existingCards = elements.photoGrid.querySelectorAll(".photo-card");
+  if (append && existingCards.length > 0 && existingCards.length < state.filteredPhotos.length) {
+    const appendedSlice = state.filteredPhotos.slice(existingCards.length);
+    const tpl = document.createElement("template");
+    tpl.innerHTML = appendedSlice.map(createPhotoCardMarkup).join("");
+    elements.photoGrid.appendChild(tpl.content);
+    initLazyLoading();
+    return;
+  }
+
   elements.photoGrid.innerHTML = state.filteredPhotos
-    .map(
-      (photo) => `
-        <div class="photo-card ${photo.is_hidden ? "hidden" : ""} ${
-          state.selectedPhotos.has(photo.filename) ? "selected" : ""
-        }" data-filename="${photo.filename}">
-          <input type="checkbox" class="photo-checkbox" data-filename="${
-            photo.filename
-          }" ${state.selectedPhotos.has(photo.filename) ? "checked" : ""}>
-          <img class="photo-thumbnail lazy"
-               loading="lazy"
-               decoding="async"
-               data-src="/api/images/${photo.year}/${photo.filename}"
-               alt="${photo.alt || photo.filename}">
-          <div class="photo-info">
-            <div class="photo-filename" title="${photo.filename}">${
-              photo.filename
-            }</div>
-            <div class="photo-meta">
-              <span>${photo.date}</span>
-              <span>${photo.width}×${photo.height}</span>
-            </div>
-          </div>
-          <div class="photo-actions">
-            <button class="btn btn-small btn-preview-remote" data-filename="${
-              photo.filename
-            }">
-              预览缩略图
-            </button>
-          </div>
-        </div>
-      `
-    )
+    .map(createPhotoCardMarkup)
     .join("");
 
   initLazyLoading();
@@ -153,7 +202,7 @@ export function showRemotePreview(filename, type = "thumbnail", provider = "acti
   document.getElementById("r2ModalTitle").textContent = `${title} - ${filename}`;
   document.getElementById("r2PreviewImage").src = proxyUrl;
   document.getElementById("r2Url").innerHTML =
-    `<strong>URL:</strong> <a href="${url}" target="_blank" style="color: var(--accent-primary); word-break: break-all;">${url}</a>`;
+    `<strong>URL:</strong> <a href="${escapeHtml(url)}" target="_blank" rel="noreferrer" style="color: var(--accent-text); word-break: break-all;">${escapeHtml(url)}</a>`;
 
   state.isZoomLocked = false;
   state.isZoomed = false;
@@ -242,6 +291,8 @@ export function updateBatchButtons() {
   const hasSelection = state.selectedPhotos.size > 0;
   document.getElementById("batchHideBtn").disabled = !hasSelection;
   document.getElementById("batchShowBtn").disabled = !hasSelection;
+  const clearBtn = document.getElementById("clearSelectionBtn");
+  if (clearBtn) clearBtn.disabled = !hasSelection;
 }
 
 export function populateYearFilter() {
@@ -358,6 +409,7 @@ function bindGridEvents() {
     }
 
     if (event.target.closest(".photo-checkbox")) {
+      lastCheckboxShiftKey = Boolean(event.shiftKey);
       return;
     }
 
@@ -376,7 +428,9 @@ function bindGridEvents() {
     }
 
     event.stopPropagation();
-    actions?.toggleSelection(checkbox.dataset.filename, checkbox.checked);
+    const shiftKey = lastCheckboxShiftKey;
+    lastCheckboxShiftKey = false;
+    actions?.toggleSelection(checkbox.dataset.filename, checkbox.checked, { shiftKey });
   });
 
   gridEventsBound = true;

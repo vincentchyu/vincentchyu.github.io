@@ -66,8 +66,8 @@
     <link rel="icon" href="https://photography.tos-cn-guangzhou.volces.com/info/favicon.png" />
     <link rel="apple-touch-icon" href="https://photography.tos-cn-guangzhou.volces.com/info/favicon.png">
     <link rel="apple-touch-icon-precomposed" href="https://photography.tos-cn-guangzhou.volces.com/info/favicon.png">
-    <link rel="stylesheet" href="/web/shared/styles/site-shell.css?v=2026071724" />
-    <script defer src="/web/shared/scripts/site-shell.js?v=2026071750"></script>
+    <link rel="stylesheet" href="/web/shared/styles/site-shell.css?v=2026121504" />
+    <script defer src="/web/shared/scripts/site-shell.js?v=2026121504"></script>
     
     <!-- js-yaml library for YAML conversion -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
@@ -80,23 +80,29 @@
         }
 
         :root {
-            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            --dark-bg: #1a1a2e;
-            --card-bg: #16213e;
-            --input-bg: #0f1419;
-            --text-primary: #eee;
-            --text-secondary: #aaa;
-            --border-color: #2a2a3e;
-            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            --glow: 0 0 20px rgba(102, 126, 234, 0.3);
+            --dark-bg: var(--oc-surface-canvas, #F7F6F2);
+            --card-bg: var(--oc-surface-elevated, #FFFFFF);
+            --input-bg: var(--oc-surface-canvas, #F7F6F2);
+            --text-primary: var(--oc-ink-primary, #14171A);
+            --text-secondary: var(--oc-ink-secondary, #525B66);
+            --border-color: var(--oc-hairline, rgba(20, 23, 26, 0.12));
+            --tools-accent: #00708C;
+            --tools-accent-hover: #005A70;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --tools-accent: #0E7490;
+                --tools-accent-hover: #0891B2;
+                --shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+            }
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #fff;
-            color: var(--text-primary);
+            font-family: var(--oc-font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif);
+            background: var(--site-shell-bg, var(--dark-bg));
+            color: var(--site-shell-text, var(--text-primary));
             line-height: 1.6;
             min-height: 100vh;
             padding: 0;
@@ -106,7 +112,8 @@
             width: min(100% - 2.5rem, 1536px);
             max-width: none;
             margin: 0 auto;
-            padding: 30px 20px 60px;
+            padding: 1.25rem 0 3.5rem;
+            color: var(--text-primary);
         }
 
         @media (min-width: 768px) {
@@ -116,84 +123,76 @@
         }
 
         .tools-app > header {
-            text-align: center;
-            margin-bottom: 40px;
-            padding: 30px 20px;
-            background: var(--card-bg);
-            border-radius: 20px;
-            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.5rem 1.25rem;
+            text-align: left;
+            margin-bottom: 1.25rem;
+            padding: 0.75rem 0 1rem;
+            background: transparent;
+            border-bottom: 1px solid var(--border-color);
+            border-radius: 0;
+            box-shadow: none;
         }
 
         .tools-app > header h1 {
-            font-size: 2.5em;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 10px;
+            font-size: 1.65rem;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+            margin: 0;
         }
 
         .tools-app > header p {
             color: var(--text-secondary);
-            font-size: 1.1em;
+            font-size: 0.875rem;
+            margin: 0;
         }
 
         .tabs {
             display: flex;
-            gap: 10px;
-            margin-bottom: 30px;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
             flex-wrap: wrap;
-            justify-content: center;
+            justify-content: flex-start;
         }
 
         .tab-button {
-            padding: 12px 24px;
+            min-height: 38px;
+            padding: 0.45rem 0.95rem;
             background: var(--card-bg);
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-secondary);
             cursor: pointer;
-            font-size: 1em;
-            transition: all 0.3s ease;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
             position: relative;
-            overflow: hidden;
-        }
-
-        .tab-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: var(--primary-gradient);
-            transition: left 0.3s ease;
-            z-index: -1;
-        }
-
-        .tab-button:hover::before {
-            left: 0;
         }
 
         .tab-button:hover {
-            border-color: #667eea;
-            transform: translateY(-2px);
-            box-shadow: var(--glow);
+            border-color: var(--oc-accent-brand, #9A6B00);
+            color: var(--text-primary);
         }
 
         .tab-button.active {
-            background: var(--primary-gradient);
-            border-color: #667eea;
-            box-shadow: var(--glow);
+            background: var(--text-primary);
+            border-color: var(--text-primary);
+            color: var(--dark-bg);
         }
 
         .tool-panel {
             display: none;
             background: var(--card-bg);
-            padding: 30px;
-            border-radius: 20px;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
             box-shadow: var(--shadow);
-            animation: fadeIn 0.3s ease;
+            animation: fadeIn 0.22s ease;
         }
 
         .tool-panel.active {
@@ -203,7 +202,7 @@
         @keyframes fadeIn {
             from {
                 opacity: 0;
-                transform: translateY(10px);
+                transform: translateY(4px);
             }
             to {
                 opacity: 1;
@@ -212,18 +211,16 @@
         }
 
         .tool-title {
-            font-size: 1.8em;
-            margin-bottom: 20px;
-            background: var(--secondary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
         }
 
         .tool-description {
             color: var(--text-secondary);
-            margin-bottom: 25px;
-            font-size: 0.95em;
+            margin-bottom: 1.25rem;
+            font-size: 0.875rem;
         }
 
         .input-group {
@@ -239,14 +236,15 @@
 
         textarea, input[type="text"], input[type="number"], input[type="datetime-local"] {
             width: 100%;
-            padding: 12px 16px;
+            padding: 10px 14px;
             background: var(--input-bg);
-            border: 2px solid var(--border-color);
-            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
             color: var(--text-primary);
-            font-size: 1em;
-            font-family: 'Consolas', 'Monaco', monospace;
-            transition: all 0.3s ease;
+            font-size: 0.9375rem;
+            font-family: var(--oc-font-mono, ui-monospace, 'Consolas', 'Monaco', monospace);
+            font-variant-numeric: tabular-nums;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
             resize: vertical;
         }
 
@@ -256,46 +254,50 @@
 
         textarea:focus, input:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: var(--tools-accent);
+            box-shadow: 0 0 0 3px rgba(0, 112, 140, 0.16);
+        }
+
+        .tools-app :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+            outline: 2px solid var(--oc-focus-ring, #9A6B00);
+            outline-offset: 2px;
         }
 
         .button-group {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
-            margin-top: 20px;
+            margin-top: 16px;
         }
 
-        .tools-app button {
-            padding: 12px 28px;
-            background: var(--primary-gradient);
-            border: none;
-            border-radius: 10px;
-            color: white;
-            font-size: 1em;
+        .tools-app button:not(.tab-button) {
+            min-height: 40px;
+            padding: 8px 18px;
+            background: var(--tools-accent);
+            border: 1px solid transparent;
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-size: 0.875rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: background-color 0.18s ease, border-color 0.18s ease;
+            box-shadow: none;
         }
 
-        .tools-app button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
-        }
-
-        .tools-app button:active {
-            transform: translateY(0);
+        .tools-app button:not(.tab-button):hover {
+            background: var(--tools-accent-hover);
         }
 
         .tools-app button.secondary {
-            background: var(--success-gradient);
-            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            box-shadow: none;
         }
 
         .tools-app button.secondary:hover {
-            box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+            border-color: var(--oc-accent-brand, #9A6B00);
+            background: var(--card-bg);
         }
 
         .result-area {
@@ -653,18 +655,19 @@
             text-align: center;
             margin-top: 50px;
             padding: 20px;
-            color: var(--text-secondary);
+            color: var(--site-shell-muted, #525B66);
             font-size: 0.9em;
         }
 
         footer a {
-            color: #667eea;
+            color: var(--oc-accent-signal, #00708C);
             text-decoration: none;
             transition: color 0.3s ease;
         }
 
         footer a:hover {
-            color: #764ba2;
+            color: var(--site-shell-text, #14171A);
+            text-decoration: underline;
         }
 
         @media (max-width: 768px) {
@@ -726,11 +729,11 @@
         }
 
         .toast.success {
-            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            background: #15803D;
         }
 
         .toast.error {
-            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            background: #B91C1C;
         }
 
 
@@ -925,27 +928,32 @@
         .json-boolean { color: #569cd6; }
         .json-null { color: #569cd6; }
 
+        @media (prefers-reduced-motion: reduce) {
+            .tool-panel,
+            .tab-button,
+            .tab-button::before,
+            .tools-app button,
+            .toast {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
     </style>
 </head>
 <body class="site-shell-page">
     <header data-site-shell data-site-root="../../" data-site-active="tools"></header>
     <div class="tools-app">
-        <header>
-            <div class="site-header-music-container">
-                <h1 style="display:inline-block;">🛠️ Developer Tools</h1>
-            </div>
-            <p>实用的在线开发者工具集合</p>
-        </header>
+        <h1 class="sr-only">Developer Tools 开发者工具</h1>
 
-        <div class="tabs">
-            <button class="tab-button active" onclick="switchTab('base64')">Base64 编解码</button>
-            <button class="tab-button" onclick="switchTab('timestamp')">时间戳转换</button>
-            <button class="tab-button" onclick="switchTab('ratio')">比例计算</button>
-            <button class="tab-button" onclick="switchTab('color')">颜色转换</button>
-            <button class="tab-button" onclick="switchTab('md5')">MD5 哈希</button>
-            <button class="tab-button" onclick="switchTab('json')">JSON 格式化</button>
-            <button class="tab-button" onclick="switchTab('yaml')">YAML 转换</button>
-            <button class="tab-button" onclick="switchTab('time-calc')">日期计算器</button>
+        <div class="tabs" role="tablist" aria-label="开发者工具分类">
+            <button class="tab-button active" type="button" role="tab" data-tab="base64" aria-selected="true" onclick="switchTab('base64', this)">Base64 编解码</button>
+            <button class="tab-button" type="button" role="tab" data-tab="timestamp" aria-selected="false" onclick="switchTab('timestamp', this)">时间戳转换</button>
+            <button class="tab-button" type="button" role="tab" data-tab="ratio" aria-selected="false" onclick="switchTab('ratio', this)">比例计算</button>
+            <button class="tab-button" type="button" role="tab" data-tab="color" aria-selected="false" onclick="switchTab('color', this)">颜色转换</button>
+            <button class="tab-button" type="button" role="tab" data-tab="md5" aria-selected="false" onclick="switchTab('md5', this)">MD5 哈希</button>
+            <button class="tab-button" type="button" role="tab" data-tab="json" aria-selected="false" onclick="switchTab('json', this)">JSON 格式化</button>
+            <button class="tab-button" type="button" role="tab" data-tab="yaml" aria-selected="false" onclick="switchTab('yaml', this)">YAML 转换</button>
+            <button class="tab-button" type="button" role="tab" data-tab="time-calc" aria-selected="false" onclick="switchTab('time-calc', this)">日期计算器</button>
         </div>
 
         <!-- Base64 Tool -->
@@ -1276,9 +1284,6 @@
             </div>
         </div>
 
-            </div>
-        </div>
-
         <!-- JSON Formatter -->
         <div id="json" class="tool-panel">
             <h2 class="tool-title">JSON 编辑器</h2>
@@ -1302,7 +1307,7 @@
                         <input type="text" id="jsonPath" readonly placeholder="JSON.root">
                         <label style="margin-left: 15px;">Key:</label>
                         <input type="text" id="jsonKey" readonly placeholder="key">
-                        <button onclick="copyJsonPath()" class="small-btn">Copy</button>
+                        <button type="button" onclick="copyJsonPath(this)" class="small-btn">Copy</button>
                     </div>
                     
                     <div class="input-group">
@@ -1365,10 +1370,19 @@
             // Create toast element
             const toast = document.createElement('div');
             toast.className = `toast ${type}`;
-            
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
+
             // Add icon based on type
             const icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
-            toast.innerHTML = `<span style="font-size: 1.5em;">${icon}</span><span>${message}</span>`;
+            const iconSpan = document.createElement('span');
+            iconSpan.style.fontSize = '1.5em';
+            iconSpan.setAttribute('aria-hidden', 'true');
+            iconSpan.textContent = icon;
+            const msgSpan = document.createElement('span');
+            msgSpan.textContent = message;
+            toast.appendChild(iconSpan);
+            toast.appendChild(msgSpan);
             
             document.body.appendChild(toast);
             
@@ -1386,25 +1400,29 @@
             }, 2500);
         }
 
-        // Tab Switching
-        function switchTab(tabName) {
-            // Hide all panels
+        // Tab Switching (支持显式按钮传参、Hash 路由与 ARIA 同步)
+        function switchTab(tabName, triggerBtn) {
+            const targetPanel = document.getElementById(tabName);
+            if (!targetPanel) return;
+
             document.querySelectorAll('.tool-panel').forEach(panel => {
                 panel.classList.remove('active');
             });
-            
-            // Remove active class from all buttons
-            document.querySelectorAll('.tab-button').forEach(button => {
-                button.classList.remove('active');
-            });
-            
-            // Show selected panel
-            document.getElementById(tabName).classList.add('active');
-            
-            // Add active class to clicked button
-            event.target.classList.add('active');
 
-            // Initialize timestamp if switching to that tab
+            document.querySelectorAll('.tab-button').forEach(button => {
+                const matched = triggerBtn
+                    ? button === triggerBtn
+                    : button.getAttribute('data-tab') === tabName;
+                button.classList.toggle('active', matched);
+                button.setAttribute('aria-selected', String(matched));
+            });
+
+            targetPanel.classList.add('active');
+
+            if (window.location.hash !== '#' + tabName && window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', '#' + tabName);
+            }
+
             if (tabName === 'timestamp') {
                 updateCurrentTime();
             }
@@ -1539,7 +1557,7 @@
             const originalInput = document.getElementById('ratioOriginalInput').value.trim();
             
             if (!originalInput) {
-                alert('请在第一输入框输入比例,例如: 6048×4032');
+                showToast('请在第一输入框输入比例,例如: 6048×4032', 'error');
                 return;
             }
             
@@ -1562,7 +1580,7 @@
                     calculateReverse(singleNum);
                     return;
                 } else {
-                    alert('请使用 × : / - * x 作为分隔符,或输入单个数字');
+                    showToast('请使用 × : / - * x 作为分隔符,或输入单个数字', 'error');
                     return;
                 }
             }
@@ -1570,7 +1588,7 @@
             const parts = originalInput.split(separator).map(p => parseFloat(p.trim()));
             
             if (parts.length !== 2 || parts.some(isNaN) || parts.some(p => p <= 0)) {
-                alert('请输入有效的比例(例如: 6048×4032)');
+                showToast('请输入有效的比例(例如: 6048×4032)', 'error');
                 return;
             }
             
@@ -1645,7 +1663,7 @@
             const ratio2 = parseFloat(document.getElementById('ratioSimple2').value);
             
             if (isNaN(ratio1) || isNaN(ratio2) || ratio1 <= 0 || ratio2 <= 0) {
-                alert('请先在第二输入框输入或选择比例(例如点击常用比例 3:2)');
+                showToast('请先在第二输入框输入或选择比例(例如点击常用比例 3:2)', 'error');
                 return;
             }
             
@@ -1739,7 +1757,7 @@
             
             // Validate RGB values
             if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255) {
-                alert('RGB 值必须在 0-255 之间');
+                showToast('RGB 值必须在 0-255 之间', 'error');
                 return;
             }
             
@@ -1763,7 +1781,7 @@
             
             // Validate HEX
             if (!/^[0-9A-Fa-f]{6}$/.test(hex)) {
-                alert('请输入有效的 6 位 16 进制颜色代码');
+                showToast('请输入有效的 6 位 16 进制颜色代码', 'error');
                 return;
             }
             
@@ -2058,7 +2076,7 @@
             const textInput = document.getElementById('md5Input').value;
             
             if (!textInput && !selectedFile) {
-                alert('请输入文本或选择文件');
+                showToast('请输入文本或选择文件', 'error');
                 return;
             }
 
@@ -2084,7 +2102,7 @@
                 document.getElementById('hashResults').style.display = 'block';
             } catch (error) {
                 console.error('Hash calculation error:', error);
-                alert('计算哈希值失败: ' + error.message);
+                showToast('计算哈希值失败: ' + error.message, 'error');
             }
         }
 
@@ -2327,11 +2345,12 @@
             });
         }
 
-        function copyJsonPath() {
+        function copyJsonPath(triggerBtn) {
             const path = document.getElementById('jsonPath').value;
             if (path && path !== 'JSON.root') {
                 navigator.clipboard.writeText(path).then(() => {
-                    const btn = event.target;
+                    const btn = triggerBtn || document.querySelector('#json .small-btn');
+                    if (!btn) return;
                     const originalText = btn.textContent;
                     btn.textContent = '✓ Copied';
                     setTimeout(() => {
@@ -2345,7 +2364,7 @@
             const input = document.getElementById('jsonInput').value;
             
             if (!input) {
-                alert('请输入 JSON 数据');
+                showToast('请输入 JSON 数据', 'error');
                 return;
             }
             
@@ -2355,7 +2374,7 @@
                 document.getElementById('jsonInput').value = formatted;
                 parseJSON(); // Re-render tree
             } catch (e) {
-                alert('JSON 格式错误: ' + e.message);
+                showToast('JSON 格式错误: ' + e.message, 'error');
             }
         }
 
@@ -2363,7 +2382,7 @@
             const input = document.getElementById('jsonInput').value;
             
             if (!input) {
-                alert('请输入 JSON 数据');
+                showToast('请输入 JSON 数据', 'error');
                 return;
             }
             
@@ -2373,7 +2392,7 @@
                 document.getElementById('jsonInput').value = compressed;
                 parseJSON(); // Re-render tree
             } catch (e) {
-                alert('JSON 格式错误: ' + e.message);
+                showToast('JSON 格式错误: ' + e.message, 'error');
             }
         }
 
@@ -2628,6 +2647,21 @@
 
             document.getElementById('diffResult').textContent = diffDays;
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const hashTab = window.location.hash ? window.location.hash.slice(1) : '';
+            if (hashTab && document.getElementById(hashTab)) {
+                switchTab(hashTab);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                const activeTab = document.querySelector('.tab-button.active') || document.querySelector('.tab-button');
+                if (activeTab) activeTab.focus();
+            }
+        });
     </script>
 </body>
 </html>

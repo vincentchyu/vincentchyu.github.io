@@ -417,6 +417,15 @@ window.GalleryLayout = (() => {
         return match ? match[1] : "";
     }
 
+    function escapeAttr(value) {
+        return String(value ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&apos;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+    }
+
     function createPhotoCard(photo) {
         const wrapper = document.createElement("div");
         wrapper.className = "photo-card relative w-full";
@@ -430,33 +439,48 @@ window.GalleryLayout = (() => {
 
         const exifData = photo.exif ? JSON.stringify(photo.exif) : "";
         const filename = photo.filename || "";
+        const fallbackThumb = photo.fallbackThumbnail || photo.path || "";
         const shouldEagerLoad = photo.waterfallIndex < EAGER_THUMBNAIL_COUNT;
         const thumbnailAttributes = shouldEagerLoad
-            ? `src="${photo.thumbnail}" data-thumb-loaded="true" loading="eager" fetchpriority="high"`
-            : `data-src="${photo.thumbnail}" loading="lazy" fetchpriority="low"`;
+            ? `src="${escapeAttr(photo.thumbnail)}" data-thumb-loaded="true" loading="eager" fetchpriority="high"`
+            : `data-src="${escapeAttr(photo.thumbnail)}" loading="lazy" fetchpriority="low"`;
+        const fallbackAttr = fallbackThumb
+            ? `data-fallback-src="${escapeAttr(fallbackThumb)}"`
+            : "";
+
+        const labelText = photo.alt || filename || `Photo ${photo.waterfallIndex + 1}`;
+        const exif = photo.exif || {};
+        const captionParts = [];
+        if (photo.year) captionParts.push(String(photo.year));
+        if (exif.FocalLength) captionParts.push(String(exif.FocalLength));
+        if (exif.FNumber || exif.Aperture) captionParts.push(`f/${exif.FNumber || exif.Aperture}`);
+        const hoverCaption = captionParts.join(" · ");
 
         wrapper.innerHTML = `
-    <div class="overflow-hidden absolute inset-0 w-full h-full img-skeleton-bg rounded-lg safari-rounded-fix">
+    <div class="overflow-hidden absolute inset-0 w-full h-full img-skeleton-bg rounded-sm safari-rounded-fix">
       <div class="img-skeleton absolute inset-0 z-10">
         <span class="dot"></span>
         <span class="dot"></span>
         <span class="dot"></span>
       </div>
       <a href="javascript:;" 
-         data-src="${photo.path}"
+         data-src="${escapeAttr(photo.path)}"
          data-index="${photo.waterfallIndex}"
          data-exif='${exifData.replace(/'/g, "&apos;")}'
-         data-filename="${filename}"
-         class="block w-full h-full gallery-item">
+         data-filename="${escapeAttr(filename)}"
+         aria-label="${escapeAttr("查看照片：" + labelText)}"
+         class="block w-full h-full gallery-item group">
         <img
-          alt="${photo.alt || ""}"
+          alt="${escapeAttr(photo.alt || filename)}"
           width="${width}"
           height="${height}"
           style="aspect-ratio: ${aspectRatio};"
-          class="block w-full h-full object-cover object-center opacity-0 animate-fade-in transition duration-300 img-hover-zoom img-loading rounded-lg"
+          class="block w-full h-full object-cover object-center opacity-0 animate-fade-in transition duration-300 img-hover-zoom img-loading rounded-sm"
           decoding="async"
+          ${fallbackAttr}
           ${thumbnailAttributes}
         />
+        ${hoverCaption ? `<span class="photo-card-caption" aria-hidden="true">${escapeAttr(hoverCaption)}</span>` : ""}
       </a>
     </div>
   `;
@@ -465,8 +489,8 @@ window.GalleryLayout = (() => {
     }
 
     function getColumnCount() {
-        if (window.matchMedia("(min-width: 1200px)").matches) {
-            return 5;
+        if (window.matchMedia("(min-width: 1280px)").matches) {
+            return 4;
         }
         if (window.matchMedia("(min-width: 768px)").matches) {
             return 3;

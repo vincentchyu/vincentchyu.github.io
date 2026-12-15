@@ -43,9 +43,58 @@ window.GalleryTimeline = (() => {
         timelineTocInitialized = false;
     }
 
+    function renderMobileYearBar() {
+        const bar = document.getElementById("mobile-year-bar");
+        const outlineLayer = document.querySelector(TIMELINE_CONTENT_SELECTOR);
+        if (!bar || !outlineLayer) {
+            return;
+        }
+
+        const yearHeadings = Array.from(
+            outlineLayer.querySelectorAll(".gallery-outline-heading[id^='year-']")
+        );
+        if (yearHeadings.length === 0) {
+            bar.innerHTML = "";
+            return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        yearHeadings.forEach((heading) => {
+            const yearText = heading.textContent.trim();
+            if (!yearText) return;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mobile-year-pill";
+            btn.dataset.yearTarget = heading.id;
+            btn.textContent = yearText;
+            if (
+                activeTimelineId &&
+                (activeTimelineId === heading.id ||
+                    activeTimelineId.startsWith(`section-${yearText}-`))
+            ) {
+                btn.classList.add("is-active");
+                btn.setAttribute("aria-current", "location");
+            }
+            btn.addEventListener("click", () => {
+                void scrollToSection(heading.id);
+            });
+            fragment.appendChild(btn);
+        });
+
+        bar.innerHTML = "";
+        bar.appendChild(fragment);
+    }
+
     function initTimelineToc() {
+        renderMobileYearBar();
+        bindTimelineScrollSync();
+
         if (!isTimelineEnabled()) {
-            destroyTimelineToc();
+            if (window.tocbot && timelineTocInitialized) {
+                window.tocbot.destroy();
+            }
+            timelineTocInitialized = false;
+            syncTimelineAriaCurrent();
             return;
         }
 
@@ -86,7 +135,9 @@ window.GalleryTimeline = (() => {
     }
 
     function refreshTimelineToc() {
+        renderMobileYearBar();
         if (!isTimelineEnabled() || !window.tocbot || !timelineTocInitialized) {
+            syncTimelineAriaCurrent();
             return;
         }
 
@@ -116,7 +167,8 @@ window.GalleryTimeline = (() => {
 
     function syncTimelineAriaCurrent() {
         const timelineSidebar = document.getElementById("timeline-sidebar");
-        if (!timelineSidebar) {
+        const mobileYearBar = document.getElementById("mobile-year-bar");
+        if (!timelineSidebar && !mobileYearBar) {
             return;
         }
 
@@ -180,6 +232,19 @@ window.GalleryTimeline = (() => {
     }
 
     function applyTimelineActiveState(yearId, monthId = "") {
+        const mobileYearBar = document.getElementById("mobile-year-bar");
+        if (mobileYearBar) {
+            mobileYearBar.querySelectorAll(".mobile-year-pill").forEach((pill) => {
+                const matched = Boolean(yearId && pill.dataset.yearTarget === yearId);
+                pill.classList.toggle("is-active", matched);
+                if (matched) {
+                    pill.setAttribute("aria-current", "location");
+                } else {
+                    pill.removeAttribute("aria-current");
+                }
+            });
+        }
+
         const timelineSidebar = document.getElementById("timeline-sidebar");
         if (!timelineSidebar) {
             return;

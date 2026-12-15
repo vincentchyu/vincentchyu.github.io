@@ -1,0 +1,93 @@
+/* ==========================================================================
+ * Optical Chamber · 全站统一设计系统 Token 与无障碍基线
+ * ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* 表面层：美术馆宣纸 */
+  --oc-surface-canvas: #F7F6F2;
+  --oc-surface-elevated: #FFFFFF;
+  --oc-surface-glass: rgba(247, 246, 242, 0.82);
+  --oc-hairline: rgba(20, 23, 26, 0.10);
+
+  /* 墨色层 */
+  --oc-ink-primary: #14171A;
+  --oc-ink-secondary: #525B66;
+  --oc-ink-muted: #646E7A;
+
+  /* 信号与品牌色（均满足 WCAG AA） */
+  --oc-accent-brand: #9A6B00;
+  --oc-accent-signal: #00708C;
+  --oc-focus-ring: #9A6B00;
+
+  /* 字体栈 */
+  --oc-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif;
+  --oc-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* 动效节奏 */
+  --oc-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --oc-duration-fast: 150ms;
+  --oc-duration-base: 240ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* 表面层：尼康镁合金暗房 */
+    --oc-surface-canvas: #0D0F12;
+    --oc-surface-elevated: #15181E;
+    --oc-surface-glass: rgba(13, 15, 18, 0.80);
+    --oc-hairline: rgba(242, 244, 247, 0.10);
+
+    /* 墨色层 */
+    --oc-ink-primary: #F2F4F7;
+    --oc-ink-secondary: #9AA4B2;
+    --oc-ink-muted: #8490A0;
+
+    /* 信号与品牌色 */
+    --oc-accent-brand: #F0B93A;
+    --oc-accent-signal: #4DD0E1;
+    --oc-focus-ring: #F0B93A;
+  }
+}
+
+/* 全局焦点环 */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--oc-focus-ring);
+  outline-offset: 2px;
+}
+
+/* 减少透明度偏好降级 */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --oc-surface-glass: var(--oc-surface-elevated);
+  }
+}
+
+/* 读屏器专用语义隐藏类 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 减少动态偏好降级 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

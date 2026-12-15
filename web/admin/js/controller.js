@@ -25,6 +25,7 @@ import {
   showLoadError,
   showRebuildProgressPanel,
   showRemotePreview as renderRemotePreview,
+  showToast,
   renderGallerySource,
   syncPhotoCards,
   updateBatchButtons,
@@ -43,6 +44,7 @@ const WARMED_IMAGE_TTL_MS = 5 * 60 * 1000;
 const queryPageCache = new Map();
 const warmedImageCache = new Map();
 let filterDebounceTimer = null;
+let lastSelectedFilename = null;
 let listRequestToken = 0;
 let pendingReset = false;
 
@@ -146,7 +148,34 @@ function showRemotePreview(filename, type = "thumbnail", provider = "active") {
   renderRemotePreview(filename, type, provider);
 }
 
-function toggleSelection(filename, selected) {
+function toggleSelection(filename, selected, options = {}) {
+  const shiftKey = Boolean(options && options.shiftKey);
+  if (shiftKey && lastSelectedFilename && lastSelectedFilename !== filename) {
+    const list = state.filteredPhotos || [];
+    const startIdx = list.findIndex((p) => p.filename === lastSelectedFilename);
+    const endIdx = list.findIndex((p) => p.filename === filename);
+    if (startIdx >= 0 && endIdx >= 0) {
+      const from = Math.min(startIdx, endIdx);
+      const to = Math.max(startIdx, endIdx);
+      const changed = [];
+      for (let i = from; i <= to; i++) {
+        const fname = list[i].filename;
+        if (selected) {
+          state.selectedPhotos.add(fname);
+        } else {
+          state.selectedPhotos.delete(fname);
+        }
+        changed.push(fname);
+      }
+      lastSelectedFilename = filename;
+      updateStats();
+      updateBatchButtons();
+      syncPhotoCards(changed);
+      return;
+    }
+  }
+
+  lastSelectedFilename = filename;
   const isSelected = state.selectedPhotos.has(filename);
   if (isSelected === selected) {
     return;
@@ -161,6 +190,32 @@ function toggleSelection(filename, selected) {
   updateStats();
   updateBatchButtons();
   syncPhotoCards(filename);
+}
+
+function selectAllLoadedPhotos() {
+  const list = state.filteredPhotos || [];
+  if (list.length === 0) return;
+  const changed = [];
+  list.forEach((photo) => {
+    if (!state.selectedPhotos.has(photo.filename)) {
+      state.selectedPhotos.add(photo.filename);
+      changed.push(photo.filename);
+    }
+  });
+  updateStats();
+  updateBatchButtons();
+  if (changed.length > 0) syncPhotoCards(changed);
+  showToast(`已选中当前已加载的 ${list.length} 张照片`, "info");
+}
+
+function clearAllSelections() {
+  if (state.selectedPhotos.size === 0) return;
+  const changed = Array.from(state.selectedPhotos);
+  state.selectedPhotos.clear();
+  lastSelectedFilename = null;
+  updateStats();
+  updateBatchButtons();
+  syncPhotoCards(changed);
 }
 
 async function saveDetail() {
@@ -200,9 +255,10 @@ async function saveDetail() {
     }
 
     hideDetail();
+    showToast("照片信息已保存", "success");
   } catch (error) {
     console.error("Error saving photo:", error);
-    alert("保存失败，请重试");
+    showToast("保存失败，请重试", "error");
   } finally {
     setButtonLoading(btnId, false);
   }
@@ -247,10 +303,10 @@ async function deleteCurrentPhoto() {
       maybeLoadNextPage();
     }
 
-    alert("照片已删除");
+    showToast(`已删除 ${state.currentPhoto?.filename || "照片"}`, "success");
   } catch (error) {
     console.error("Error deleting photo:", error);
-    alert("删除失败，请重试");
+    showToast("删除失败，请重试", "error");
   } finally {
     setButtonLoading(btnId, false);
   }
@@ -302,10 +358,10 @@ async function batchUpdate(isHidden) {
       updateBatchButtons();
     }
 
-    alert(isHidden ? "所需照片已隐藏" : "所需照片已显示");
+    showToast(isHidden ? "所选照片已隐藏" : "所选照片已设为可见", "success");
   } catch (error) {
     console.error("Error batch updating:", error);
-    alert(error?.message || "批量操作失败，请重试");
+    showToast(error?.message || "批量操作失败，请重试", "error");
   } finally {
     setButtonLoading(btnId, false);
     updateBatchButtons();
@@ -328,7 +384,7 @@ async function executeRebuild(force) {
     pollRebuildStatus();
   } catch (error) {
     console.error("Error starting rebuild:", error);
-    alert("启动重建失败，请重试");
+    showToast("启动重建失败，请重试", "error");
     elements.rebuildModal.classList.remove("active");
   }
 }
@@ -344,6 +400,7 @@ async function pollRebuildStatus() {
     }
 
     if (status.status === "completed") {
+      showToast("同步与重建已完成", "success");
       setTimeout(() => {
         elements.rebuildModal.classList.remove("active");
         clearPhotoPageCache();
@@ -354,7 +411,7 @@ async function pollRebuildStatus() {
     }
 
     if (status.status === "failed") {
-      alert("重建失败，请查看日志");
+      showToast("重建失败，请查看日志", "error");
     }
   } catch (error) {
     console.error("Error polling rebuild status:", error);
@@ -419,9 +476,10 @@ async function switchGallerySource(activeSource) {
     renderGallerySource(response);
     clearPhotoPageCache();
     await loadPhotos({ reset: true });
+    showToast(`已切换数据源至 ${activeSource.toUpperCase()}`, "success");
   } catch (error) {
     console.error("Error switching gallery source:", error);
-    alert(`切换数据源失败: ${error.message}`);
+    showToast(`切换数据源失败: ${error.message}`, "error");
   } finally {
     setButtonLoading(btnId, false);
   }
@@ -457,6 +515,9 @@ function setupEventListeners() {
     executeRebuild(false);
   });
   document.getElementById("rebuildForceBtn").addEventListener("click", () => {
+    if (!confirm("确认执行「强制全量重建」？\n将会重新覆盖上传本地全部照片与索引至 R2 + TOS，耗时较长。")) {
+      return;
+    }
     executeRebuild(true);
   });
   document.getElementById("closeRebuildBtn").addEventListener("click", () => {
@@ -478,6 +539,14 @@ function setupEventListeners() {
     .getElementById("photoUpload")
     .addEventListener("change", handlePhotoUpload);
 
+  const selectAllPageBtn = document.getElementById("selectAllPageBtn");
+  if (selectAllPageBtn) {
+    selectAllPageBtn.addEventListener("click", selectAllLoadedPhotos);
+  }
+  const clearSelectionBtn = document.getElementById("clearSelectionBtn");
+  if (clearSelectionBtn) {
+    clearSelectionBtn.addEventListener("click", clearAllSelections);
+  }
   document
     .getElementById("batchHideBtn")
     .addEventListener("click", () => batchUpdate(true));
@@ -502,6 +571,60 @@ function setupEventListeners() {
       });
     }
   );
+
+  // 工作台键盘效率流：/ 搜图，Esc 关抽屉/弹窗，Cmd/Ctrl+S 保存，←/→ 详情切图
+  document.addEventListener("keydown", (event) => {
+    const tag = document.activeElement ? document.activeElement.tagName : "";
+    const isInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {
+      if (elements.detailPanel && elements.detailPanel.classList.contains("active")) {
+        event.preventDefault();
+        saveDetail();
+      }
+      return;
+    }
+
+    if (event.key === "Escape") {
+      const openModal = [elements.r2Modal, elements.rebuildModal, elements.uploadModal].find(
+        (m) => m && m.classList.contains("active")
+      );
+      if (openModal) {
+        openModal.classList.remove("active");
+        return;
+      }
+      if (elements.detailPanel && elements.detailPanel.classList.contains("active")) {
+        hideDetail();
+      }
+      return;
+    }
+
+    if (isInput) return;
+
+    if (event.key === "/") {
+      event.preventDefault();
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) searchInput.focus();
+      return;
+    }
+
+    if (
+      (event.key === "ArrowLeft" || event.key === "ArrowRight") &&
+      elements.detailPanel &&
+      elements.detailPanel.classList.contains("active") &&
+      state.currentPhoto
+    ) {
+      const list = state.filteredPhotos || [];
+      const curIdx = list.findIndex((p) => p.filename === state.currentPhoto.filename);
+      if (curIdx >= 0) {
+        const nextIdx = event.key === "ArrowRight" ? curIdx + 1 : curIdx - 1;
+        if (nextIdx >= 0 && nextIdx < list.length) {
+          event.preventDefault();
+          showDetail(list[nextIdx].filename);
+        }
+      }
+    }
+  });
 }
 
 function setupInfiniteScroll() {

@@ -1,5 +1,38 @@
 # Changelog
 
+## 2026-12-15
+
+### 全站 UI 2.0 完整升级（P0 止血 + P1 底座与导航壳 + P2 核心沉浸体验 + P3 刊物与工作台）
+
+- **P3 · 刊物与效率工作台精修 (`web/media/`, `web/sonic-lens/`, `web/tools/`, `web/admin/`)**：
+  - **影音手账 (`web/media/`)**：废除桌面端固定底栏与动态算行重排，统一为固定条数自然滚动分页；新增「全部 / 有短评」分段筛选器与原生 `<dialog>` 笔记抽屉展示完整短评与评分；红点微标升级为光学琥珀金，并修复回退封面暗色比例与配色。
+  - **声景志 (`web/sonic-lens/`)**：90/365 天脉冲柱状图改用 3 日/周自适应聚合彻底消除横向溢出，引入 Roving Tabindex 方向键导航；第一画布明确标注「全站累计」口径标签并修正 90 天热门曲目月度口径提示；24 小时生物钟升级为可点击/聚焦交互柱状图。
+  - **开发者工具 (`web/tools/index.html`)**：全面迁移至 `tokens.css` 暗房/宣纸工作台配色并压缩页眉高度；补全 `tablist`/`tab`/`aria-selected`，消除 `event.target` 隐式依赖，支持 URL Hash 路由与 `Cmd/Ctrl + K` 快捷聚焦。
+  - **照片管理后台 (`web/admin/`)**：修复主按钮对比度至 5.05:1 及暗色加载环轨道；Toolbar 吸顶并压缩顶栏空间；隐藏卡片仅弱化缩略图保留文字清晰；实现分页追加增量 DOM 渲染与 HTML 转义；将 8 处 `alert()` 替换为右下角非阻塞 Toast，补齐「全选当前 / 取消选择 / `Shift+Click` 区间多选」、`Esc`/`/`/`Cmd+S`/`←/→` 键盘流与强制重建二次确认。
+
+- **P2 · 摄影画廊暗房重构与 EXIF 肩屏体验 (`web/photography/`)**：
+  - **统一接入 `PhotoSource` 与双源容灾**：`gallery.data.js` 与 `gallery.thumbnail.js` 委派 `window.PhotoSource` 解析 WebP 缩略图与原图并支持主备源自动降级；移除 `index.html` 硬编码 CDN 源、未使用的 Alpine.js、冗余骨架轮询与 `menuToggle` 死代码。
+  - **暗房中性画布与 4 列装裱质感**：采用 `tokens.css` 暗房中性底色与暗色骨架梯度，桌面端瀑布流收束为 4 列（`2px` 微圆角 + 克制 `1.015` 悬停微缩放与底部极简焦段/光圈微标）。
+  - **尼康 Z 系列肩屏 EXIF 仪表面板**：`gallery.metadata.js` 与 `metadata-panel.css` 重构为 4 列等宽 `tabular-nums` 曝光三角仪表条 + 机身镜头铭牌，全量字段 HTML 转义；`gallery.lightbox.js` 实现 DOM 复用防切图闪烁、支持 `I` 键快捷开关与移动端 Bottom Sheet 下滑关闭手势。
+  - **移动端跨年跳转**：`index.html` 与 `gallery.timeline.js` 新增 `≤1180px` 吸顶横向年份胶囊栏，滚动高亮并可一键按需拉取目标年份分片。
+  - 已通过 `go run ./cmd/build-photography-assets` 重建压缩产物 `web/photography/dist/gallery.bundle.min.js`。
+- **P2 · 山河足迹航极性、双轨遥测 HUD 与时空摄影联动 (`web/tracks/`)**：
+  - **航电极性权威源与 Liquid Glass 2.0**：`syncWorkspaceCockpitTheme` 同步写入 `data-hud-theme`；收敛毛玻璃至顶级浮动层，轨迹卡片改用实底分层避免玻璃叠玻璃；统一工具栏规格，移动端 FAB 扩至 `44×44px`、HUD 操作按钮扩至 `≥32px` 并补全 `aria-label`；用 `[data-detail-open="true"]` 修复失效的防遮挡选择器。
+  - **高程/心率双轨遥测与真手势抽屉**：高程 Canvas 新增水平辅助网格、右对齐等宽海拔刻度与心率平滑第二轨折线，支持移动端点击锁定光标；为移动端侧边栏绑定真实触摸下滑收起手势。
+  - **时空摄影 Lightbox 增强与栈式按键**：新增 `role="dialog"`、左右切换按钮（`←/→`）、帧序计数及拍摄点位里程/海拔铭牌；合并分散的 `Escape` 监听为单栈优先级退出。
+
+- **全站统一设计系统底座与导航壳 2.0 (`web/shared/styles/tokens.css`, `web/shared/styles/site-shell.css`, `web/shared/scripts/site-shell.js`)**：
+  - 建立「Optical Chamber · 光学暗房与编辑部」语义色彩 Token（宣纸亮色 / 尼康镁合金暗房暗色 / 光学琥珀金 / Go 工程青蓝），全量校验 WCAG AA 对比度并内置全局 `:focus-visible`、`prefers-reduced-motion` 与 `prefers-reduced-transparency` 降级保护。
+  - 重构 `site-shell` 顶栏：移除名实不符的 `SiteSignika` 字体声明，导航项瘦身为单行 15px Sentence Case（`Portfolio`、`Footprint`、`Sonic Lens`、`Media`、`Tools`、`About`）；统一 CSS 与 JS 响应式断点为 `768px` 并扩大移动端汉堡热区至 `44×44px`；彻底废除 `?site-page-anchor=1` 跨页强制滚屏劫持（保留兼容空签名）。
+- **主页 Live Viewfinder Hero 升级 (`index.html`, `web/home/styles/home.css`, `web/home/scripts/hero-viewfinder.js`)**：
+  - 移除 Bideo.js 办公室占位视频、失效 Typekit 脚本与旧式 emoji 列表，修复 `<html lang="zh-CN">`、缩放限制与桌面端滚屏锁死。
+  - 以 `window.PhotoSource` 动态加载精选 `NIKON Z6_3` 实拍作品为取景器背景，新增四角光学取景框、高对比双向暗角遮罩、全站频道直达索引、中英双语切换以及支持 `←/→` 切帧的底部实时 EXIF & 运行时长遥测栏。
+- **全站各子站 P0 无障碍与可用性止血修复**：
+  - **开发者工具 (`web/tools/index.html`)**：删除提前闭合 `.tools-app` 的多余 `</div></div>`，恢复 JSON/YAML 面板布局与按钮样式；修复系统暗黑模式下白底覆盖导致顶栏隐身与低对比渐变问题；清零 12 处原生 `alert()` 改为无障碍 `showToast`。
+  - **山河足迹 (`web/tracks/tracks.js`, `web/tracks/tracks.css`)**：修复暗黑 HUD 下高程 Canvas Tooltip 随系统浅色绘制导致的极性错位（严格保留三路异步竞态与三层轨迹渲染）；修复设置弹窗安全提示白字白底不可读问题；补齐焦点环、减动效/减透明降级及移动端 `11px` 字号下限。
+  - **摄影画廊 (`web/photography/index.html`, `web/photography/js/gallery.lightbox.js`)**：修复时间轴激活态未引用激活变量的问题并提升对比度；恢复灯箱 `autoFocus`/`trapFocus`/`placeFocusBack` 键盘焦点管理，补齐按钮 `aria-label` 与高对比分享 Toast。
+  - **影音手账 (`web/media/index.html`, `web/media/media.css`)**：修正 `<html lang="zh-CN">`、元数据与评分色值对比度，恢复 Tab 与交互控件 `:focus-visible` 焦点环。
+
 ## 2026-10-12
 
 ### 山河足迹世界版图与探索迷雾模式 (`web/tracks/`)

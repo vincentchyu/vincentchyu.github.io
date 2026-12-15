@@ -1,10 +1,11 @@
 window.GalleryLightbox = (() => {
     const FANCYBOX_SCRIPT_URL = "/web/photography/dist/fancybox.umd.js";
     const FANCYBOX_STYLE_URL = "/web/photography/dist/fancybox.css";
-    const METADATA_PANEL_STYLE_URL = "/web/photography/css/metadata-panel.css?v=3";
+    const METADATA_PANEL_STYLE_URL = "/web/photography/css/metadata-panel.css?v=2026121502";
 
     let fancyboxAssetsPromise = null;
     let fancyboxWarmupScheduled = false;
+    let shortcutListenerBound = false;
     let dependencies = {
         getState: () => ({
             isInitializingFromUrl: false,
@@ -15,6 +16,8 @@ window.GalleryLightbox = (() => {
         scheduleYearLoad: () => Promise.resolve(),
         createMetadataPanel: (...args) =>
             window.GalleryMetadata.createMetadataPanel(...args),
+        updateMetadataPanel: (...args) =>
+            window.GalleryMetadata.updateMetadataPanel(...args),
     };
 
     (function normalizeUrlOnLoad() {
@@ -271,13 +274,15 @@ window.GalleryLightbox = (() => {
 
         const notification = document.createElement("div");
         notification.id = "share-notification";
+        notification.setAttribute("role", "status");
+        notification.setAttribute("aria-live", "polite");
         notification.textContent = message;
         notification.style.cssText = `
     position: fixed;
     top: 20px;
     right: 20px;
-    background: ${isError ? "#ef4444" : "#10b981"};
-    color: white;
+    background: ${isError ? "#B91C1C" : "#15803D"};
+    color: #FFFFFF;
     padding: 12px 20px;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -339,6 +344,75 @@ window.GalleryLightbox = (() => {
         }
     }
 
+    function bindMetadataSwipeClose(panel, container) {
+        if (!panel || panel.dataset.swipeBound === "true") return;
+        panel.dataset.swipeBound = "true";
+        let startY = 0;
+        let tracking = false;
+
+        panel.addEventListener(
+            "touchstart",
+            (event) => {
+                if (window.innerWidth > 768 || panel.scrollTop > 0) {
+                    tracking = false;
+                    return;
+                }
+                startY = event.touches[0].clientY;
+                tracking = true;
+            },
+            {passive: true}
+        );
+
+        panel.addEventListener(
+            "touchend",
+            (event) => {
+                if (!tracking) return;
+                tracking = false;
+                const endY = event.changedTouches[0]?.clientY || startY;
+                if (endY - startY > 64 && container) {
+                    container.classList.remove("has-metadata-panel");
+                    const infoBtn = container.querySelector("[data-fancybox-info]");
+                    if (infoBtn) infoBtn.setAttribute("aria-expanded", "false");
+                }
+            },
+            {passive: true}
+        );
+    }
+
+    function syncMetadataPanel(container, exif, filename, subject, caption) {
+        if (!container) return;
+        const existingPanel = container.querySelector(".fancybox__metadata");
+        if (!exif) {
+            if (existingPanel) existingPanel.remove();
+            return;
+        }
+        if (existingPanel && typeof dependencies.updateMetadataPanel === "function") {
+            dependencies.updateMetadataPanel(existingPanel, exif, filename, subject, caption);
+            bindMetadataSwipeClose(existingPanel, container);
+            return;
+        }
+        if (existingPanel) existingPanel.remove();
+        const metadataPanel = dependencies.createMetadataPanel(exif, filename, subject, caption);
+        bindMetadataSwipeClose(metadataPanel, container);
+        container.appendChild(metadataPanel);
+    }
+
+    function bindLightboxInfoShortcut() {
+        if (shortcutListenerBound) return;
+        shortcutListenerBound = true;
+        document.addEventListener("keydown", (event) => {
+            if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+            if (event.key !== "i" && event.key !== "I") return;
+            const tag = document.activeElement ? document.activeElement.tagName : "";
+            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+            const instance = typeof Fancybox !== "undefined" ? Fancybox.getInstance() : null;
+            if (!instance || !instance.container) return;
+            const isOpen = instance.container.classList.toggle("has-metadata-panel");
+            const infoBtn = instance.container.querySelector("[data-fancybox-info]");
+            if (infoBtn) infoBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+    }
+
     async function openFancyboxDirectly(photoIndex, galleryItems) {
         if (galleryItems.length === 0) {
             return;
@@ -359,12 +433,13 @@ window.GalleryLightbox = (() => {
         }
 
         try {
+            bindLightboxInfoShortcut();
             FancyboxApi.show(galleryItems, {
                 startIndex: photoIndex,
                 groupAll: true,
-                autoFocus: false,
-                trapFocus: false,
-                placeFocusBack: false,
+                autoFocus: true,
+                trapFocus: true,
+                placeFocusBack: true,
                 Hash: false,
                 Image: {
                     crossOrigin: "anonymous",
@@ -385,7 +460,7 @@ window.GalleryLightbox = (() => {
                     },
                     items: {
                         info: {
-                            tpl: `<button class="f-button" type="button" title="显示/隐藏照片信息" data-fancybox-info>
+                            tpl: `<button class="f-button" type="button" title="显示/隐藏照片信息 (I)" aria-label="显示或隐藏照片 EXIF 信息" aria-expanded="false" data-fancybox-info>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <circle cx="12" cy="12" r="10"></circle>
                       <line x1="12" y1="16" x2="12" y2="12"></line>
@@ -395,13 +470,15 @@ window.GalleryLightbox = (() => {
                             click: (event) => {
                                 const instance = Fancybox.getInstance();
                                 if (instance && instance.container) {
-                                    instance.container.classList.toggle("has-metadata-panel");
+                                    const isOpen = instance.container.classList.toggle("has-metadata-panel");
+                                    const infoBtn = instance.container.querySelector("[data-fancybox-info]");
+                                    if (infoBtn) infoBtn.setAttribute("aria-expanded", String(isOpen));
                                 }
                                 if (event && event.stopPropagation) event.stopPropagation();
                             },
                         },
                         share: {
-                            tpl: `<button class="f-button" type="button" title="分享" data-fancybox-share>
+                            tpl: `<button class="f-button" type="button" title="分享" aria-label="复制当前照片分享链接" data-fancybox-share>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <circle cx="18" cy="5" r="3"></circle>
                       <circle cx="6" cy="12" r="3"></circle>
@@ -437,20 +514,7 @@ window.GalleryLightbox = (() => {
                         if (!container) return;
 
                         try {
-                            const existingPanel = container.querySelector(
-                                ".fancybox__metadata"
-                            );
-                            if (existingPanel) existingPanel.remove();
-
-                            if (exif) {
-                                const metadataPanel = dependencies.createMetadataPanel(
-                                    exif,
-                                    filename,
-                                    item.Subject,
-                                    item.caption
-                                );
-                                container.appendChild(metadataPanel);
-                            }
+                            syncMetadataPanel(container, exif, filename, item.Subject, item.caption);
                         } catch (e) {
                             console.error("Failed to update metadata panel:", e);
                         }
@@ -472,20 +536,13 @@ window.GalleryLightbox = (() => {
                         if (!exif) return;
 
                         try {
-                            const existingPanel = fancybox.container.querySelector(
-                                ".fancybox__metadata"
-                            );
-                            if (existingPanel) {
-                                existingPanel.remove();
-                            }
-
-                            const metadataPanel = dependencies.createMetadataPanel(
+                            syncMetadataPanel(
+                                fancybox.container,
                                 exif,
                                 filename,
                                 slide.Subject,
                                 slide.caption
                             );
-                            fancybox.container.appendChild(metadataPanel);
                         } catch (e) {
                             console.error("Failed to update metadata panel:", e);
                         }

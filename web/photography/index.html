@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="zh-CN" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -79,7 +79,7 @@
       href="/web/photography/dist/output.css"
       as="style"
     />
-    <link rel="stylesheet" href="/web/shared/styles/site-shell.css?v=2026071801" />
+    <link rel="stylesheet" href="/web/shared/styles/site-shell.css?v=2026121504" />
     <link
       rel="stylesheet"
       href="/web/photography/dist/output.css"
@@ -88,22 +88,20 @@
     />
     <link
       rel="preload"
-      href="/web/photography/css/waterfall.css?v=2026041904"
+      href="/web/photography/css/waterfall.css?v=2026121502"
       as="style"
     />
     <link
       rel="stylesheet"
-      href="/web/photography/css/waterfall.css?v=2026041904"
+      href="/web/photography/css/waterfall.css?v=2026121502"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link rel="stylesheet" href="/web/photography/dist/output.css" />
-      <link rel="stylesheet" href="/web/photography/css/waterfall.css?v=2026041904" />
+      <link rel="stylesheet" href="/web/photography/css/waterfall.css?v=2026121502" />
     </noscript>
-    <!-- Alpine.js -->
-    <script defer src="/web/photography/dist/cdn.min.js"></script>
-    <script defer src="/web/shared/scripts/site-shell.js?v=2026071750"></script>
+    <script defer src="/web/shared/scripts/site-shell.js?v=2026121504"></script>
     <!-- Start - Fonts -->
     <link rel="preconnect" href="https://gstatic.loli.net" crossorigin />
     <link
@@ -596,24 +594,28 @@
         }
       }
       .img-loading {
-        background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+        background: linear-gradient(90deg, #ECEAE4 25%, #F7F6F2 50%, #ECEAE4 75%);
         background-size: 200% 100%;
         animation: imgShimmer 1.2s infinite linear;
-        opacity: 0.3 !important;
+        opacity: 0.45 !important;
       }
       .img-skeleton-bg {
-        background: #f5f5f5;
+        background: var(--oc-surface-elevated, #FFFFFF);
       }
       @media (prefers-color-scheme: dark) {
+        .img-loading {
+          background: linear-gradient(90deg, #15181E 25%, #1E232B 50%, #15181E 75%);
+          background-size: 200% 100%;
+        }
         .img-skeleton-bg {
-          background: black;
+          background: var(--oc-surface-elevated, #15181E);
         }
       }
       .img-skeleton {
-        background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+        background: linear-gradient(90deg, #ECEAE4 25%, #F7F6F2 50%, #ECEAE4 75%);
         background-size: 200% 100%;
         animation: imgShimmer 1.2s infinite linear;
-        border-radius: 0.5rem;
+        border-radius: 2px;
         width: 100%;
         height: 100%;
         z-index: 10;
@@ -625,7 +627,7 @@
       }
       @media (prefers-color-scheme: dark) {
         .img-skeleton {
-          background: linear-gradient(90deg, #222 25%, #333 50%, #222 75%);
+          background: linear-gradient(90deg, #15181E 25%, #1E232B 50%, #15181E 75%);
         }
       }
       .img-skeleton .dot {
@@ -733,8 +735,13 @@
         pointer-events: auto !important;
         position: relative;
         display: block;
-        outline: none;
         -webkit-tap-highlight-color: transparent;
+      }
+
+      .timeline-hover-container a:focus-visible {
+        outline: 2px solid var(--oc-focus-ring, #9A6B00);
+        outline-offset: 3px;
+        border-radius: 3px;
       }
 
       /* Remove tap highlight from timeline container */
@@ -782,15 +789,15 @@
 
       #timeline-sidebar {
         --timeline-line: rgba(17, 24, 39, 0.16);
-        --timeline-year-dot: rgba(17, 24, 39, 0.3);
-        --timeline-month-dot: rgba(17, 24, 39, 0.2);
-        --timeline-year-active: rgba(17, 24, 39, 0.96);
-        --timeline-month-active: rgba(31, 41, 55, 0.82);
-        --timeline-link: rgba(17, 24, 39, 0.56);
-        --timeline-link-subtle: rgba(55, 65, 81, 0.44);
+        --timeline-year-dot: rgba(17, 24, 39, 0.36);
+        --timeline-month-dot: rgba(17, 24, 39, 0.24);
+        --timeline-year-active: #14171A;
+        --timeline-month-active: #14171A;
+        --timeline-link: rgba(20, 23, 26, 0.72);
+        --timeline-link-subtle: rgba(20, 23, 26, 0.62);
         position: relative;
         padding: 0.25rem 0 0.25rem 0;
-        font-family: "Signika", ui-sans-serif, system-ui, sans-serif;
+        font-family: var(--oc-font-sans, "Signika", ui-sans-serif, system-ui, sans-serif);
       }
 
       #timeline-sidebar::before {
@@ -839,7 +846,6 @@
         color: var(--timeline-link);
         text-decoration: none;
         transition: color 0.2s ease, opacity 0.2s ease;
-        outline: none;
         opacity: 1;
       }
 
@@ -897,31 +903,31 @@
       }
 
       #timeline-sidebar .toc-list-item.is-active-li > .node-name--H2 {
-        color: var(--timeline-link);
+        color: var(--timeline-year-active);
       }
 
       #timeline-sidebar .toc-link.is-active-link,
       #timeline-sidebar .toc-link[aria-current="location"] {
-        color: var(--timeline-link);
+        color: var(--timeline-year-active);
         opacity: 1;
       }
 
       #timeline-sidebar .node-name--H2.is-active-link::before,
       #timeline-sidebar .node-name--H2[aria-current="location"]::before {
-        background: var(--timeline-year-dot);
+        background: var(--oc-accent-brand, #9A6B00);
         transform: none;
       }
 
       #timeline-sidebar .node-name--H3.is-active-link,
       #timeline-sidebar .node-name--H3[aria-current="location"] {
-        color: var(--timeline-link-subtle);
-        font-weight: 400;
+        color: var(--timeline-month-active);
+        font-weight: 500;
         opacity: 1;
       }
 
       #timeline-sidebar .node-name--H3.is-active-link::before,
       #timeline-sidebar .node-name--H3[aria-current="location"]::before {
-        background: var(--timeline-month-dot);
+        background: var(--oc-accent-brand, #9A6B00);
         transform: none;
       }
 
@@ -1010,46 +1016,107 @@
       @media (prefers-color-scheme: dark) {
         #timeline-sidebar {
           --timeline-line: rgba(255, 255, 255, 0.14);
-          --timeline-year-dot: rgba(255, 255, 255, 0.26);
-          --timeline-month-dot: rgba(255, 255, 255, 0.16);
-          --timeline-year-active: rgba(255, 255, 255, 0.96);
-          --timeline-month-active: rgba(255, 255, 255, 0.84);
-          --timeline-link: rgba(255, 255, 255, 0.48);
-          --timeline-link-subtle: rgba(255, 255, 255, 0.34);
+          --timeline-year-dot: rgba(255, 255, 255, 0.28);
+          --timeline-month-dot: rgba(255, 255, 255, 0.18);
+          --timeline-year-active: #F2F4F7;
+          --timeline-month-active: #F2F4F7;
+          --timeline-link: rgba(242, 244, 247, 0.72);
+          --timeline-link-subtle: rgba(242, 244, 247, 0.68);
         }
 
         #timeline-sidebar .node-name--H3::after {
           background: rgba(255, 255, 255, 0.11);
         }
       }
-      /* Global overflow fix */
+
+      @media (prefers-reduced-motion: reduce) {
+        html, body, #timeline-sidebar .toc-link, #timeline-sidebar .toc-link::before, #timeline-sidebar .toc-link::after {
+          scroll-behavior: auto !important;
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      /* Global overflow fix & Optical Chamber canvas */
       html, body {
         overflow-x: hidden;
+      }
+      body.gallery-chamber-body {
+        background-color: var(--oc-surface-canvas, #F7F6F2) !important;
+        color: var(--oc-ink-primary, #14171A) !important;
+        font-family: var(--oc-font-sans, ui-sans-serif, system-ui, sans-serif);
+      }
+
+      /* Mobile Sticky Year Jump Bar */
+      .mobile-year-bar {
+        display: none;
+      }
+
+      @media (max-width: 1180px) {
+        .mobile-year-bar {
+          position: sticky;
+          top: 0;
+          z-index: 40;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          overflow-x: auto;
+          scrollbar-width: none;
+          padding: 0.6rem 0;
+          margin-bottom: 1rem;
+          background: var(--oc-surface-glass, rgba(247, 246, 242, 0.85));
+          backdrop-filter: blur(18px) saturate(1.4);
+          -webkit-backdrop-filter: blur(18px) saturate(1.4);
+          border-bottom: 1px solid var(--oc-hairline, rgba(20, 23, 26, 0.1));
+        }
+        .mobile-year-bar::-webkit-scrollbar {
+          display: none;
+        }
+        .mobile-year-bar:empty {
+          display: none;
+        }
+        .mobile-year-pill {
+          appearance: none;
+          flex: 0 0 auto;
+          min-height: 36px;
+          padding: 0 0.9rem;
+          border-radius: 999px;
+          border: 1px solid var(--oc-hairline, rgba(20, 23, 26, 0.14));
+          background: var(--oc-surface-elevated, #FFFFFF);
+          color: var(--oc-ink-secondary, #525B66);
+          font-family: var(--oc-font-mono, ui-monospace, monospace);
+          font-variant-numeric: tabular-nums;
+          font-size: 0.8125rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+        }
+        .mobile-year-pill.is-active {
+          border-color: var(--oc-accent-brand, #9A6B00);
+          color: var(--oc-ink-primary, #14171A);
+          background: color-mix(in srgb, var(--oc-accent-brand, #9A6B00) 14%, var(--oc-surface-elevated, #FFFFFF));
+        }
+      }
+
+      @media (prefers-reduced-transparency: reduce) {
+        .mobile-year-bar {
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+          background: var(--oc-surface-elevated, #FFFFFF);
+        }
       }
     </style>
   </head>
 
   <body
-    class="dark:bg-black bg-white min-h-screen text-black dark:text-white px-5 md:px-20 opacity-0 animate-fade-in transition duration-500"
+    class="gallery-chamber-body min-h-screen px-5 md:px-20 opacity-0 animate-fade-in transition duration-500"
   >
     <header data-site-shell data-site-root="../../" data-site-active="portfolio"></header>
     <!-- Content -->
     <div class="container mx-auto">
-      <div class="portfolio-header-container pt-10 pb-8">
-        <h1 class="text-4xl font-bold inline-block">PORTFOLIO</h1>
-        <div class="music-player-tooltip">
-          <div id="audio-loading" class="audio-loading">
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="ml-2">音乐加载中...</span>
-          </div>
-          <div id="app2"></div>
-        </div>
-      </div>
+      <h1 class="sr-only">Portfolio 摄影作品集</h1>
       <!-- Sidebar -->
-      <h4 class="pt-2"></h4>
-      <section class="text-neutral-700 ">
+      <section class="text-neutral-700 pt-6">
+        <nav id="mobile-year-bar" class="mobile-year-bar" aria-label="按年份跳转"></nav>
         <div class="flex flex-col md:flex-row gap-8 items-start">
           <!-- Hover trigger zone on left edge -->
           <div
@@ -1170,10 +1237,10 @@
                   <span class="sr-only">last.fm</span>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    class="w-6 h-6"
+                    class="w-6 h-6 bi bi-music-note-list"
                     fill="currentColor"
-                    class="bi bi-music-note-list"
                     viewBox="0 0 16 16"
+                    aria-hidden="true"
                   >
                     <path
                       d="M12 13c0 1.105-1.12 2-2.5 2S7 14.105 7 13s1.12-2 2.5-2 2.5.895 2.5 2"
@@ -1201,135 +1268,19 @@
     <!-- Script for the LightBox -->
 
     <script>
-      function menuToggle() {
-        const menu = document.getElementById("menu");
-        if (!menu) {
-          return;
-        }
-        menu.classList.toggle("h-32");
-      }
-
-      function syncMenuLayout() {
-        const menu = document.getElementById("menu");
-        if (!menu) {
-          return;
-        }
-        const windowWidth = window.innerWidth || document.body.clientWidth;
-        if (windowWidth > 640) {
-          menu.classList.remove("h-32");
-        }
-      }
-
-      window.addEventListener("resize", syncMenuLayout, { passive: true });
-
       document.addEventListener("DOMContentLoaded", function () {
-        syncMenuLayout();
         requestAnimationFrame(function () {
           document.body.classList.remove("opacity-0");
           document.body.classList.add("opacity-100");
         });
       });
     </script>
-    <!-- 加载年份内容的脚本 -->
-    <!-- <script src="dist/loadYears.js"></script> -->
     <script>
       window.__PHOTO_GALLERY_DATA_MODE__ =
         window.__PHOTO_GALLERY_DATA_MODE__ || "remote";
-      window.__PHOTO_GALLERY_SOURCES__ = window.__PHOTO_GALLERY_SOURCES__ || {
-        tos: {
-          public_base: "https://photography.tos-cn-guangzhou.volces.com",
-        },
-        r2: {
-          public_base: "https://cdn-photography-img-vincent.chyu.org",
-        },
-      };
     </script>
+    <script src="/web/shared/scripts/photo-source.js?v=2026121502"></script>
     <script src="/web/photography/js/vendor/tocbot.min.js"></script>
-    <script src="/web/photography/dist/gallery.bundle.min.js?v=2026081203"></script>
-
-    <script>
-      // 自动处理所有图片骨架和显示问题（防止 null.style 报错）
-      document.addEventListener("DOMContentLoaded", function () {
-        document.querySelectorAll("a[href], img[src]").forEach(function (el) {
-          if (el.getAttribute("href"))
-            el.setAttribute("href", el.getAttribute("href").trim());
-          if (el.getAttribute("src"))
-            el.setAttribute("src", el.getAttribute("src").trim());
-        });
-        const checkAllImages = () => {
-          document.querySelectorAll("img.img-loading").forEach(function (img) {
-            if (img.src) img.src = img.src.trim();
-            if (img.dataset.loaded === "true") return;
-            if (img.dataset.loadBound === "true") return;
-            if (!img.currentSrc && !img.getAttribute("src")) return;
-            
-            let isLoaded = false;
-            
-            function hideSkeleton(evt) {
-              if (isLoaded) return;
-              isLoaded = true;
-              img.dataset.loaded = "true";
-              img.dataset.loadBound = "true";
-              
-              let parent = img.parentElement && img.parentElement.parentElement;
-              let skeleton = parent
-                ? parent.querySelector(".img-skeleton")
-                : null;
-              
-              void img.offsetWidth;
-              
-              requestAnimationFrame(() => {
-                img.classList.remove("img-loading");
-                img.classList.remove("opacity-0");
-                if (img) {
-                  img.style.opacity = '1';
-                  img.style.visibility = 'visible';
-                }
-                if (skeleton) {
-                  skeleton.remove();
-                }
-              });
-            }
-            
-            function checkImageLoaded() {
-              if (img.complete && img.naturalWidth > 0) {
-                hideSkeleton();
-                return true;
-              }
-              return false;
-            }
-            
-            if (checkImageLoaded()) return;
-            
-            img.dataset.loadBound = "true";
-            img.addEventListener("load", hideSkeleton, { once: true });
-            img.addEventListener("error", hideSkeleton, { once: true });
-          });
-        };
-        
-        checkAllImages();
-        
-        let checks = 0;
-        const interval = setInterval(() => {
-          checkAllImages();
-          checks++;
-          if (checks > 50) clearInterval(interval);
-        }, 100);
-        
-        document.addEventListener("visibilitychange", () => {
-          if (document.visibilityState === "visible") {
-            checkAllImages();
-          }
-        });
-        
-        window.addEventListener("pageshow", () => {
-          checkAllImages();
-        });
-        
-        window.addEventListener("load", () => {
-          setTimeout(checkAllImages, 500);
-        });
-      });
-    </script>
+    <script src="/web/photography/dist/gallery.bundle.min.js?v=2026121502"></script>
   </body>
 </html>

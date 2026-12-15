@@ -17,15 +17,15 @@
   <link rel="icon" href="https://photography.tos-cn-guangzhou.volces.com/info/favicon.png" />
 
   <!-- Shared Site Shell Styles -->
-  <link rel="stylesheet" href="../shared/styles/site-shell.css?v=2026071724" />
+  <link rel="stylesheet" href="../shared/styles/site-shell.css?v=2026121504" />
 
   <!-- MapLibre GL JS -->
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 
   <!-- Page Styles -->
-  <link rel="stylesheet" href="tracks.css?v=20261205_v19" />
-  <script defer src="../shared/scripts/site-shell.js?v=2026071750"></script>
+  <link rel="stylesheet" href="tracks.css?v=2026121504" />
+  <script defer src="../shared/scripts/site-shell.js?v=2026121504"></script>
 </head>
 <body class="footprint-page site-shell-page">
   <!-- Canonical Global Navigation Header -->
@@ -33,12 +33,7 @@
 
   <!-- Main Content Container with standard Site Shell Alignment -->
   <main class="site-shell-main footprint-main">
-    <!-- Page Hero / Anchor -->
-    <section class="footprint-hero">
-      <div class="site-header-music-container">
-        <h1 class="footprint-title" id="site-page-anchor" data-site-page-anchor>FOOTPRINT</h1>
-      </div>
-    </section>
+    <h1 class="sr-only" id="site-page-anchor">Footprint 山河足迹</h1>
 
     <!-- Activity Filter Tabs -->
     <nav class="footprint-tabs" id="filter_tabs" role="tablist" aria-label="足迹运动分类">
@@ -116,7 +111,7 @@
       <div class="map-toolbar">
         <!-- Base Map Dropdown Selector (Grouped by Provider) -->
         <div class="dropdown-wrapper">
-          <button id="btn_toggle_basemap" class="toolbar-btn active-basemap-btn" type="button" title="切换底图">
+          <button id="btn_toggle_basemap" class="toolbar-btn active-basemap-btn" type="button" title="切换底图" aria-label="切换地图底图">
             <span id="active_basemap_icon">🌌</span>
             <span id="active_basemap_name" class="btn-text">深空暗黑</span>
             <span class="dropdown-arrow">▾</span>
@@ -196,7 +191,7 @@
         <div class="toolbar-actions">
           <!-- Overlays Dropdown Control -->
           <div class="dropdown-wrapper">
-            <button id="btn_toggle_overlays" class="toolbar-btn" type="button" title="图层控制">
+            <button id="btn_toggle_overlays" class="toolbar-btn" type="button" title="图层控制" aria-label="控制地图图层显隐">
               <span>👁️</span>
               <span class="btn-text">图层</span>
               <span class="dropdown-arrow">▾</span>
@@ -228,25 +223,25 @@
           </div>
 
           <!-- Map Settings Modal Trigger -->
-          <button id="btn_open_map_settings" class="toolbar-btn" type="button" title="图源与 Token 配置">
+          <button id="btn_open_map_settings" class="toolbar-btn" type="button" title="图源与 Token 配置" aria-label="打开地图图源与凭据配置">
             <span>⚙️</span>
             <span class="btn-text">设置</span>
           </button>
 
           <!-- Fullscreen Trigger -->
-          <button id="btn_toggle_fullscreen" class="fullscreen-btn" type="button" title="全屏模式">
+          <button id="btn_toggle_fullscreen" class="fullscreen-btn" type="button" title="全屏模式" aria-label="切换地图全屏模式">
             <span id="fullscreen_icon">⛶</span>
             <span class="btn-text">全屏</span>
           </button>
 
           <!-- Reset to World View Trigger -->
-          <button id="btn_reset_world_view" class="toolbar-btn" type="button" title="复位到全球宏观探索版图">
+          <button id="btn_reset_world_view" class="toolbar-btn" type="button" title="复位到全球宏观探索版图" aria-label="复位到全球全景视角">
             <span>🌍</span>
             <span class="btn-text">世界全景</span>
           </button>
 
           <!-- Highlight Provinces / Fog of War Trigger -->
-          <button id="btn_toggle_provinces" class="toolbar-btn active" type="button" title="点击切换探索迷雾遮罩" aria-pressed="true">
+          <button id="btn_toggle_provinces" class="toolbar-btn active" type="button" title="点击切换探索迷雾遮罩" aria-label="切换探索迷雾遮罩" aria-pressed="true">
             <span>🗺️</span>
             <span class="btn-text">探索迷雾</span>
           </button>
@@ -304,15 +299,15 @@
             <span id="profile_track_title">--</span>
           </div>
           <div class="profile-hud-actions">
-            <button id="btn_toggle_photos" class="action-btn" type="button" style="display: none;">
+            <button id="btn_toggle_photos" class="action-btn" type="button" aria-label="展开或收起沿途摄影作品" style="display: none;">
               <span>📷</span>
               <span id="photo_count_btn_text">沿途作品 (0)</span>
             </button>
-            <button id="btn_toggle_3d" class="action-btn" type="button">
+            <button id="btn_toggle_3d" class="action-btn" type="button" aria-label="切换 3D 俯视视角">
               <span>⛰️</span>
               <span>3D 俯视</span>
             </button>
-            <button id="btn_play_track" class="action-btn" type="button">
+            <button id="btn_play_track" class="action-btn" type="button" aria-label="播放或暂停轨迹漫游动画">
               <span>▶️</span>
               <span>轨迹漫游</span>
             </button>
@@ -346,15 +341,21 @@
   </main>
 
   <!-- Photo Lightbox Modal -->
-  <div id="photo_lightbox" class="photo-lightbox" style="display: none;">
+  <div id="photo_lightbox" class="photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox_title" style="display: none;">
     <button id="lightbox_close" class="lightbox-close-btn" type="button" aria-label="关闭预览">✕</button>
+    <button id="lightbox_prev" class="lightbox-nav-btn lightbox-prev-btn" type="button" aria-label="上一张沿途照片">‹</button>
+    <button id="lightbox_next" class="lightbox-nav-btn lightbox-next-btn" type="button" aria-label="下一张沿途照片">›</button>
     <div class="lightbox-content">
       <img id="lightbox_img" class="lightbox-img" src="" alt="照片预览" />
       <div class="lightbox-meta">
-        <div id="lightbox_title" class="lightbox-title">--</div>
+        <div class="lightbox-meta-head">
+          <div id="lightbox_title" class="lightbox-title">--</div>
+          <span id="lightbox_counter" class="lightbox-counter"></span>
+        </div>
         <div id="lightbox_exif" class="lightbox-exif">--</div>
         <div id="lightbox_time" class="lightbox-time">--</div>
-        <a id="lightbox_gallery_link" href="/web/photography/" class="lightbox-link" target="_blank">📷 在摄影画廊中查看高清原图 →</a>
+        <div id="lightbox_altitude" class="lightbox-altitude" style="display: none;"></div>
+        <a id="lightbox_gallery_link" href="/web/photography/" class="lightbox-link" target="_blank" rel="noopener">📷 在摄影画廊中查看高清原图 →</a>
       </div>
     </div>
   </div>
@@ -449,6 +450,6 @@
   <script src="/web/shared/scripts/photo-source.js?v=20260901_v15"></script>
   <!-- Footprint Logic (Map Sources Abstraction & App Controller) -->
   <script src="map-sources.js?v=20261205_v19"></script>
-  <script src="tracks.js?v=20261205_v19"></script>
+  <script src="tracks.js?v=2026121504"></script>
 </body>
 </html>

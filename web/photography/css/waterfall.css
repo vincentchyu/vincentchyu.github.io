@@ -1,17 +1,17 @@
-/* Waterfall Layout Styles */
+/* Waterfall Layout Styles - Gallery Chamber 2.0 */
 .waterfall-container {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.75rem;
   width: 100%;
 }
 
 .waterfall-column {
-  flex: 1 1 0%; /* Explicitly set flex-basis to 0 for equal distribution */
+  flex: 1 1 0%;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  min-width: 0; /* Prevent flex overflow */
-  width: 100%; /* Ensure column has width */
+  gap: 0.75rem;
+  min-width: 0;
+  width: 100%;
 }
 
 .waterfall-column-spacer {
@@ -25,7 +25,6 @@
   width: 100%;
   break-inside: avoid;
   display: block;
-  /* Ensure aspect-ratio works correctly */
   position: relative;
   contain: layout;
 }
@@ -36,14 +35,68 @@
   display: block;
 }
 
-/* Keep existing hover and skeleton styles if they were inline or in other files, 
-   but ensure they work here. The plan mentions keeping them. */
+.gallery-item {
+  position: relative;
+  border-radius: 2px;
+}
+
+.gallery-item:focus-visible {
+  outline: 2px solid var(--oc-focus-ring, #9A6B00);
+  outline-offset: 2px;
+}
+
 .img-hover-zoom {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), filter 0.36s ease;
   will-change: transform;
 }
 
-.img-hover-zoom:hover {
-  transform: scale(1.03);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+.gallery-item:hover .img-hover-zoom,
+.gallery-item:focus-visible .img-hover-zoom {
+  transform: scale(1.015);
+  filter: brightness(1.03);
+}
+
+/* 极克制的底部参数微标（仅悬停浮现） */
+.photo-card-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 10px 8px;
+  background: linear-gradient(to top, rgba(13, 15, 18, 0.72), rgba(13, 15, 18, 0));
+  color: rgba(242, 244, 247, 0.92);
+  font-family: var(--oc-font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gallery-item:hover .photo-card-caption,
+.gallery-item:focus-visible .photo-card-caption {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .photo-card-caption {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img-hover-zoom,
+  .photo-card-caption {
+    transition: none;
+  }
+
+  .gallery-item:hover .img-hover-zoom,
+  .gallery-item:focus-visible .img-hover-zoom {
+    transform: none;
+    filter: none;
+  }
 }

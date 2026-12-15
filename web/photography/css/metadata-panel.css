@@ -1,67 +1,55 @@
 /**
  * Metadata Panel Styles for Fancybox Photo Preview
- * Displays EXIF information in a clean, organized panel
+ * Optical Chamber · 尼康肩屏 EXIF 仪表面板（中性暗房 + 光学琥珀金）
  */
 
-/* 
- * Panel Layout 
- * Desktop: Fixed to right side, shifts content
- * Mobile: Bottom sheet overlay
- */
 .fancybox__metadata {
   position: absolute;
   top: 0;
   right: 0;
-  width: 320px;
+  width: 336px;
   height: 100%;
-  background: #fff;
-  border-left: 1px solid #e5e7eb;
+  background: var(--oc-surface-elevated, #FFFFFF);
+  border-left: 1px solid var(--oc-hairline, rgba(20, 23, 26, 0.1));
   overflow-y: auto;
   padding: 20px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--oc-font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif);
   font-size: 14px;
-  color: #1f2937 !important;
+  color: var(--oc-ink-primary, #14171A) !important;
   z-index: 99999 !important;
-  transform: translateX(100%); /* Hidden by default */
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(100%);
+  transition: transform 0.28s var(--oc-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
   will-change: transform;
   display: block !important;
   text-align: left;
+  box-sizing: border-box;
 }
 
-/* Active state for panel */
 .fancybox__container.has-metadata-panel .fancybox__metadata {
   transform: translateX(0);
 }
 
-/* Shift Fancybox content when panel is open (Desktop only) */
 @media (min-width: 769px) {
   .fancybox__container.has-metadata-panel .fancybox__content,
   .fancybox__container.has-metadata-panel .fancybox__toolbar,
   .fancybox__container.has-metadata-panel .fancybox__nav {
-    margin-right: 320px;
-    transition: margin-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-right: 336px;
+    transition: margin-right 0.28s var(--oc-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
   }
-  
-  /* Ensure transition works both ways */
+
   .fancybox__content,
   .fancybox__toolbar,
   .fancybox__nav {
-    transition: margin-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: margin-right 0.28s var(--oc-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .fancybox__metadata {
-    background: #111827;
-    border-left-color: #374151;
-    color: #f3f4f6 !important;
-  }
+.metadata-sheet-grabber {
+  display: none;
 }
 
-/* Scrollbar styling */
 .fancybox__metadata::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 
 .fancybox__metadata::-webkit-scrollbar-track {
@@ -69,50 +57,88 @@
 }
 
 .fancybox__metadata::-webkit-scrollbar-thumb {
-  background-color: rgba(156, 163, 175, 0.5);
+  background-color: var(--oc-hairline, rgba(128, 128, 128, 0.35));
   border-radius: 3px;
-}
-
-.fancybox__metadata::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(156, 163, 175, 0.8);
-}
-
-@media (prefers-color-scheme: dark) {
-  .fancybox__metadata::-webkit-scrollbar-thumb {
-    background-color: rgba(75, 85, 99, 0.5);
-  }
-  
-  .fancybox__metadata::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(75, 85, 99, 0.8);
-  }
 }
 
 /* Header Section */
 .metadata-header {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-@media (prefers-color-scheme: dark) {
-  .metadata-header {
-    border-bottom-color: #374151;
-  }
+  border-bottom: 1px solid var(--oc-hairline, rgba(20, 23, 26, 0.1));
 }
 
 .metadata-filename {
-  font-size: 16px;
+  font-family: var(--oc-font-mono, ui-monospace, monospace);
+  font-size: 14px;
   font-weight: 600;
   margin-bottom: 12px;
-  color: #111827 !important;
+  color: var(--oc-ink-primary, #14171A) !important;
   word-break: break-word;
   line-height: 1.4;
 }
 
-@media (prefers-color-scheme: dark) {
-  .metadata-filename {
-    color: #f9fafb !important;
-  }
+/* 机身与镜头铭牌 */
+.metadata-gear-badge {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--oc-surface-canvas, #F7F6F2);
+  border: 1px solid var(--oc-hairline, rgba(20, 23, 26, 0.1));
+}
+
+.metadata-gear-camera {
+  font-family: var(--oc-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--oc-ink-primary, #14171A);
+}
+
+.metadata-gear-lens {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--oc-ink-secondary, #525B66);
+  line-height: 1.35;
+}
+
+/* 尼康 Z 系列肩屏 4 列仪表条 */
+.metadata-shoulder-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--oc-hairline, rgba(20, 23, 26, 0.1));
+  border: 1px solid var(--oc-hairline, rgba(20, 23, 26, 0.1));
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.metadata-shoulder-cell {
+  background: var(--oc-surface-canvas, #F7F6F2);
+  padding: 8px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.metadata-shoulder-label {
+  font-size: 11px;
+  color: var(--oc-ink-muted, #646E7A);
+  line-height: 1.2;
+}
+
+.metadata-shoulder-value {
+  font-family: var(--oc-font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--oc-ink-primary, #14171A);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Rating Stars */
@@ -124,16 +150,10 @@
 }
 
 .metadata-rating-label {
-  font-size: 13px;
-  color: #6b7280;
+  font-size: 12.5px;
+  color: var(--oc-ink-secondary, #525B66);
   display: inline-block;
   font-weight: 500;
-}
-
-@media (prefers-color-scheme: dark) {
-  .metadata-rating-label {
-    color: #9ca3af;
-  }
 }
 
 .metadata-stars {
@@ -142,18 +162,12 @@
 }
 
 .metadata-star {
-  font-size: 16px;
-  color: #fbbf24;
+  font-size: 15px;
+  color: var(--oc-accent-brand, #9A6B00);
 }
 
 .metadata-star.empty {
-  color: #d1d5db;
-}
-
-@media (prefers-color-scheme: dark) {
-  .metadata-star.empty {
-    color: #4b5563;
-  }
+  color: var(--oc-hairline, rgba(20, 23, 26, 0.18));
 }
 
 /* Tags */
@@ -165,18 +179,12 @@
 }
 
 .metadata-tags-label {
-  font-size: 13px;
-  color: #6b7280;
+  font-size: 12.5px;
+  color: var(--oc-ink-secondary, #525B66);
   display: inline-block;
   font-weight: 500;
   flex-shrink: 0;
   padding-top: 4px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .metadata-tags-label {
-    color: #9ca3af;
-  }
 }
 
 .metadata-tags-content {
@@ -187,94 +195,51 @@
 
 .metadata-tag {
   display: inline-block;
-  background: #f3f4f6;
-  color: #4b5563;
-  padding: 4px 8px;
-  border-radius: 6px;
+  background: var(--oc-surface-canvas, #F7F6F2);
+  color: var(--oc-ink-secondary, #525B66);
+  border: 1px solid var(--oc-hairline, rgba(20, 23, 26, 0.1));
+  padding: 3px 8px;
+  border-radius: 4px;
   font-size: 12px;
   font-weight: 500;
 }
 
-@media (prefers-color-scheme: dark) {
-  .metadata-tag {
-    background: #374151;
-    color: #d1d5db;
-  }
-}
-
 /* Author Note (Alt) */
 .metadata-alt {
-  margin-bottom: 16px;
+  margin-top: 4px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 12px;
-  background: #f9fafb;
-  border-radius: 8px;
-  border-left: 3px solid #6366f1; /* Add a subtle blue accent */
-}
-
-@media (prefers-color-scheme: dark) {
-  .metadata-alt {
-    background: #1f2937;
-    border-left-color: #818cf8;
-  }
+  gap: 5px;
+  padding: 10px 12px;
+  background: var(--oc-surface-canvas, #F7F6F2);
+  border-radius: 6px;
+  border-left: 2px solid var(--oc-accent-brand, #9A6B00);
 }
 
 .metadata-alt-label {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #6b7280;
-  font-weight: 700;
-}
-
-@media (prefers-color-scheme: dark) {
-  .metadata-alt-label {
-    color: #9ca3af;
-  }
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--oc-ink-muted, #646E7A);
+  font-weight: 600;
 }
 
 .metadata-alt-content {
-  font-size: 14px;
-  line-height: 1.6;
-  color: #374151;
-  font-style: italic;
-}
-
-@media (prefers-color-scheme: dark) {
-  .metadata-alt-content {
-    color: #d1d5db;
-  }
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--oc-ink-primary, #14171A);
 }
 
 /* Section */
 .metadata-section {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .metadata-section-title {
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
-  color: #6b7280;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .metadata-section-title {
-    color: #9ca3af;
-  }
-}
-
-.metadata-section-icon {
-  font-size: 16px;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  letter-spacing: 0.04em;
+  color: var(--oc-ink-muted, #646E7A);
+  margin-bottom: 8px;
 }
 
 /* Info Row */
@@ -282,57 +247,52 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 6px 0;
+  padding: 7px 0;
   gap: 12px;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--oc-hairline, rgba(20, 23, 26, 0.08));
 }
 
 .metadata-row:last-child {
   border-bottom: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  .metadata-row {
-    border-bottom-color: #1f2937;
-  }
-}
-
 .metadata-row-label {
   font-size: 13px;
-  color: #6b7280;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  color: var(--oc-ink-secondary, #525B66);
   flex-shrink: 0;
-}
-
-@media (prefers-color-scheme: dark) {
-  .metadata-row-label {
-    color: #9ca3af;
-  }
 }
 
 .metadata-row-value {
   font-size: 13px;
   font-weight: 400;
-  color: #111827 !important;
+  color: var(--oc-ink-primary, #14171A) !important;
   text-align: right;
   word-break: break-word;
 }
 
-@media (prefers-color-scheme: dark) {
-  .metadata-row-value {
-    color: #f3f4f6 !important;
-  }
+.metadata-mono {
+  font-family: var(--oc-font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
 }
 
-/* Toggle button for metadata panel */
+.metadata-copyright {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--oc-hairline, rgba(20, 23, 26, 0.1));
+  font-family: var(--oc-font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--oc-ink-muted, #646E7A);
+}
+
+/* Toggle button */
 .fancybox__metadata-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -340,12 +300,11 @@
   color: #fff;
   cursor: pointer;
   transition: background-color 0.2s;
-  /* Position absolute as fallback, but JS should append to toolbar */
   position: absolute;
   top: 0;
-  left: 60px; /* Position after counter */
+  left: 60px;
   z-index: 99999 !important;
-  pointer-events: auto; /* Ensure clickable even if toolbar has pointer-events: none */
+  pointer-events: auto;
 }
 
 .fancybox__metadata-toggle:hover {
@@ -353,48 +312,65 @@
 }
 
 .fancybox__metadata-toggle svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   stroke: currentColor;
   stroke-width: 2;
   fill: none;
 }
 
-/* Responsive Design */
+/* Mobile Bottom Sheet */
 @media (max-width: 768px) {
   .fancybox__metadata {
     width: 100%;
     height: auto;
-    max-height: 60vh;
+    max-height: 66vh;
     position: fixed;
     bottom: 0;
     top: auto;
     right: 0;
     left: 0;
+    padding: 10px 18px calc(20px + env(safe-area-inset-bottom));
     border-left: none;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid var(--oc-hairline, rgba(20, 23, 26, 0.14));
     border-radius: 16px 16px 0 0;
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
     transform: translateY(100%);
   }
-  
+
   .fancybox__container.has-metadata-panel .fancybox__metadata {
     transform: translateY(0);
   }
-  
-  @media (prefers-color-scheme: dark) {
-    .fancybox__metadata {
-      border-top-color: #374151;
-      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.6);
-    }
+
+  .metadata-sheet-grabber {
+    display: flex;
+    justify-content: center;
+    padding: 4px 0 12px;
   }
-  
-  /* Mobile toggle button positioning */
+
+  .metadata-sheet-grabber span {
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--oc-ink-muted, #646E7A);
+    opacity: 0.45;
+  }
+
   .fancybox__metadata-toggle {
     top: auto;
-    bottom: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
     left: 20px;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(4px);
+    background: rgba(13, 15, 18, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fancybox__metadata,
+  .fancybox__content,
+  .fancybox__toolbar,
+  .fancybox__nav {
+    transition: none !important;
   }
 }

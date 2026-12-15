@@ -1,47 +1,96 @@
 window.GalleryMetadata = (() => {
-    function createMetadataPanel(exif, filename, rootSubject, alt) {
-        const panel = document.createElement("div");
-        panel.className = "fancybox__metadata";
+    function escapeHtml(value) {
+        return String(value ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
 
+    function cleanDisplayFilename(filename) {
+        return String(filename || "")
+            .replace(/\.(jpg|jpeg|png|webp)$/i, "")
+            .replace(/(_ps|_nx|_edit)+$/gi, "")
+            .replace(/_edit_/gi, "_");
+    }
+
+    function formatExposureShoulder(exif) {
+        const focal = exif.FocalLength ? String(exif.FocalLength).replace(/\s*mm/i, "") + "mm" : "--";
+        const apertureRaw = exif.FNumber || exif.Aperture;
+        const aperture = apertureRaw ? `f/${apertureRaw}` : "--";
+        const shutter = exif.ExposureTime || exif.ShutterSpeed || "--";
+        const iso = exif.ISO ? String(exif.ISO) : "--";
+        return [
+            {label: "焦距", value: focal},
+            {label: "光圈", value: aperture},
+            {label: "快门", value: shutter},
+            {label: "ISO", value: iso},
+        ];
+    }
+
+    function buildMetadataInnerHtml(exif, filename, rootSubject, alt) {
         const rating = exif.Rating || 0;
         const tags = extractTags(exif, rootSubject);
-        const shootingParams = extractShootingParams(exif);
+        const shoulderCells = formatExposureShoulder(exif);
         const deviceInfo = extractDeviceInfo(exif);
         const shootingMode = extractShootingMode(exif);
         const gpsLocation = extractGPSLocation(exif);
+        const displayTitle = cleanDisplayFilename(filename);
 
-        panel.innerHTML = `
-    <!-- Header -->
+        const cameraText = [exif.Make, exif.Model].filter(Boolean).join(" ").trim();
+        const lensText = exif.LensModel || exif.Lens || "";
+
+        return `
+    <div class="metadata-sheet-grabber" aria-hidden="true"><span></span></div>
+
     <div class="metadata-header">
-      <div class="metadata-filename">${filename
-        .replace(".jpg", "")
-        .replace(".JPG", "")
-        .replace("_ps", "")
-        .replace("_nx", "")
-        .replace("_edit", "")}</div>
-      
+      <div class="metadata-filename">${escapeHtml(displayTitle)}</div>
+
+      ${
+        cameraText || lensText
+            ? `
+      <div class="metadata-gear-badge">
+        ${cameraText ? `<div class="metadata-gear-camera">${escapeHtml(cameraText)}</div>` : ""}
+        ${lensText ? `<div class="metadata-gear-lens">${escapeHtml(lensText)}</div>` : ""}
+      </div>
+      `
+            : ""
+    }
+
+      <div class="metadata-shoulder-bar" aria-label="曝光参数">
+        ${shoulderCells
+            .map(
+                (cell) => `
+          <div class="metadata-shoulder-cell">
+            <span class="metadata-shoulder-label">${escapeHtml(cell.label)}</span>
+            <span class="metadata-shoulder-value">${escapeHtml(cell.value)}</span>
+          </div>
+        `
+            )
+            .join("")}
+      </div>
+
       ${
         rating > 0
             ? `
       <div class="metadata-rating">
         <span class="metadata-rating-label">评分</span>
-        <span class="metadata-stars">
+        <span class="metadata-stars" aria-label="评分 ${escapeHtml(rating)} 星（满分 5 星）">
           ${renderStarRating(rating)}
         </span>
       </div>
       `
             : ""
     }
-      
+
       ${
         tags.length > 0
             ? `
       <div class="metadata-tags">
         <span class="metadata-tags-label">标签</span>
         <span class="metadata-tags-content">
-          ${tags
-                .map((tag) => `<span class="metadata-tag">${tag}</span>`)
-                .join("")}
+          ${tags.map((tag) => `<span class="metadata-tag">${escapeHtml(tag)}</span>`).join("")}
         </span>
       </div>
       `
@@ -53,106 +102,90 @@ window.GalleryMetadata = (() => {
             ? `
       <div class="metadata-alt">
         <span class="metadata-alt-label">作者注释</span>
-        <div class="metadata-alt-content">${alt}</div>
+        <div class="metadata-alt-content">${escapeHtml(alt)}</div>
       </div>
       `
             : ""
     }
     </div>
 
-     <!-- GPS Location -->
     ${
         gpsLocation.length > 0
             ? `
     <div class="metadata-section">
-      <div class="metadata-section-title">
-        位置信息
-      </div>
+      <div class="metadata-section-title">位置信息</div>
       ${gpsLocation
-                .map(
-                    (loc) => `
+            .map(
+                (loc) => `
         <div class="metadata-row">
-          <span class="metadata-row-label">${loc.label}</span>
-          <span class="metadata-row-value">${loc.value}</span>
+          <span class="metadata-row-label">${escapeHtml(loc.label)}</span>
+          <span class="metadata-row-value metadata-mono">${escapeHtml(loc.value)}</span>
         </div>
       `
-                )
-                .join("")}
+            )
+            .join("")}
     </div>
     `
             : ""
     }
-    
-    <!-- Shooting Parameters -->
-    ${
-        shootingParams.length > 0
-            ? `
-    <div class="metadata-section">
-      <div class="metadata-section-title">
-        拍摄参数
-      </div>
-      ${shootingParams
-                .map(
-                    (param) => `
-        <div class="metadata-row">
-          <span class="metadata-row-label">${param.label}</span>
-          <span class="metadata-row-value">${param.value}</span>
-        </div>
-      `
-                )
-                .join("")}
-    </div>
-    `
-            : ""
-    }
-    
-    <!-- Device Info -->
+
     ${
         deviceInfo.length > 0
             ? `
     <div class="metadata-section">
-      <div class="metadata-section-title">
-        设备信息
-      </div>
+      <div class="metadata-section-title">器材规格</div>
       ${deviceInfo
-                .map(
-                    (info) => `
+            .map(
+                (info) => `
         <div class="metadata-row">
-          <span class="metadata-row-label">${info.label}</span>
-          <span class="metadata-row-value">${info.value}</span>
+          <span class="metadata-row-label">${escapeHtml(info.label)}</span>
+          <span class="metadata-row-value">${escapeHtml(info.value)}</span>
         </div>
       `
-                )
-                .join("")}
+            )
+            .join("")}
     </div>
     `
             : ""
     }
-    
-    <!-- Shooting Mode -->
+
     ${
         shootingMode.length > 0
             ? `
     <div class="metadata-section">
-      <div class="metadata-section-title">
-        拍摄模式
-      </div>
+      <div class="metadata-section-title">拍摄模式</div>
       ${shootingMode
-                .map(
-                    (mode) => `
+            .map(
+                (mode) => `
         <div class="metadata-row">
-          <span class="metadata-row-label">${mode.label}</span>
-          <span class="metadata-row-value">${mode.value}</span>
+          <span class="metadata-row-label">${escapeHtml(mode.label)}</span>
+          <span class="metadata-row-value">${escapeHtml(mode.value)}</span>
         </div>
       `
-                )
-                .join("")}
+            )
+            .join("")}
     </div>
     `
             : ""
     }
-  `;
 
+    <div class="metadata-copyright">© 2026 VINCENT CHYU PHOTOGRAPHY · ALL RIGHTS RESERVED</div>
+  `;
+    }
+
+    function createMetadataPanel(exif, filename, rootSubject, alt) {
+        const panel = document.createElement("div");
+        panel.className = "fancybox__metadata";
+        panel.setAttribute("role", "region");
+        panel.setAttribute("aria-label", "照片 EXIF 元数据");
+        panel.innerHTML = buildMetadataInnerHtml(exif || {}, filename, rootSubject, alt);
+        return panel;
+    }
+
+    function updateMetadataPanel(panel, exif, filename, rootSubject, alt) {
+        if (!panel) return null;
+        panel.innerHTML = buildMetadataInnerHtml(exif || {}, filename, rootSubject, alt);
+        panel.scrollTop = 0;
         return panel;
     }
 
@@ -161,9 +194,9 @@ window.GalleryMetadata = (() => {
         let stars = "";
         for (let i = 1; i <= maxStars; i++) {
             if (i <= rating) {
-                stars += '<span class="metadata-star">★</span>';
+                stars += '<span class="metadata-star" aria-hidden="true">★</span>';
             } else {
-                stars += '<span class="metadata-star empty">★</span>';
+                stars += '<span class="metadata-star empty" aria-hidden="true">★</span>';
             }
         }
         return stars;
@@ -173,7 +206,7 @@ window.GalleryMetadata = (() => {
         const tags = [];
 
         if (rootSubject && Array.isArray(rootSubject) && rootSubject.length > 0) {
-            return rootSubject.filter((tag) => tag && tag.trim());
+            return rootSubject.filter((tag) => tag && String(tag).trim());
         }
 
         if (exif.Keywords) {
@@ -192,40 +225,28 @@ window.GalleryMetadata = (() => {
             }
         }
 
-        return tags.filter((tag) => tag && tag.trim());
+        return tags.filter((tag) => tag && String(tag).trim());
     }
 
     function extractShootingParams(exif) {
         const params = [];
 
         if (exif.FocalLength) {
-            params.push({
-                label: "焦距",
-                value: exif.FocalLength,
-            });
+            params.push({label: "焦距", value: exif.FocalLength});
         }
 
         if (exif.FNumber || exif.Aperture) {
             const aperture = exif.FNumber || exif.Aperture;
-            params.push({
-                label: "光圈",
-                value: `f/${aperture}`,
-            });
+            params.push({label: "光圈", value: `f/${aperture}`});
         }
 
         if (exif.ExposureTime || exif.ShutterSpeed) {
             const shutter = exif.ExposureTime || exif.ShutterSpeed;
-            params.push({
-                label: "曝光时间",
-                value: shutter,
-            });
+            params.push({label: "曝光时间", value: shutter});
         }
 
         if (exif.ISO) {
-            params.push({
-                label: "ISO",
-                value: exif.ISO,
-            });
+            params.push({label: "ISO", value: exif.ISO});
         }
 
         return params;
@@ -235,35 +256,18 @@ window.GalleryMetadata = (() => {
         const info = [];
 
         if (exif.Make && exif.Model) {
-            info.push({
-                label: "相机",
-                value: `${exif.Make} ${exif.Model}`,
-            });
+            info.push({label: "相机", value: `${exif.Make} ${exif.Model}`});
         } else if (exif.Model) {
-            info.push({
-                label: "相机",
-                value: exif.Model,
-            });
+            info.push({label: "相机", value: exif.Model});
         }
 
         if (exif.LensModel || exif.Lens) {
-            info.push({
-                label: "镜头",
-                value: exif.LensModel || exif.Lens,
-            });
+            info.push({label: "镜头", value: exif.LensModel || exif.Lens});
         }
 
         if (exif.FocalLengthIn35mmFormat) {
-            info.push({
-                label: "35mm等效",
-                value: `${exif.FocalLengthIn35mmFormat} mm`,
-            });
+            info.push({label: "35mm等效", value: `${exif.FocalLengthIn35mmFormat} mm`});
         }
-
-        info.push({
-            label: "版权信息",
-            value: "© 2026 VINCENT CHYU PHOTOGRAPHY - ALL RIGHT RESERVED",
-        });
 
         return info;
     }
@@ -272,45 +276,27 @@ window.GalleryMetadata = (() => {
         const modes = [];
 
         if (exif.WhiteBalance) {
-            modes.push({
-                label: "白平衡",
-                value: exif.WhiteBalance,
-            });
+            modes.push({label: "白平衡", value: exif.WhiteBalance});
         }
 
         if (exif.ExposureProgram) {
-            modes.push({
-                label: "曝光程序",
-                value: exif.ExposureProgram,
-            });
+            modes.push({label: "曝光程序", value: exif.ExposureProgram});
         }
 
         if (exif.ExposureMode) {
-            modes.push({
-                label: "曝光模式",
-                value: exif.ExposureMode,
-            });
+            modes.push({label: "曝光模式", value: exif.ExposureMode});
         }
 
         if (exif.MeteringMode) {
-            modes.push({
-                label: "测光模式",
-                value: exif.MeteringMode,
-            });
+            modes.push({label: "测光模式", value: exif.MeteringMode});
         }
 
         if (exif.Flash) {
-            modes.push({
-                label: "闪光灯",
-                value: exif.Flash,
-            });
+            modes.push({label: "闪光灯", value: exif.Flash});
         }
 
         if (exif.SceneCaptureType) {
-            modes.push({
-                label: "场景捕捉类型",
-                value: exif.SceneCaptureType,
-            });
+            modes.push({label: "场景模式", value: exif.SceneCaptureType});
         }
 
         return modes;
@@ -325,10 +311,7 @@ window.GalleryMetadata = (() => {
             const lat = formatGPSCoordinate(exif.GPSLatitude, latRef);
             const lon = formatGPSCoordinate(exif.GPSLongitude, lonRef);
 
-            location.push({
-                label: "经纬度",
-                value: `${lat}, ${lon}`,
-            });
+            location.push({label: "经纬度", value: `${lat}, ${lon}`});
         }
 
         if (exif.GPSAltitude) {
@@ -340,10 +323,7 @@ window.GalleryMetadata = (() => {
                 }
             }
 
-            location.push({
-                label: "海拔",
-                value: `${altitude} m`,
-            });
+            location.push({label: "海拔", value: `${altitude} m`});
         }
 
         return location;
@@ -355,7 +335,7 @@ window.GalleryMetadata = (() => {
         }
 
         const dmsPattern = /([\d.]+)\s*deg\s*([\d.]+)'\s*([\d.]+)"/;
-        const match = coord.match(dmsPattern);
+        const match = String(coord).match(dmsPattern);
 
         if (match) {
             const degrees = parseFloat(match[1]);
@@ -370,6 +350,7 @@ window.GalleryMetadata = (() => {
 
     return {
         createMetadataPanel,
+        updateMetadataPanel,
         renderStarRating,
         extractTags,
         extractShootingParams,

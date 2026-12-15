@@ -19,7 +19,7 @@
                 </button>
                 <button id="rebuildBtn" class="btn btn-primary">
                     <span class="icon">🔄</span>
-                    重建方式
+                    同步与重建
                 </button>
             </div>
         </header>
@@ -73,6 +73,8 @@
                 </select>
             </div>
             <div class="batch-actions">
+                <button id="selectAllPageBtn" class="btn btn-secondary" type="button">全选当前</button>
+                <button id="clearSelectionBtn" class="btn btn-secondary" type="button" disabled>取消选择</button>
                 <button id="batchHideBtn" class="btn btn-secondary" disabled>批量隐藏</button>
                 <button id="batchShowBtn" class="btn btn-secondary" disabled>批量显示</button>
             </div>
@@ -84,10 +86,10 @@
         </div>
 
         <!-- Detail Panel -->
-        <div id="detailPanel" class="detail-panel">
+        <div id="detailPanel" class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailPanelTitle">
             <div class="detail-header">
-                <h2>照片详情</h2>
-                <button id="closeDetailBtn" class="btn-close">×</button>
+                <h2 id="detailPanelTitle">照片详情</h2>
+                <button id="closeDetailBtn" class="btn-close" type="button" aria-label="关闭详情面板">×</button>
             </div>
             <div class="detail-content">
                 <div class="detail-preview">
@@ -125,9 +127,11 @@
                         </label>
                     </div>
                     <div class="form-actions">
-                        <button id="saveDetailBtn" class="btn btn-primary">保存</button>
-                        <button id="deletePhotoBtn" class="btn btn-danger" style="background-color: #ef4444; color: white;">删除</button>
-                        <button id="cancelDetailBtn" class="btn btn-secondary">取消</button>
+                        <button id="deletePhotoBtn" class="btn btn-danger" type="button">删除照片</button>
+                        <div class="form-actions-primary">
+                            <button id="cancelDetailBtn" class="btn btn-secondary" type="button">取消</button>
+                            <button id="saveDetailBtn" class="btn btn-primary" type="button">保存</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -148,7 +152,7 @@
                         <div class="rebuild-mode-grid">
                             <button id="rebuildNormalBtn" class="rebuild-mode-card" type="button">
                                 <span class="rebuild-mode-name">普通重建</span>
-                                <span class="rebuild-mode-desc">扫描本地 `gallery_images/`，只上传发生变化的照片与索引。</span>
+                                <span class="rebuild-mode-desc">扫描本地 gallery_images/ 目录，只上传发生变化的照片与索引。</span>
                             </button>
                             <button id="rebuildForceBtn" class="rebuild-mode-card rebuild-mode-card-primary" type="button">
                                 <span class="rebuild-mode-name">强制重建</span>
@@ -185,7 +189,7 @@
                 <div class="modal-body">
                     <div class="r2-preview">
                         <div class="preview-actions-bar" style="margin-bottom: 10px; text-align: right;">
-                             <span class="preview-hint" style="font-size: 0.85em; color: var(--text-secondary);">按住 Cmd 键预览，或点击图片锁定/解锁</span>
+                             <span class="preview-hint" style="font-size: 0.85em; color: var(--text-secondary);">按住 Cmd / Ctrl 键悬停 1:1 镜检，或点击图片锁定/解锁</span>
                         </div>
                         <div id="r2PreviewContainer" class="r2-preview-container">
                              <img id="r2PreviewImage" src="" alt="" draggable="false" />

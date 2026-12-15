@@ -156,6 +156,16 @@ window.GalleryThumbnail = (() => {
                 }
             };
 
+            const handleImageError = () => {
+                const fallbackSrc = img.dataset.fallbackSrc;
+                if (fallbackSrc && img.dataset.fallbackTried !== "true" && img.src !== fallbackSrc) {
+                    img.dataset.fallbackTried = "true";
+                    img.src = fallbackSrc;
+                    return;
+                }
+                hideSkeleton();
+            };
+
             if (img.complete && (img.naturalWidth > 0 || img.naturalHeight > 0)) {
                 hideSkeleton();
                 return;
@@ -163,7 +173,7 @@ window.GalleryThumbnail = (() => {
 
             img.dataset.loadBound = "true";
             img.addEventListener("load", hideSkeleton, {once: true});
-            img.addEventListener("error", hideSkeleton, {once: true});
+            img.addEventListener("error", handleImageError);
         });
     }
 
