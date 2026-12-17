@@ -1,6 +1,19 @@
 [
   {
     "item": {
+      "uuid": "5sZmtNvGnCrG9nijORtqIT",
+      "title": "现代启示录",
+      "cover_image_url": "https://neodb.social/m/item/movie/2026/05/24/a7cd3805-5de1-49af-9df0-ce42bb96af31.jpeg",
+      "category": "movie",
+      "-": "At the height of the Vietnam war, Captain Benjamin Willard is sent on a dangerous mission that, officially, \"does not exist, nor will it ever exist.\" His goal is to locate - and eliminate - a mysterious Green Beret Colonel named Walter Kurtz, who has been leading his personal army on illegal guerrilla missions into enemy territory.",
+      "url": "/movie/5sZmtNvGnCrG9nijORtqIT",
+      "rating": 8.8,
+      "release_date": "1979-05-19"
+    },
+    "created_time": "2026-12-16T14:02:35Z"
+  },
+  {
+    "item": {
       "uuid": "7lDObOaE2TR0WL8281RpFG",
       "title": "登峰传奇：丹增诺盖",
       "cover_image_url": "https://neodb.social/m/item/doubanmovie/2026/09/04/3ab25769-1d58-489e-88e9-fca5518a9dd6.webp",
