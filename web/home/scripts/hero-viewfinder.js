@@ -1,5 +1,35 @@
 (function () {
-  const FALLBACK_FRAMES = [
+  const DEFAULT_LANDSCAPE_FRAME = {
+    filename: "DSC_2026-05-17_6306_edit_ps.jpg",
+    time: "2026-05-17",
+    thumbnail: "pages/thumbnails/DSC_2026-05-17_6306_edit_ps.webp",
+    original: "pages/originals/DSC_2026-05-17_6306_edit_ps.jpg",
+    camera: "NIKON Z6_3",
+    lens: "NIKKOR Z 24-120mm f/4 S",
+    focal: "35mm",
+    aperture: "f/7.1",
+    shutter: "1/500s",
+    iso: "ISO 100",
+    altZh: "尼康 Z6_3 高原风光作品（35mm, f/7.1, 1/500s, ISO 100）",
+    altEn: "Nikon Z6_3 alpine landscape (35mm, f/7.1, 1/500s, ISO 100)",
+  };
+
+  const DEFAULT_PORTRAIT_FRAME = {
+    filename: "DSC_2026-09-12_0991_edit_ps.jpg",
+    time: "2026-09-12",
+    thumbnail: "pages/thumbnails/DSC_2026-09-12_0991_edit_ps.webp",
+    original: "pages/originals/DSC_2026-09-12_0991_edit_ps.jpg",
+    camera: "NIKON Z6_3",
+    lens: "NIKKOR Z 24-120mm f/4 S",
+    focal: "90mm",
+    aperture: "f/4",
+    shutter: "1/800s",
+    iso: "ISO 100",
+    altZh: "尼康 Z6_3 竖构图远摄作品（90mm, f/4, 1/800s, ISO 100）",
+    altEn: "Nikon Z6_3 portrait telephoto frame (90mm, f/4, 1/800s, ISO 100)",
+  };
+
+  const FALLBACK_LANDSCAPE_EXTRA = [
     {
       filename: "DSC_2026-09-29_2423_edit_ps.jpg",
       time: "2026-09-29",
@@ -13,20 +43,6 @@
       iso: "ISO 100",
       altZh: "尼康 Z6_3 慢门风光照（34mm, f/18, 3s, ISO 100）",
       altEn: "Nikon Z6_3 long-exposure landscape (34mm, f/18, 3s, ISO 100)",
-    },
-    {
-      filename: "DSC_2026-09-24_2027_edit_ps.jpg",
-      time: "2026-09-24",
-      thumbnail: "pages/thumbnails/DSC_2026-09-24_2027_edit_ps.webp",
-      original: "pages/originals/DSC_2026-09-24_2027_edit_ps.jpg",
-      camera: "NIKON Z6_3",
-      lens: "NIKKOR Z 24-120mm f/4 S",
-      focal: "75mm",
-      aperture: "f/6.3",
-      shutter: "0.5s",
-      iso: "ISO 100",
-      altZh: "尼康 Z6_3 纪实光影作品（75mm, f/6.3, 0.5s, ISO 100）",
-      altEn: "Nikon Z6_3 light and shadow frame (75mm, f/6.3, 0.5s, ISO 100)",
     },
     {
       filename: "DSC_2026-10-08_2693_edit_ps.jpg",
@@ -45,21 +61,68 @@
   ];
 
   const FRAME_COUNT = 3;
-  let activeFrames = FALLBACK_FRAMES.slice();
+  const AUTO_ADVANCE_INTERVAL_MS = 12000;
+
+  let activeFrames = [];
   let currentIndex = 0;
   let activeRenderId = 0;
+  let autoAdvanceTimer = null;
+  let userInteracted = false;
+
+  function isPortraitViewport() {
+    return window.innerHeight > window.innerWidth;
+  }
+
+  function getDefaultFrame(isPortrait) {
+    return isPortrait ? DEFAULT_PORTRAIT_FRAME : DEFAULT_LANDSCAPE_FRAME;
+  }
+
+  function shouldUpgradeHighRes() {
+    if (isPortraitViewport()) return false;
+    if (window.matchMedia && window.matchMedia("(max-width: 768px), (pointer: coarse)").matches) {
+      return false;
+    }
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn) {
+      if (conn.saveData) return false;
+      if (conn.effectiveType === "slow-2g" || conn.effectiveType === "2g") return false;
+    }
+    return true;
+  }
+
+  function prefersReducedMotion() {
+    return Boolean(
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
 
   function padIndex(num) {
     return String(num + 1).padStart(2, "0");
   }
 
-  function shuffleArray(list) {
-    const arr = list.slice();
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
+  function pickWeightedUnique(items, count, weightFn) {
+    const pool = items.slice();
+    const picked = [];
+    while (pool.length > 0 && picked.length < count) {
+      let totalWeight = 0;
+      const weights = pool.map((item) => {
+        const w = Math.max(0.01, Number(weightFn(item)) || 1);
+        totalWeight += w;
+        return w;
+      });
+      let threshold = Math.random() * totalWeight;
+      let chosenIdx = pool.length - 1;
+      for (let i = 0; i < pool.length; i++) {
+        threshold -= weights[i];
+        if (threshold <= 0) {
+          chosenIdx = i;
+          break;
+        }
+      }
+      picked.push(pool[chosenIdx]);
+      pool.splice(chosenIdx, 1);
     }
-    return arr;
+    return picked;
   }
 
   function formatFocal(raw) {
@@ -169,36 +232,45 @@
     ].filter(Boolean);
   }
 
-  function pickRandomFrames(rawPhotos, count) {
-    const eligible = rawPhotos.filter(
+  function getPhotoWeight(p) {
+    const rating = Number(p.rating ?? p.exif?.Rating ?? 0);
+    if (rating >= 4) return 5;
+    if (rating === 3) return 3.5;
+    if (rating === 2) return 2;
+    return 1;
+  }
+
+  function pickAdditionalFrames(rawPhotos, count, isPortrait, excludeFilename) {
+    const visible = rawPhotos.filter(
       (p) =>
         p &&
         !p.is_hidden &&
         !p.hidden &&
-        Number(p.width) > Number(p.height) &&
+        p.filename !== excludeFilename &&
         (p.thumbnail || p.original || p.path)
     );
-    if (eligible.length === 0) return [];
+    if (visible.length === 0) return [];
 
-    const rated = shuffleArray(
-      eligible.filter((p) => Number(p.rating ?? p.exif?.Rating ?? 0) >= 2)
-    );
-    const chosen = rated.slice(0, Math.min(1, count));
-    const chosenSet = new Set(chosen);
-    const rest = shuffleArray(eligible.filter((p) => !chosenSet.has(p)));
-    chosen.push(...rest.slice(0, count - chosen.length));
-    return chosen.map(normalizePhoto);
+    const orientationMatched = visible.filter((p) => {
+      const w = Number(p.width);
+      const h = Number(p.height);
+      if (!w || !h) return false;
+      return isPortrait ? h > w : w > h;
+    });
+
+    const pool = orientationMatched.length >= count ? orientationMatched : visible;
+    return pickWeightedUnique(pool, count, getPhotoWeight).map(normalizePhoto);
   }
 
-  async function loadRandomFeaturedFrames() {
+  async function loadAdditionalFrames(isPortrait, excludeFilename, count) {
     try {
       const manifest = await fetchJsonWithFallback(getManifestUrls());
       const years = Array.isArray(manifest?.years)
         ? manifest.years.filter((y) => Number(y.count) > 0 && (y.year || y.path))
         : [];
-      if (years.length === 0) return shuffleArray(FALLBACK_FRAMES);
+      if (years.length === 0) return isPortrait ? [] : FALLBACK_LANDSCAPE_EXTRA.slice(0, count);
 
-      const sampledYears = shuffleArray(years).slice(0, 2);
+      const sampledYears = pickWeightedUnique(years, Math.min(2, years.length), (y) => y.count);
       const chunks = await Promise.all(
         sampledYears.map((y) => fetchJsonWithFallback(getYearChunkUrls(y)))
       );
@@ -210,10 +282,11 @@
         pool.push(...list);
       }
 
-      const picked = pickRandomFrames(pool, FRAME_COUNT);
-      return picked.length > 0 ? picked : shuffleArray(FALLBACK_FRAMES);
+      const picked = pickAdditionalFrames(pool, count, isPortrait, excludeFilename);
+      if (picked.length > 0) return picked;
+      return isPortrait ? [] : FALLBACK_LANDSCAPE_EXTRA.slice(0, count);
     } catch (_) {
-      return shuffleArray(FALLBACK_FRAMES);
+      return isPortrait ? [] : FALLBACK_LANDSCAPE_EXTRA.slice(0, count);
     }
   }
 
@@ -225,7 +298,9 @@
     const preview = Array.from(
       new Set([urls.thumb, urls.fallbackThumb, urls.full, urls.fallbackFull].filter(Boolean))
     );
-    const highRes = Array.from(new Set([urls.full, urls.fallbackFull].filter(Boolean)));
+    const highRes = shouldUpgradeHighRes()
+      ? Array.from(new Set([urls.full, urls.fallbackFull].filter(Boolean)))
+      : [];
     return { preview, highRes };
   }
 
@@ -255,7 +330,16 @@
     loader.src = hqCandidates[0];
   }
 
+  function updateFrameCounter() {
+    const indexEl = document.getElementById("hero_frame_index");
+    if (indexEl && activeFrames.length > 0) {
+      indexEl.textContent = `${padIndex(currentIndex)} / ${padIndex(activeFrames.length - 1)}`;
+    }
+  }
+
   function renderFrame(index) {
+    if (activeFrames.length === 0) return;
+
     activeRenderId += 1;
     const renderId = activeRenderId;
 
@@ -264,14 +348,11 @@
 
     const imgEl = document.getElementById("hero_viewfinder_img");
     const exifEl = document.getElementById("hero_exif_readout");
-    const indexEl = document.getElementById("hero_frame_index");
 
     if (exifEl) {
       exifEl.textContent = formatExif(frame);
     }
-    if (indexEl) {
-      indexEl.textContent = `${padIndex(currentIndex)} / ${padIndex(activeFrames.length - 1)}`;
-    }
+    updateFrameCounter();
 
     if (!imgEl) return;
 
@@ -312,6 +393,30 @@
       imgEl.classList.add("is-loaded");
       maybeUpgradeToHighRes(imgEl.currentSrc || imgEl.src);
     }
+  }
+
+  function stopAutoAdvance() {
+    if (autoAdvanceTimer !== null) {
+      clearInterval(autoAdvanceTimer);
+      autoAdvanceTimer = null;
+    }
+  }
+
+  function startAutoAdvance() {
+    stopAutoAdvance();
+    if (userInteracted || prefersReducedMotion() || activeFrames.length <= 1) {
+      return;
+    }
+    autoAdvanceTimer = setInterval(() => {
+      if (document.hidden || userInteracted || activeFrames.length <= 1) return;
+      renderFrame(currentIndex + 1);
+    }, AUTO_ADVANCE_INTERVAL_MS);
+  }
+
+  function handleManualStep(delta) {
+    userInteracted = true;
+    stopAutoAdvance();
+    renderFrame(currentIndex + delta);
   }
 
   function initLanguageSwitcher() {
@@ -368,10 +473,10 @@
     const nextBtn = document.getElementById("vf_next_btn");
 
     if (prevBtn) {
-      prevBtn.addEventListener("click", () => renderFrame(currentIndex - 1));
+      prevBtn.addEventListener("click", () => handleManualStep(-1));
     }
     if (nextBtn) {
-      nextBtn.addEventListener("click", () => renderFrame(currentIndex + 1));
+      nextBtn.addEventListener("click", () => handleManualStep(1));
     }
 
     document.addEventListener("keydown", (event) => {
@@ -379,27 +484,33 @@
       const tag = document.activeElement ? document.activeElement.tagName : "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (event.key === "ArrowLeft") {
-        renderFrame(currentIndex - 1);
+        handleManualStep(-1);
       } else if (event.key === "ArrowRight") {
-        renderFrame(currentIndex + 1);
+        handleManualStep(1);
       }
     });
 
-    const startDynamic = async () => {
-      activeFrames = await loadRandomFeaturedFrames();
-      renderFrame(0);
+    // 首屏秒开：立即按当前视口横竖屏渲染默认精选底图，不阻塞于远端配置或年份清单请求
+    const portrait = isPortraitViewport();
+    const defaultFrame = getDefaultFrame(portrait);
+    activeFrames = [defaultFrame];
+    renderFrame(0);
+
+    const hydrateDynamicQueue = async () => {
+      const extras = await loadAdditionalFrames(portrait, defaultFrame.filename, FRAME_COUNT - 1);
+      if (extras.length > 0) {
+        activeFrames = [defaultFrame, ...extras];
+        updateFrameCounter();
+        startAutoAdvance();
+      }
     };
 
     if (window.PhotoSource && typeof window.PhotoSource.ensureSourceConfig === "function") {
       window.PhotoSource.ensureSourceConfig()
-        .then(startDynamic)
-        .catch(() => {
-          activeFrames = shuffleArray(FALLBACK_FRAMES);
-          renderFrame(0);
-        });
+        .then(hydrateDynamicQueue)
+        .catch(hydrateDynamicQueue);
     } else {
-      activeFrames = shuffleArray(FALLBACK_FRAMES);
-      renderFrame(0);
+      hydrateDynamicQueue();
     }
   });
 })();
