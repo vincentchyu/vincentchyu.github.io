@@ -181,16 +181,12 @@
     if (eligible.length === 0) return [];
 
     const rated = shuffleArray(
-      eligible.filter((p) => Number(p.rating ?? p.exif?.Rating ?? 0) >= 3)
+      eligible.filter((p) => Number(p.rating ?? p.exif?.Rating ?? 0) >= 2)
     );
-    const chosen = rated.slice(0, count);
-    if (chosen.length < count) {
-      const chosenKeys = new Set(chosen.map((p) => p.filename || p.original || p.path));
-      const rest = shuffleArray(
-        eligible.filter((p) => !chosenKeys.has(p.filename || p.original || p.path))
-      );
-      chosen.push(...rest.slice(0, count - chosen.length));
-    }
+    const chosen = rated.slice(0, Math.min(1, count));
+    const chosenSet = new Set(chosen);
+    const rest = shuffleArray(eligible.filter((p) => !chosenSet.has(p)));
+    chosen.push(...rest.slice(0, count - chosen.length));
     return chosen.map(normalizePhoto);
   }
 
