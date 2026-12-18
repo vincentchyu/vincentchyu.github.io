@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>程序工程开发 & 尼康爱好者</strong>
+  <strong>程序工程开发 & 摄影爱好者</strong>
 </p>
 
 <p align="center">
