@@ -1,6 +1,20 @@
 [
   {
     "item": {
+      "uuid": "1RAMYhW7Tjvb0STQnoFRwA",
+      "title": "里斯本丸沉没",
+      "cover_image_url": "https://neodb.social/m/item/doubanmovie/2024/09/13/813e5d01-7ee7-4661-ad0f-25e7e887157d.jpg",
+      "category": "movie",
+      "-": "This is the \"Dunkirk\" of the East, a documentary movie commemorating the great feat of Chinese fishermen. Filmmaker Fang Li and the film crew through exhaustive historical investigation, as far as possible to find the core of the British, American, Japanese and Chinese parties and descendants, trying to infinitely close to the truth of the World War II \"Death Ship\" - \"Lisbon Maru\", which is 30 meters under the sea off the East Polar Island in Zhoushan, China. \"Lisbon Maru\" shipwreck truth.",
+      "url": "/movie/1RAMYhW7Tjvb0STQnoFRwA",
+      "rating": 8.4,
+      "release_date": "2023-08-15"
+    },
+    "created_time": "2026-12-21T13:58:02Z",
+    "rating_grade": 7
+  },
+  {
+    "item": {
       "uuid": "2RaR3D2UeTPEZ3cAs5qicA",
       "title": "黑砲事件",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/16bb12ad4b-4cd3-4328-9888-ef43ef32da36.jpg",
@@ -72,7 +86,7 @@
     "item": {
       "uuid": "5Sd0Dw4oPFeRC5uF64tqQ4",
       "title": "奥德赛",
-      "cover_image_url": "https://neodb.social/m/item/imdb/2026/12/09/841ae610-620d-4724-adbe-43cc77f248d4.jpg",
+      "cover_image_url": "https://neodb.social/m/item/doubanmovie/2026/08/23/da5df2a8-ab85-4ded-8a05-9df5d8e7d685.webp",
       "category": "movie",
       "-": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
       "url": "/movie/5Sd0Dw4oPFeRC5uF64tqQ4",
@@ -1045,7 +1059,7 @@
   {
     "item": {
       "uuid": "3wpsKzIcbLAFAiB3C2iN2C",
-      "title": "素媛",
+      "title": "许愿",
       "cover_image_url": "https://neodb.social/m/movie/2021/09/150048dab4-2230-4672-b219-13153ec76e9a.jpg",
       "category": "movie",
       "-": "2013 film by Lee Joon-ik",

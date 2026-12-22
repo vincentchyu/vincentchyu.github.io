@@ -103,6 +103,17 @@
   },
   {
     "item": {
+      "uuid": "0bLNYIzNXYtXTw1dphG7th",
+      "title": "To Love Somebody",
+      "cover_image_url": "https://neodb.social/m/item/spotify_album/2026/03/31/129b8671-acd7-4775-9483-bab53ee7c18e.jpg",
+      "category": "music",
+      "url": "/album/0bLNYIzNXYtXTw1dphG7th",
+      "release_date": "2026-01-16"
+    },
+    "created_time": "2026-12-11T14:00:00Z"
+  },
+  {
+    "item": {
       "uuid": "2behm5HIfil7dcqI2vnC2e",
       "title": "Pablo Honey",
       "cover_image_url": "https://neodb.social/m/album/2021/09/153fed7001-528f-4b75-b5b0-2ec72afa5081.jpg",
@@ -285,7 +296,7 @@
       "category": "music",
       "-": "Japanese Digipak pressing. On An Island is the third David Gilmour solo album and his first studio recording since Pink Floyd's 1994 multi-platinum 'The Division Bell'. From the first moments of the sound collage that begins 'On An Island', you know it's a special experience that not only bears comparison with the best of Pink Floyd, but also confirms their lead guitarist and singer as an outstanding solo artist. Here he reveals a personal vision and a breadth of styles - folk, jazz, orchestral and rock - brought together as a unified piece by his lyrical guitar playing and instantly recognisable voice. On An Island is a collection of songs and instrumentals that had its genus in the critically acclaimed 2002 London Festival Hall concerts. Gilmour has stepped out of his super-group to discover he's still at his peak - and he's rightly pleased. 'It's my best and most personal work,' he says. 'Making it with my musician friends has been a positive experience on so many levels.' EMI. 2006.",
       "url": "/album/4XJRXHSjeoKouZvLOWSHa5",
-      "rating": 8.7,
+      "rating": 8.8,
       "release_date": "2006-03-06"
     },
     "created_time": "2026-08-28T09:01:35Z"
@@ -1250,7 +1261,9 @@
       "url": "/album/7GvsiXPEgPt4LYq3vuMUAN",
       "release_date": "2024-09-06"
     },
-    "created_time": "2024-10-17T13:54:00Z"
+    "created_time": "2024-10-17T13:54:00Z",
+    "comment_text": "依旧听感满意，经得起时间推敲",
+    "rating_grade": 7
   },
   {
     "item": {
@@ -1801,7 +1814,7 @@
       "category": "music",
       "-": "1971年，一直默默无闻的美国民谣歌手Don McLean（唐·麦克林）在灵感泉涌中写下了一首超长的歌曲《American Pie》（美国派），不仅使他一夜成名，而且把他和他的这首作品一直流传到了21世纪的今天。\n\n《American Pie》堪称一首史诗式的作品，纵观全球乐坛，能将一首长达8分34秒的歌曲唱得不仅不让人生厌，还让人们津津乐道并传颂几十年的现象可谓少之又少，而唐 ·麦克林和他的《American Pie》就做到了，如果作品里没有引人入胜的叙事性、没有内蕴幽远的深刻性，很难相信人们真会傻呆呆地将这么长的时间消耗在一首歌曲里。\n\n《American Pie》是用音乐记录美国六十年代历史的一首史诗，没有春风得意的赞美，也没有针锋相对的批判，有的只是在轻快的民谣节奏中娓娓地道来——那里面有整整一个时代美国人所见、所思、所想，以及所经历的往事，而事实上正是这样不带主观评述的质朴歌声，最终打动了一代又一代的美国人，甚至是美国以外的人。\n\n唐· 麦克林另一首脍炙人口的作品非属《Vincent》（文森特）不可，与《American Pie》相比，《Vincent》更像是一首借物抒情的个人小品，歌曲取材于梵高的名画《The Starry Night》（星夜），当然在唐·麦克林那轻柔的歌声中你也许已经无法将它联想到圣雷米的德莫索尔精神病院，在几近透明的木吉它和不加修饰的歌声里，你所能想到的也许只有一片点缀着莹莹星光的夜空，而绝对不会回想起在那幅画作问世13个月之后的那一声枪响，而是否每当一种宁静纯粹到绝对的程度时，也往往意味着另一种惊天动地的燥动也将随之而来，就如同梵高的悲剧一样。\n\n正是《American Pie》和《Vincent》两首作品给了唐·麦克林一生享用不尽的名利，你如果能找到一张他的精选专辑里居然没有收录以上两首作品中的任一首，那我就对你五体投地，事实上，唱片公司的发行人才不会干那大脑缺氧的傻事，所以每次听唐·麦克林的精选或回顾专辑，也正是让你多一次机会重温一下这两首名曲，就像2000年由Capitol发行的《American Pie-The Greatest Hits》的精选专辑，虽然也收录了由他翻唱的著名爱尔兰民谣《Mountains Of Mourne》以及Roy Orbison的名曲《Crying》，甚至还有他最敬仰的歌手Buddy Holly的作品《Everyday》，但与《American Pie》和《Vincent》相比，他们也只有退居其次、扮演一个默默无闻的小角色了。\n\n这就是一个美国的民谣时代，这就是一个纽约的民谣歌手，这就是一张记录一个时代的专辑。",
       "url": "/album/7aEL0Sf9GWGPt5yRxZDm8q",
-      "rating": 9.3,
+      "rating": 9.4,
       "release_date": "2003-06-24"
     },
     "created_time": "2022-07-17T13:54:00Z"
