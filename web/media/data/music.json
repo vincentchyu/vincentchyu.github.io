@@ -437,7 +437,9 @@
       "rating": 9,
       "release_date": "2017-06-02"
     },
-    "created_time": "2026-08-19T10:04:51Z"
+    "created_time": "2026-08-19T10:04:51Z",
+    "comment_text": "Is This the Life We Really Want?",
+    "rating_grade": 8
   },
   {
     "item": {
