@@ -1,6 +1,19 @@
 [
   {
     "item": {
+      "uuid": "37ArL7fRca2WDdL0yC6vZz",
+      "title": "Songs of Innocence",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/16ea3168b8-0493-4819-a71c-3d39e047f7a6.jpg",
+      "category": "music",
+      "-": "Today’s Apple Event in Cupertino, California saw the launch of the new iPhone 6, Apple’s digital wallet, and iWatch. The real headliner, however, came at the end when U2 appeared as a special guest. After debuting a new song live, the band announced that their latest album, Songs of Innocence, is being released for free on iTunes starting today. Yes, they simultaneously pulled a Beyoncé and Radiohead.\nAvailable to all of Apple’s 500 million customers free of charge, it marks the biggest album release of all time. Songs of Innocence will remain exclusive to Apple through October.\nAccording to Rolling Stone, Innocence was primarily produced by Danger Mouse with additional help from Joshua Tree collaborator Flood. In an interview, Bono said the group listened to music they loved in the Seventies, referencing David Bowie, Joy Division, and The Ramones. In fact, the lead track is called “The Miracle (of Joey Ramone)”. Another track, “This Is Where You Can Reach Me Now”, is a tribute to The Clash. Meanwhile, Lykke Li appears on the track “The Troubles”.\nA physical release for the record is set for October 13th. A deluxe edition includes acoustic session of songs from the album and four additional tracks: “Lucifer’s Hands”, “The Crystal Ballroom”, “The Troubles (Alternative version)” and “Sleep Like a Baby Tonight (Alternative Perspective Mix by Tchad Blake)”. A double white-vinyl LP will also be available.",
+      "url": "/album/37ArL7fRca2WDdL0yC6vZz",
+      "rating": 7,
+      "release_date": "2014-10-14"
+    },
+    "created_time": "2026-12-26T04:08:48Z"
+  },
+  {
+    "item": {
       "uuid": "3ghG6iwP0PtTGlBlxEhKsV",
       "title": "Til We Meet Again",
       "cover_image_url": "https://neodb.social/m/album/2021/10/30e2494a35-ed7d-436d-8b15-a36a5d3ddd92.jpg",
@@ -1130,6 +1143,19 @@
   },
   {
     "item": {
+      "uuid": "4cO772xpjsnAhHnWed27nX",
+      "title": "The Rise and Fall of Ziggy Stardust and the Spiders From Mars",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/1527d726d8-685b-4869-8d7d-dfe1c4f83f4d.jpg",
+      "category": "music",
+      "-": "公元1972年，离世界毁灭还有五年时间。来自火星、一头红发、性别模糊的摇滚巨星用他眩目的衣服、高跟鞋和闪光眼影，还有最激动人心的音乐，拯救了千千万万绝望中的少男少女们。三十多年过去了，Ziggy已死，Bowie还活着，而1972年的传奇将永远不朽。",
+      "url": "/album/4cO772xpjsnAhHnWed27nX",
+      "rating": 9.4,
+      "release_date": "1972-01-01"
+    },
+    "created_time": "2026-01-17T14:00:00Z"
+  },
+  {
+    "item": {
       "uuid": "4xKAFRlXr53wrD8My6BQtv",
       "title": "爱爱爱",
       "cover_image_url": "https://neodb.social/m/album/2021/09/1674a8f0af-7ef5-454e-bbf0-1396ebfd73a3.jpg",
@@ -1151,6 +1177,18 @@
       "release_date": "2019-10-18"
     },
     "created_time": "2026-01-07T13:54:00Z"
+  },
+  {
+    "item": {
+      "uuid": "4egRigLPMIvZyX6K5D450W",
+      "title": "Great Annihilator",
+      "cover_image_url": "https://neodb.social/m/album/2021/12/1086f45a35-4e36-43e7-8f68-3963db094d4a.jpg",
+      "category": "music",
+      "-": "Their 12th album, 'The Great Annihilator, is a majestic  symphony of haunting melodies and shifting moods.  Spirituality - or rather the absence of it - provides the  linking motif. Taken on its own, this album is a vivid  example of how to combine the dissonant with the dulcet  while retaining a dangerous edge. Viewed in the context of  the Swans' 12-year journey from audio pornography to  majestic romanticism, The Great Annihilator serves as an  epic apotheosis. Packaged in a Digipak. Young God Records.",
+      "url": "/album/4egRigLPMIvZyX6K5D450W",
+      "release_date": "1995-01-01"
+    },
+    "created_time": "2026-01-01T14:00:00Z"
   },
   {
     "item": {
@@ -1190,6 +1228,45 @@
       "release_date": "2021-08-27"
     },
     "created_time": "2025-12-17T13:54:00Z"
+  },
+  {
+    "item": {
+      "uuid": "10xeUTfDxbKA4flMfPjAiG",
+      "title": "Spirit of Eden",
+      "cover_image_url": "https://neodb.social/m/album/2021/12/0997ac6a44-bb8e-4ddb-b778-89374d39f954.jpg",
+      "category": "music",
+      "-": "1997 EMI release, their fourth album (1988) digitally remastered. The album features six extended ambient tracks, including 'Desire', 'Eden' and 'I Believe In You'.",
+      "url": "/album/10xeUTfDxbKA4flMfPjAiG",
+      "rating": 8.6,
+      "release_date": "1988-02-14"
+    },
+    "created_time": "2025-12-12T14:00:00Z"
+  },
+  {
+    "item": {
+      "uuid": "3zXOG8SnHMhxpUupjC0ODd",
+      "title": "Blue",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/165d98e3d2-84b1-4e31-a66a-08a929c39f76.jpg",
+      "category": "music",
+      "-": "民謠女歌手 Joni Mitchell 於一九七一年發行的經典之作。在六○年代的社運、學運已成過往雲煙後，回歸藝術家身分的Joni Mitchell，以纖細、感性之筆，寫下Blue中連篇美麗的樂章：“My Old Man”描繪無須法律約束就能地老天荒的愛情；“Blue\"和“California”則以略帶憂傷的口吻，描繪社運結束後，發現社會仍無改變的惆悵； \"The Last Time I Saw Richard\"深刻描繪了知識分子的犬儒與失落……清淡如詩的口吻，娓娓道來日常的生活情境，蘊含的卻是極為深刻的社會觀察與生命哲思，充分展現「女性創作歌手第一人」的實力。",
+      "url": "/album/3zXOG8SnHMhxpUupjC0ODd",
+      "rating": 9.2,
+      "release_date": "1971-06-01"
+    },
+    "created_time": "2025-12-01T14:00:00Z"
+  },
+  {
+    "item": {
+      "uuid": "34lYpMxUXPJBo5gnDH5ANH",
+      "title": "跟著感覺走",
+      "cover_image_url": "https://neodb.social/m/item/musicbrainz_releasegroup/2026/05/24/89f8f62f-4f3e-405b-b206-01a1e7254afc.png",
+      "category": "music",
+      "-": "五十岁之后，答案没比较多，疑问不那么急；\n不急著去哪里，也不需要什么指引；\n浪慢慢冲、山慢慢爬，\n感觉对了，就走吧！\n7/23 《跟著感觉走》数位专辑 正式上线\n【在《我是海雅谷慕》《远走高飞》之后】\n相隔十二年发行专辑《跟著感觉走》，生活在前、创作在后的区间，张震岳一贯轻松的分享：「有时在冲浪路程，有音乐旋律就哼出来，用手机录，收集出来做歌。」不刻意的创作状态，让生活自然地流进音乐，所有日常皆收拢在这张全新创作专辑中，从生活微观，到能对生命全景的宏观，在新专辑《跟著感觉走》做了不同维度的跨越。\n在音乐市场的快速流转中，他始终不急不徐，不打造人设，由生活自然成了人设，在乐坛中有了自成一派的识别；在乐迷期盼新专辑的这些年，也随著张震岳的自然，自然的继续汇聚，不断听著不同时期的歌曲，用来覆盘青春年少，在他的音乐里找到曾经任性的应许之地；用来探问生活觉醒，在他的音乐里拆解情绪、关系、生命之必然，学会虚假的尽头有著生活。\n《跟著感觉走》这不仅是张震岳久违的专辑，更像是老朋友的照面，轻松写意又真诚赤裸，谈著我们都有却难以面对的失意、失去、失败。\n【《跟著感觉走》收集普通人的牢骚 偷渡普通人的情感】\n「我话不多，喜欢在角落看著故事发生，喜欢偷听隔壁桌在说什么，很有趣。」摊开专辑十首歌曲，谈论普通人在普通日子里的缺失；张震岳在每个故事现场写生，远看潦草轻率，近看却细腻的耐人寻味。\n专辑的前半张制作，去了宜兰山上和花莲海边，在看得到山、海的空间搭建录音设备，边录音边玩耍，制作人黄冠豪谈及制作说到：「移地录音是我希望我跟阿岳的转速一致，我觉得这样的作品才会强壮。」一天录音的进度完成，阿岳就会在附近走走，带大家探路爬山，晚上一起煮烧酒鸡，边享用边弹弹唱唱，所有制作团队，也更有机会走入他的视角，亲身体验他懂得生活才创作的音乐经历，一起在同一个频率上制作一张普通人的专辑。\n没有停止创作的张震岳，他的音乐经历像徒步般，没有错过生活，拥有了时间；十二年，从Demo走到专辑制作完成，众人期盼已久的摇滚岳、情歌岳正式开张了，这次的创作有别以往，钢琴的运用比吉他更多，转变源自阿岳近年对音乐喜好的变化；制作上也加入了丰富的和声与管乐编排，综观整张专辑，融合阿岳最经典的摇滚与抒情，同时注入崭新的爵士风格；在贯彻「跟著感觉走」精神的创作过程中，每一首歌，各个层面也渐渐走到专辑核心，那些关于我们总是太想「找到」，却忘了「走著」本身就很值得的常态，成就了这张没有包装，只有真心的专辑。\n【歌曲介绍】\n● 浪人的... Surfer's Love Story\n「浪人的等待。」\n将浪拟人化，等不到的妳，正如同等不到那道理想的浪。歌曲中鼓与bass的律动缓缓推进，反复堆叠出情绪的起伏。制作过程中，团队花了大量时间来回讨论，只为捕捉那股在海面流动、忽远忽近的氛围。温润细腻的合声与管乐加入，让编曲层次更为丰富，情绪线条更加饱满。\n● 搬家 Sadly Moving On\n「要把过去丢掉，哪些要丢、哪些要留？」\n讲述一段男女感情已到尾声。搬家的过程中，整理物品过去的回忆也随之不断重播，在心里反复上演，歌曲中的主角，也同时对自己生活做自我重整。音乐编排上隽永氛围的开场，渐进预告著搬家不难，自己的问题和回忆最难。\n● 梅雨季 Rainy Season\n「回过头来，才心动。」\n创作灵感从梅雨季的湿热与空气中的气味展开，延伸至当初感情里的误解与不理解，最终成了遗憾。爵士曲风成为阿岳近年创作中偏好的元素，恰如其分地诠释这段悠远的情感故事。\n● 感情勒索 Emotional Blackmail\n「歹戏拖棚，与时间一起受伤的故事。」\n以男性视角揭开情人关系中如同监牢般的痛苦束缚。歌曲段落的旋律高度重复，编曲巧妙透过不同节奏与层次的变化，划分段落，呈现主角的精神状态转折——从压抑沉重到逐渐释放。\n● 好糟糕的派对 Want To Take You Home\n「我只想带妳回家。」\n张震岳的创作，脱离不了派对、酒精、男男女女。糟糕的派对、把不到的女孩子，纯情里埋藏著坏坏幻想的故事场景，戏谑有趣；是专辑中录制的第一首歌曲，为完成混乱画面，合声名单落落长，名单内藏有彩蛋嘉宾，提示：浑厚的声音。\n● 操场酒吧 Errand Boy\n「他＊的我是傻瓜。」\n操场酒吧，存著不少张震岳偷到的故事，那里有形形色色的人物，对他来说很值得纪念的青春也都在那里；这首感情工具人之歌，写实直白的歌词，将主角的傻和骨气一吐之快。\n● 跟著感觉走 Go With The Flow\n「我其实也不喜欢他们说的大道理。」\n熟悉的摇滚岳，阿岳说：「这首歌就是简单、直接、记忆点强烈的吉他Riff。加上另类时期的节奏氛围，产生出爽朗富有活力的情绪。」是一首多年前写的歌被选入专辑当中，体现耐听纯粹的作品，不被时间所影响，每个时代的任性也是。\n● 亏欠 Let Me Go\n「可不可以让我离开你，我并没有亏欠。」\n取材自朋友的故事，在感情停损点的独白，放弃预约有你的未来，唱透感情始末和遗憾。\n● 妈妈的眼睛 Mama's Eyes\n「有人说 ，当你想起一个人，就是他来找你。喔原来，妈妈一直都在，然后在某个夜晚，怀疑与愤怒也散了，就写下这首歌。」——张震岳\n这首歌诞生于张震岳生命中幽暗的篇章，那段时间，他选择走向孤独，在孤独之中，并将这段旅程写进歌里。在专辑中的定位是福音歌曲，音乐制作上保留Demo的质地，强化细节；歌曲后段制作人与阿岳决定歌曲加入儿童合唱团的和声，如同一道开阔的出口，为留下来的人，留下希望。\n● 答案 Answer\n「内心的声音，或许它会给你答案。」\n制作人黄冠豪形容：「这首歌是一首灵性和自省的歌曲，像电影一般。」因从Demo中被触动，选择了手碟鼓带出歌曲中的灵性，再以声响节奏引出部落歌谣，保留了原味的律动；从一个人自省，到磅礴的答唱回应，建立出像是一个人面对大山大海般找寻答案的画面感。\n【专辑曲序】\n1.浪人的... Surfer's Love Story\n2.搬家 Sadly Moving On\n3.梅雨季 Rainy Season\n4.感情勒索 Emotional Blackmail\n5.好糟糕的派对 Want To Take You Home\n6.操场酒吧 Errand Boy\n7.跟著感觉走 Go With The Flow\n8.亏欠 Let Me Go\n9.妈妈的眼睛 Mama's Eyes\n10.答案 Answer",
+      "url": "/album/34lYpMxUXPJBo5gnDH5ANH",
+      "rating": 8,
+      "release_date": "2025-07-23"
+    },
+    "created_time": "2025-11-11T14:00:00Z"
   },
   {
     "item": {
@@ -2040,6 +2117,19 @@
   },
   {
     "item": {
+      "uuid": "0m8EbeiwhUlhDGVRHgKVlQ",
+      "title": "黑豹同名专辑",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/16bcc1b8cd-8008-42b6-98c8-3e9b5e72e474.jpg",
+      "category": "music",
+      "-": "《无地自容》时候的黑豹无疑是优秀的，是中国摇滚界重金属和硬摇滚的代表，《无地自容》取得了难以置信的轰动，以至于有人群的地方肯定就有人在哼唱黑豹的摇滚。\n从第一张专辑就可以看得出来，“黑豹”的音乐少了摇滚的沉痛却多了几分流行的因素。听“黑豹“的歌，总让人想起城市的浮躁，总想到酒吧中麻醉一下自己。那个时候，摇滚乐在中国被当作娱乐、渲泄、身体的需要和生活方式。所以“温情脉脉”的黑豹的Art Rock的路子本受世人的瞩目，他们的音乐多少还算属于大众的音乐，他们的摇滚也更容易被大众接受和传唱至今。\n从很大一种程度上来讲，是黑豹乐队的《无地自容》把摇滚乐这种时髦的艺术灌输给了广大的中国青年，从而拉开了经久不衰的摇滚革命的序幕。也正是专辑《无地自容》后来数以百万的盗版让唱片商看到了摇滚的商业价值，从而大力扶持。\n我们没有必要深入的探讨这张专辑创作出的那些音乐的价值，因为那个时候的黑豹虽然幼稚但还属于摇滚，那个时候的黑豹还有窦唯。那个时候的窦唯也是幼稚的，但是他和他的黑豹，他和他的黑豹创作的《无地自容》却成了不可逾越的经典。\n能让所有人记住黑豹的，也只有《无地自容》这张专辑和里面一首首依然被传唱的回忆。",
+      "url": "/album/0m8EbeiwhUlhDGVRHgKVlQ",
+      "rating": 9.3,
+      "release_date": "1992-01-01"
+    },
+    "created_time": "2023-01-01T14:00:00Z"
+  },
+  {
+    "item": {
       "uuid": "5wLZvJ5cngAk4unu62tZrA",
       "title": "坚如既往",
       "cover_image_url": "https://neodb.social/m/album/2021/10/3146a3a136-1b2a-49b0-8b3a-c61182ba6820.jpg",
@@ -2251,5 +2341,18 @@
       "release_date": "2008-01-23"
     },
     "created_time": "2012-11-01T14:00:00Z"
+  },
+  {
+    "item": {
+      "uuid": "4hkmVEV5QrVTb74SHaei1H",
+      "title": "爱情的尽头",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/1552589104-126a-430b-8e68-96a8b41d9ab6.jpg",
+      "category": "music",
+      "-": "近一年来, 因为「伍佰的LIVE」专辑的成功, 盛名压力使伍佰重新思考音乐本质与创作的方向; 对外界习惯以音乐分类来标志他们的音乐 (从蓝调摇滚到新台语歌、老歌新编乃至台湾新音乐代表等的桂冠加身),他很清楚知道自己试图寻找的不过是音乐的各种可能罢了。「因为贪心, 才要什么都试。」伍佰说。创作时他是十分「自私」的, 能先满足感动自己的, 才有打动他人的可能。\n「爱情的尽头」是伍佰1996年的最新作品, 在一片幡然成风的台语再兴声中, 何以推出一张全部都是国语创作的专辑? 面对长年久居台北都会造成环境语言的更变,无可避免地, 伍佰必须正视他每次创作阶段的不同语言媒介, 才能避开「泛文化」 的陷阱, 不让语言限制住音乐的无边国界。这未尝不是一种预告,藉以抛开live专辑带来的成功包袱, 将一切归零再重新出发。当你想进入这张全新的伍佰的世界时, 记得别被伍佰豪放的歌声或外表骗了:你若不能读出浪人歌中的淡漠其实有最火炽的挽留, 你就无法知道他遥指的爱情尽头 ,不是荒原, 是接近天际线的自由 ;如果说live 祭出一种骇人的群众力量,那么「爱情的尽头」要处理的则是一颗灵魂内在真实的喟赞; 倘若在浪人的情歌里我们听见对世界的愤怒与对抗,那么在「爱情的尽头」里头 ,我们看见了多一些的沉淀, 看见一个明亮、有希望的宽阔世界。",
+      "url": "/album/4hkmVEV5QrVTb74SHaei1H",
+      "rating": 9.5,
+      "release_date": "1996-06-26"
+    },
+    "created_time": "2008-12-01T14:00:00Z"
   }
 ]
