@@ -414,6 +414,78 @@
             gap: 10px;
         }
 
+        .ratio-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            margin: 12px 0 16px;
+            align-items: center;
+        }
+
+        .ratio-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .ratio-option input[type="checkbox"] {
+            width: 15px;
+            height: 15px;
+            margin: 0;
+            accent-color: var(--tools-accent);
+            cursor: pointer;
+        }
+
+        .ratio-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+            margin: 0 0 16px;
+        }
+
+        .ratio-metrics[hidden] {
+            display: none;
+        }
+
+        .ratio-metric-card {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            transition: border-color 0.16s ease, background-color 0.16s ease;
+        }
+
+        .ratio-metric-card:hover {
+            border-color: var(--tools-accent);
+            background: var(--card-bg);
+        }
+
+        .ratio-metric-label {
+            font-size: 0.78em;
+            color: var(--text-secondary);
+        }
+
+        .ratio-metric-value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.05em;
+            font-weight: 600;
+            color: var(--text-primary);
+            word-break: break-all;
+        }
+
+        .ratio-metric-sub {
+            font-size: 0.76em;
+            color: var(--text-secondary);
+        }
+
         .ratio-chip {
             padding: 8px 16px;
             background: var(--card-bg);
@@ -1355,9 +1427,9 @@
             <div class="input-group">
                 <label>第二输入 - 最简比例</label>
                 <div class="ratio-input-group" style="justify-content: flex-start;">
-                    <input type="number" id="ratioSimple1" placeholder="3" min="0" step="any" style="width: 100px;">
+                    <input type="number" id="ratioSimple1" placeholder="3" min="0" step="any" style="min-width: 110px; width: 150px;">
                     <span class="ratio-separator">:</span>
-                    <input type="number" id="ratioSimple2" placeholder="2" min="0" step="any" style="width: 100px;">
+                    <input type="number" id="ratioSimple2" placeholder="2" min="0" step="any" style="min-width: 110px; width: 150px;">
                 </div>
             </div>
 
@@ -1369,6 +1441,23 @@
                     <input type="text" id="ratioResultInput" readonly placeholder="结果将显示在这里..." style="flex: 1;">
                 </div>
             </div>
+
+            <div class="ratio-options">
+                <label class="ratio-option">
+                    <input type="checkbox" id="ratioSnapCommon" checked onchange="onRatioOptionChange()">
+                    <span>吸附常见画幅比例 (2.5%)</span>
+                </label>
+                <label class="ratio-option">
+                    <input type="checkbox" id="ratioShowMetrics" checked onchange="onRatioOptionChange()">
+                    <span>显示归一比 / 比值 / 百分比明细</span>
+                </label>
+                <label class="ratio-option">
+                    <input type="checkbox" id="ratioAnnualize" onchange="onRatioOptionChange()">
+                    <span>按月 → 年化换算 (×12，如租售比)</span>
+                </label>
+            </div>
+
+            <div id="ratioMetrics" class="ratio-metrics" hidden></div>
 
             <div class="button-group">
                 <button onclick="calculateRatio()">🔢 计算最简比例</button>
@@ -1783,7 +1872,105 @@
 
         // Ratio Calculator Functions
         function gcd(a, b) {
-            return b === 0 ? a : gcd(b, a % b);
+            a = Math.abs(a);
+            b = Math.abs(b);
+            while (b !== 0) {
+                const t = b;
+                b = a % b;
+                a = t;
+            }
+            return a || 1;
+        }
+
+        function countDecimalPlaces(numStr) {
+            if (!numStr || numStr.includes('e') || numStr.includes('E')) return 0;
+            const idx = numStr.indexOf('.');
+            return idx === -1 ? 0 : numStr.length - idx - 1;
+        }
+
+        function formatCompactNumber(val, maxDecimals = 6) {
+            if (!Number.isFinite(val)) return '-';
+            const abs = Math.abs(val);
+            if (abs !== 0 && abs < 0.0001) {
+                return Number(val.toPrecision(4)).toString();
+            }
+            const factor = Math.pow(10, maxDecimals);
+            return String(Math.round(val * factor) / factor);
+        }
+
+        function copyRatioMetric(value, label) {
+            if (!value || value === '-') return;
+            navigator.clipboard.writeText(value).then(() => {
+                showToast(`已复制${label}: ${value}`);
+            }).catch(() => {
+                showToast('复制失败', 'error');
+            });
+        }
+
+        let lastRatioPair = null;
+
+        function renderRatioMetrics(num1, num2) {
+            const container = document.getElementById('ratioMetrics');
+            const showEl = document.getElementById('ratioShowMetrics');
+            const annualEl = document.getElementById('ratioAnnualize');
+            if (!container) return;
+
+            lastRatioPair = [num1, num2];
+
+            if (!showEl || !showEl.checked || !Number.isFinite(num1) || !Number.isFinite(num2) || num1 <= 0 || num2 <= 0) {
+                container.hidden = true;
+                container.innerHTML = '';
+                return;
+            }
+
+            const ratio = num1 / num2;
+            const invRatio = num2 / num1;
+            const pct = ratio * 100;
+
+            const norm1ToN = `1 : ${formatCompactNumber(invRatio, 2)}`;
+            const normNTo1 = `${formatCompactNumber(ratio, 4)} : 1`;
+            const decimalStr = formatCompactNumber(ratio, 6);
+            const pctStr = `${formatCompactNumber(pct, 4)}%`;
+            const invStr = formatCompactNumber(invRatio, 2);
+
+            const cards = [
+                { label: '归一比 (1 : N)', value: norm1ToN, sub: `点击复制` },
+                { label: '归一比 (N : 1)', value: normNTo1, sub: `点击复制` },
+                { label: '小数比值 (a ÷ b)', value: decimalStr, sub: `${num1} ÷ ${num2}` },
+                { label: '百分比 (a ÷ b)', value: pctStr, sub: `点击复制` },
+                { label: '倒数倍数 (b ÷ a)', value: invStr, sub: `${num2} ÷ ${num1}` }
+            ];
+
+            if (annualEl && annualEl.checked) {
+                const annualPct = (num1 * 12 / num2) * 100;
+                const paybackYears = num2 / (num1 * 12);
+                cards.push(
+                    { label: '年化比 (×12 百分比)', value: `${formatCompactNumber(annualPct, 2)}%`, sub: `(${num1} × 12) ÷ ${num2}` },
+                    { label: '静态回本周期', value: `${formatCompactNumber(paybackYears, 2)} 年`, sub: `约 ${formatCompactNumber(invRatio, 1)} 个月` }
+                );
+            }
+
+            container.innerHTML = cards.map((card) => {
+                const safeVal = card.value.replace(/'/g, "\\'");
+                const safeLabel = card.label.replace(/'/g, "\\'");
+                return `
+                    <div class="ratio-metric-card" onclick="copyRatioMetric('${safeVal}', '${safeLabel}')" title="点击复制">
+                        <span class="ratio-metric-label">${card.label}</span>
+                        <span class="ratio-metric-value">${card.value}</span>
+                        <span class="ratio-metric-sub">${card.sub}</span>
+                    </div>
+                `;
+            }).join('');
+            container.hidden = false;
+        }
+
+        function onRatioOptionChange() {
+            const originalInput = document.getElementById('ratioOriginalInput').value.trim();
+            if (originalInput) {
+                calculateRatio();
+            } else if (lastRatioPair) {
+                renderRatioMetrics(lastRatioPair[0], lastRatioPair[1]);
+            }
         }
 
         function calculateRatio() {
@@ -1818,7 +2005,8 @@
                 }
             }
             
-            const parts = originalInput.split(separator).map(p => parseFloat(p.trim()));
+            const rawParts = originalInput.split(separator).map(p => p.trim());
+            const parts = rawParts.map(p => parseFloat(p));
             
             if (parts.length !== 2 || parts.some(isNaN) || parts.some(p => p <= 0)) {
                 showToast('请输入有效的比例(例如: 6048×4032)', 'error');
@@ -1827,8 +2015,12 @@
             
             const [num1, num2] = parts;
             
-            // Convert to integers for GCD calculation
-            const multiplier = 10000;
+            // Convert to integers for GCD calculation using actual decimal places
+            const maxDecimals = Math.min(6, Math.max(countDecimalPlaces(rawParts[0]), countDecimalPlaces(rawParts[1])));
+            let multiplier = Math.pow(10, maxDecimals);
+            while (multiplier > 1 && (num1 * multiplier > Number.MAX_SAFE_INTEGER / 2 || num2 * multiplier > Number.MAX_SAFE_INTEGER / 2)) {
+                multiplier /= 10;
+            }
             const int1 = Math.round(num1 * multiplier);
             const int2 = Math.round(num2 * multiplier);
             
@@ -1836,8 +2028,10 @@
             let simplified1 = int1 / divisor;
             let simplified2 = int2 / divisor;
             
-            // Smart ratio recognition - find closest common ratio if numbers are large
-            if (simplified1 > 100 || simplified2 > 100) {
+            // Optional smart ratio recognition (摄影画幅比例 2.5% 容差吸附)
+            const snapEl = document.getElementById('ratioSnapCommon');
+            const shouldSnap = !snapEl || snapEl.checked;
+            if (shouldSnap && (simplified1 > 100 || simplified2 > 100)) {
                 const ratio = num1 / num2;
                 const commonRatios = [
                     {name: '1:1', value: 1, r1: 1, r2: 1},
@@ -1887,7 +2081,9 @@
             
             // Update the result input (第三输入)
             document.getElementById('ratioResultInput').value = `${num1}×${num2}`;
-
+            
+            // Update optional normalized/decimal/percentage metrics
+            renderRatioMetrics(num1, num2);
         }
 
         function calculateReverse(firstNumber) {
@@ -1905,6 +2101,7 @@
             
             // Update the result input (第三输入)
             document.getElementById('ratioResultInput').value = `${firstNumber}×${secondNumber}`;
+            renderRatioMetrics(firstNumber, secondNumber);
         }
 
         function clearRatio() {
@@ -1912,6 +2109,12 @@
             document.getElementById('ratioSimple1').value = '';
             document.getElementById('ratioSimple2').value = '';
             document.getElementById('ratioResultInput').value = '';
+            lastRatioPair = null;
+            const metricsEl = document.getElementById('ratioMetrics');
+            if (metricsEl) {
+                metricsEl.hidden = true;
+                metricsEl.innerHTML = '';
+            }
         }
 
         function setRatio(ratio) {
