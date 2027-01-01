@@ -1,6 +1,18 @@
 [
   {
     "item": {
+      "uuid": "05nbwUQ1jbUAtwGxhQdoxP",
+      "title": "閃亮動人",
+      "cover_image_url": "https://neodb.social/m/album/2022/06/024440e313-891c-4931-9361-661dc78566be.jpg",
+      "category": "music",
+      "-": "Glamoured is an album by American jazz singer Cassandra Wilson. It was released on the Blue Note label in 2003.",
+      "url": "/album/05nbwUQ1jbUAtwGxhQdoxP",
+      "release_date": "2003-01-01"
+    },
+    "created_time": "2026-12-31T09:22:46Z"
+  },
+  {
+    "item": {
       "uuid": "1mf7IkqobbgROUUFSPfk20",
       "title": "Meddle",
       "cover_image_url": "https://neodb.social/m/album/2021/09/190a4fc48b-af26-4a82-b86c-eeaa917f8a7a.jpg",
@@ -299,6 +311,29 @@
   },
   {
     "item": {
+      "uuid": "6L5AdZUKAvG0qdtWXwp6F0",
+      "title": "Good Riddance",
+      "cover_image_url": "https://neodb.social/m/item/doubanmusic/2023/03/03/6e46e243-a0fb-488d-8862-20e89ee9304f.jpg",
+      "category": "music",
+      "url": "/album/6L5AdZUKAvG0qdtWXwp6F0",
+      "rating": 7.5,
+      "release_date": "2023-02-24"
+    },
+    "created_time": "2026-11-25T14:07:19Z"
+  },
+  {
+    "item": {
+      "uuid": "1MzXRtYDjgN2ukqg2ViYzo",
+      "title": "Daughter From Hell",
+      "cover_image_url": "https://neodb.social/m/item/doubanmusic/2026/07/16/c4083afe-77eb-4005-8bff-2095054792cf.jpg",
+      "category": "music",
+      "url": "/album/1MzXRtYDjgN2ukqg2ViYzo",
+      "release_date": "2026-07-17"
+    },
+    "created_time": "2026-11-24T02:23:12Z"
+  },
+  {
+    "item": {
       "uuid": "5WXrreIq6OnApurCmkLM01",
       "title": "The Art of Loving",
       "cover_image_url": "https://neodb.social/m/item/apple_music/2025/12/14/40452ab9-c858-4308-b090-03082db4466d.jpg",
@@ -321,6 +356,17 @@
       "release_date": "2026-09-16"
     },
     "created_time": "2026-11-16T07:43:19Z"
+  },
+  {
+    "item": {
+      "uuid": "6l6PJZR3ufXHU9gndjqtHp",
+      "title": "Incarnat",
+      "cover_image_url": "https://neodb.social/m/item/apple_music/2026/12/31/5139841c-fee3-441b-bd69-4d5f3ae3db5d.jpg",
+      "category": "music",
+      "url": "/album/6l6PJZR3ufXHU9gndjqtHp",
+      "release_date": "2021-03-26"
+    },
+    "created_time": "2026-11-01T14:00:00Z"
   },
   {
     "item": {
@@ -462,6 +508,19 @@
     },
     "created_time": "2026-08-28T08:46:50Z",
     "rating_grade": 8
+  },
+  {
+    "item": {
+      "uuid": "5DpdrrnOwcQzH4KJQrPFJk",
+      "title": "Songs Ideas We Forgot",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/163d97860c-09f4-4764-9d38-77088f64415c.jpg",
+      "category": "music",
+      "-": "1stリリースにしてそのサウンドクオリティは彼らのミュージシャンとしての経験の豊かさと、それぞれの音楽的背景から産まれた新たなるサウンドスケープ。洗練された曲のテクスチャーとバランスのとれた各楽器の音色が、国内外問わず今の音楽シーンの中でタイムリーに響き渡る。\nエモーショナルでメロウなツインギター、シンプルなバンドサウンドを支えるベース、イマジネイション豊富で唄うドラミングはアグレッションとクールネスを兼ね備えたエモーショナルフィール溢れるサウンドを展開する、インストゥルメンタル・ロックバンド。",
+      "url": "/album/5DpdrrnOwcQzH4KJQrPFJk",
+      "rating": 8.1,
+      "release_date": "2006-01-01"
+    },
+    "created_time": "2026-08-28T03:19:44Z"
   },
   {
     "item": {
@@ -838,6 +897,19 @@
   },
   {
     "item": {
+      "uuid": "3efLySIDWARskNt2ItTOrS",
+      "title": "new avatar",
+      "cover_image_url": "https://neodb.social/m/item/spotify_album/2026/07/12/0811f6db-1232-4d87-ad39-9970937ad7d9.jpg",
+      "category": "music",
+      "-": "The alt-R\u0026B visionary stretches her sound into new territory, paired with her most emotionally exposed songwriting yet",
+      "url": "/album/3efLySIDWARskNt2ItTOrS",
+      "rating": 7.9,
+      "release_date": "2026-07-10"
+    },
+    "created_time": "2026-07-31T05:28:05Z"
+  },
+  {
+    "item": {
       "uuid": "4HQb2qSEt6Lp0C6e68lrR4",
       "title": "Topic 2: 关系 Relationship",
       "cover_image_url": "https://neodb.social/m/album/2022/01/027ec094cf-9cae-4ae6-961d-8a6352a167e2.jpg",
@@ -1147,6 +1219,19 @@
   },
   {
     "item": {
+      "uuid": "3nSB6kAyJpEsDfr0zRXLeD",
+      "title": "谁是下一个",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/165ec24893-68df-4148-b508-9c929b5e7545.jpg",
+      "category": "music",
+      "-": "1971年，The Who与制作人Glyn Johns合作了专辑《Who's Next》（谁是下一个）。这张专辑的音乐更硬更重了，它又成了一张热门专辑，其中很多歌象“蓝色眼睛的背后”、“不再受欺骗”、“讨价还价”和Entwhistle的“我的老婆”成了70年代那些专辑化的立体声电台的奠基石。",
+      "url": "/album/3nSB6kAyJpEsDfr0zRXLeD",
+      "rating": 9.1,
+      "release_date": "1971-01-01"
+    },
+    "created_time": "2026-06-22T12:38:17Z"
+  },
+  {
+    "item": {
       "uuid": "0N0Rc3HbSfQFjQQAqP5sYW",
       "title": "今日青年",
       "cover_image_url": "https://neodb.social/m/album/2021/12/0756ccd5be-4f67-4225-9c5b-04d2d6a88237.jpg",
@@ -1269,6 +1354,17 @@
   },
   {
     "item": {
+      "uuid": "3PoAaPwJqiq8c0n4Fh0pue",
+      "title": "The Great Divide: The Last Of The Bugs",
+      "cover_image_url": "https://neodb.social/m/item/musicbrainz_release/2026/09/24/779fc736-9e00-495b-872c-7fb23ab43650.jpg",
+      "category": "music",
+      "url": "/album/3PoAaPwJqiq8c0n4Fh0pue",
+      "release_date": "2026-04-24"
+    },
+    "created_time": "2026-05-07T07:07:46Z"
+  },
+  {
+    "item": {
       "uuid": "7ZqV5816txDrJE75GAxRVH",
       "title": "蛙池 2020-2021",
       "cover_image_url": "https://neodb.social/m/item/doubanmusic/2023/10/14/0dbea9a1-92e6-4d1c-95e0-4bb497cfed26.jpg",
@@ -1330,6 +1426,19 @@
   },
   {
     "item": {
+      "uuid": "01aJ97Ln4ZVCqBvOvrz20V",
+      "title": "我不要别的历史",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/166255b1e9-b6b1-44ac-9ed2-8075f593394f.jpg",
+      "category": "music",
+      "-": "《我不要别的历史》是来自成都的五人乐队海朋森（Hiperson）首张全长录音室专辑，由杨海崧在Psychic Kong录音棚于2014年7月录制完成，分为双张LP（12首歌曲）及单张CD（11首歌曲）两种介质版本，2015年4月20日由兵马司唱片发行。\n虽然乐队的成员都是刚刚二十岁出头的年轻人，但是随着一次又一次的现场表演，诚恳的赞誉早已不期而至。早在一年半以前，豆瓣音乐如此描述他们：“海朋森有着丰富的歌曲结构，声嘶力竭的演唱以及诗化的歌词，在越来越模式化、快餐化的世代里，海朋森展现出了一种真正的摇滚乐的姿态。”\n而在唱片中，乐队成员们的独特气质、深厚的音乐底蕴和艺术学院背景则得到了更多的展现：他们有律动感十足的节奏组，如小鹿在森林里跳跃；他们有利落爽快的吉他riff，伴随几乎刺穿耳膜的吉他音效，在所有这些之上，女主唱的人声尖锐、直白、自信，就像是年轻的宣言，抛弃和超越某种由权威诉说的历史，坚定地唱着对成人世界的怀疑。\n他们不拘泥于摇滚乐本身的形式，更不是浪漫派：“我不要别的历史”，没有矫揉和梦幻。这不是很简单的事情：在21世纪的第二个、也是诞生无数贫乏无趣的十年中，他们仍用母语说出想说的话，并在乐队的第一张作品中，面向摇滚乐最诚实、敏感与诗意的内核。伴随着这些歌曲，海朋森已经悄然向着最伟大的摇滚乐歌者迈步。",
+      "url": "/album/01aJ97Ln4ZVCqBvOvrz20V",
+      "rating": 7.5,
+      "release_date": "2015-04-20"
+    },
+    "created_time": "2026-04-26T22:15:16Z"
+  },
+  {
+    "item": {
       "uuid": "2SZoKnDATK8vdKuYzjwu2f",
       "title": "Coco Charnelle (Part. 1)",
       "cover_image_url": "https://neodb.social/m/item/apple_music/2026/12/29/ffb1f65f-aee3-437d-be96-f322f736d2e8.jpg",
@@ -1362,6 +1471,18 @@
       "release_date": "1990-02-03"
     },
     "created_time": "2026-04-22T23:00:49Z"
+  },
+  {
+    "item": {
+      "uuid": "4Pr6g6iQAJNqsvWQanYadP",
+      "title": "Welcome to the Hills",
+      "cover_image_url": "https://neodb.social/m/album/2021/10/253317fdd5-0da2-45eb-b86c-cfd507c880fa.jpg",
+      "category": "music",
+      "-": "A serial collaborator, the London native has followed a distinctive path, weaving his sound through underground jazz and left-field popular music.",
+      "url": "/album/4Pr6g6iQAJNqsvWQanYadP",
+      "release_date": "2020-12-03"
+    },
+    "created_time": "2026-04-22T21:15:01Z"
   },
   {
     "item": {
@@ -1415,6 +1536,45 @@
   },
   {
     "item": {
+      "uuid": "6yCwk5sYaXjCI42gX2lGI0",
+      "title": "甜蜜与杀害",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/1887450813-c370-4c53-9643-0a7856e525e7.jpg",
+      "category": "music",
+      "-": "2011年刺猬乐队最新专辑。",
+      "url": "/album/6yCwk5sYaXjCI42gX2lGI0",
+      "rating": 7.9,
+      "release_date": "2011-03-11"
+    },
+    "created_time": "2026-04-11T23:46:47Z"
+  },
+  {
+    "item": {
+      "uuid": "2RDoYonEzdbDaUMhvMD1Q6",
+      "title": "生如夏花",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/1516f7a058-4c3e-4d80-89ef-478c27beb6a7.jpg",
+      "category": "music",
+      "-": "1999年1月推出首张专辑《我去2000年》的朴树，在专辑大卖、人气飙升后，“埋伏”四年未出专辑，倒是“老”专辑长销不衰，并在今年荣誉再版了《我去2000年（珍藏版）》。2003年11月，新专辑《生如夏花》终于在千呼万唤中浮出水面，在朴树的生日11月8日这天，全国各正版音像店开始同步预售。\n虽然四年未出新专辑，但朴树给中国原创乐坛带来的惊喜依然不断：2002年3月，《冲出你的窗口》成为国内最权威排行榜之一的北京音乐台“中国歌曲排行榜”开榜以来榜龄最长的冠军金曲，共上榜15周，3周冠军；2003年单曲《Colorful days》更创造了“中国歌曲排行榜”开榜十余年来最“High”记录——蝉联6周冠军，music radio 亦获双周冠军！这期间不仅歌迷纷纷来信、来电催问，各媒体亦不断致电华纳唱片，询问新专辑何时上市，亚洲小天后孙燕姿也表示“朴树是我最欣赏、最想与之合作的内地音乐人”，朴树可谓开启了华人歌手最罕见的新专辑期待狂潮。\n自老狼《晴朗》专辑首开网上预售先河，取得令人瞩目的成绩后，周迅《夏天》专辑的全国预售一样取得了预期的效果，唱片预售已经成为华纳唱片“回馈歌迷、打击盗版”的利器。华纳唱片·麦田音乐和美卡音像对《生如夏花》这张年度巨片寄予厚望，再次携手在全国各正版音像店开展预售活动，不仅帮助歌迷有效甄别盗版，更为四年来始终支持朴树的“树”迷们准备了一批超值非卖品VCD，内容包括《Colorful days》的Music Video、卡拉OK和手机铃声，参加预售者，均可以免费得到这张极具收藏价值的VCD。据悉，此VCD全国限量50000张，送完即至。\n“《生如夏花》绽放中国签唱行”即将启程\n目前朴树的新专辑已经录制完毕，专辑造型、设计等工作也告一段落，正在紧锣密鼓地进行后期的制作工作。为防止盗版，在朴树新专辑上市之前，新的造型照片将继续“神秘”，新歌也不做打榜，《傲慢的上校》、《我爱你，再见》等朴式招牌曲只能在专辑上市时一听为快了！朴树新专辑从预售开始，即有两大赞助商丰田威驰、移动纳维全力支持，在专辑上市后，为回报四年来支持朴树的朋友们，华纳唱片·麦田音乐携手两大赞助商将举行一个行程遍布全国的“朴树全新专辑《生如夏花》绽放中国签唱行”，让“树”迷们与朴树亲密接触。这将是内地艺人唱片宣传中最“魔鬼”的一次行程！！！",
+      "url": "/album/2RDoYonEzdbDaUMhvMD1Q6",
+      "rating": 9,
+      "release_date": "2003-11-28"
+    },
+    "created_time": "2026-04-08T21:18:17Z"
+  },
+  {
+    "item": {
+      "uuid": "6u1NiuWwPXiWR8ODgHe1uM",
+      "title": "吉姆餐厅",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/16fddfc007-fe86-41a2-8d21-d225f4e02a92.jpg",
+      "category": "music",
+      "-": "每个人的心中都有一家≪吉姆餐厅≫\n2011年10月，\n之后的那些秋夜！\n我总是习惯从工作室出来之后坐在隔壁胡同的清真餐厅里点几个肉串喝瓶啤酒，吃完，一个人骑着小摩托车，无拘束的，回家睡觉。\n因为想念母亲至深，导致我总有一种钻心的孤独。每当天色暗下来，每当一切静下来，眼前就会浮现从前的一幕幕。\n秋夜带给我的凄凉是任何喧闹都无法覆盖的。餐厅里生意很好，老板、服务员们和我都很熟悉，就像我对秋天一样的熟悉与敏感。突然我觉得这家餐厅就像我的家，它像家人一样在为我准备着晚餐，那个嘎小子服务员总是对着我笑。顺着这个突如其来的怪想法，我跳了出来：我坐在旁边的椅子上看着那个正在端着酒杯流泪的男人，不知道该和他说些什么，我能理解他的悲伤，却无法为他清唱一支歌。我为自己起了个新名字，那是从母亲的名字延续而来的。“米尔”！这名字把我和母亲绑在一起。然而我又很讨厌这名字，它提醒着我，催促我走出那片时光乐土。我为这个餐厅也起了新名字“吉母餐厅”，因为在这里吃饭是要付钱的，所以“吉母”变成“吉姆”。\n所有的餐厅都是吉姆餐厅，它是从“家”演变过来的另一个似家的环境，隐匿于心。每天都会有很多人坐在吉姆餐厅里用餐，但是你们是否像我一样怀念过去，怀念那些陪伴我们走过的故人。\n我不知道自己今后的命运是什么，但我会把吉姆餐厅装在心中，像母亲告诉我的那样，一直走下去。\n赵雷\n2014年6月24日",
+      "url": "/album/6u1NiuWwPXiWR8ODgHe1uM",
+      "rating": 7.7,
+      "release_date": "2014-10-19"
+    },
+    "created_time": "2026-04-08T14:39:14Z"
+  },
+  {
+    "item": {
       "uuid": "3Gtve9EEIKi0VxSdJDGaZv",
       "title": "Age of Illusions - EP",
       "cover_image_url": "https://neodb.social/m/item/musicbrainz_releasegroup/2026/08/07/49788114-be82-445f-80b4-0b75a270e18c.jpg",
@@ -1461,6 +1621,32 @@
       "release_date": "2003-01-23"
     },
     "created_time": "2026-03-24T18:56:37Z"
+  },
+  {
+    "item": {
+      "uuid": "2TjeuGiCryTpE7Payw7ZDB",
+      "title": "嘿，抬头！",
+      "cover_image_url": "https://neodb.social/m/album/2021/12/067ff5fd4f-d898-4362-8875-a59f756cef84.jpg",
+      "category": "music",
+      "-": "继去年冬天首单《嘿，抬头！》发布揭开新专辑面纱后，第二首单曲《玫瑰》也在情人节前夕温情上线，短短数日，评论便已破万，在乐迷的翘首期盼中，贰佰的首张创作专辑终于问世。\n创作时间跨度长达五年，包含六首新歌，当你听到这张滚烫的专辑时，你定会与这世上的另一个自己相遇。\n当你打开专辑列表，看到《阿拉善》、《玫瑰》的名字，仿佛是与一位老友再度碰面，你知晓歌里每一句歌词的秘密，而每首歌也如同你的深交挚友般了解你。\n因为，贰佰就是你身边那位再普通不过、却一直都在的朋友啊。\n从六年前初加入麻油叶到逐渐为人所知，贰佰的音乐生长轨迹并无太多波澜。即便有选秀歌手唱了《玫瑰》，也没能把他唱火。这样一个土木工程专业、随时能在街边偶遇的贰佰，仿佛就像是你的大学基友，一起撸串喝过酒，一起打游戏开过黑，一起畅聊过理想和未来。他未必是朋友堆里最耀眼的一个，却一定是你一回忆过去，就立马能记起来的人。\n“我们都是绝症病人，只有自己能治愈自己。”\n贰佰在专辑最后用《十年青春换绝症》来总结二十岁到三十岁的十年青春。“这十年中，大部分人都过得有些乱七八糟，不知道自己想要什么，本该实现的一不留神就错过了，就像病人一样。”\n直到听完这整张专辑，你才会惊觉，青春的片段早已不再鲜活。有人消失了，有人假装遗忘，只有贰佰这位不起眼的朋友，把你们一起傻逼的岁月一一写进了歌里。\n但是，在民谣圈里，你可能不会再遇见第二个贰佰了。\n这一次，让我们来重新认识贰佰。\n——他可能是为数不多的、不那么想去南方的民谣歌手。\n生于内蒙，他便写下《阿拉善》唱自己成长的地方；在太原生活，他便写下《我在太原和谁一起假装悲伤》。抛开贯有的诗歌与远方，贰佰用朴实粗粝的嗓音歌唱着脚下孕育自己成长和生活的一方土壤。歌里那个沿着并州路低头往南走的少年，日后定会明白“绝望的人不轻易悲伤”的道理。\n——相比姑娘和自己，他更愿意给基友们写歌。\n跳脱出狭隘民谣定义下的情爱表达和自我追寻，贰佰扎根于生活，又似站立于生活之外反观生活，仅用寥寥数笔就将现实生活的甘甜苦楚一一描绘。不管是《以梦喂马》里的王喂马，《嘿，抬头》里年长的老友，还是《像白云一样》里的尧十三，贰佰总能从身边捕捉到关于理想的踪迹。\n——他安于平凡生活，却不安于现实。\n专辑的这十首歌，皆来源于他的平凡生活，他会在演完音乐节之后继续回到自己十几平的琴行教琴，也会继续和朋友在马路边喝酒畅聊，但我们仍能在歌里窥探到他自己的固执和坚持。在《玫瑰》里，他对逃避现实的玫瑰发出了深切的召唤，更在《从夜晚，到清晨》里歌唱：踏上一条不归路，去看看这世界。\n“人们欲望越多越得不到自由。”\n贰佰隐晦地表达了自己对自由的理解：“自由不是说走就走的旅行，欲望越多，就会越束缚自己。”从这张专辑中，我们听到的，是贰佰扎根于现实生活而不止步于生活的态度，正如贰佰所言：“就像现在这样，一步步慢慢地走，就挺好。”\n如果说“民谣”二字曾占领风口浪尖，一度被狭义的题材所局限掩盖，那么，贰佰的这张专辑则会让“民谣”回归民谣本身，让音乐回归大地土壤，只用作品本身来表达所想。相信，从贰佰开始，华语民谣在未来将意味着更多种可能。",
+      "url": "/album/2TjeuGiCryTpE7Payw7ZDB",
+      "rating": 6.9,
+      "release_date": "2017-03-30"
+    },
+    "created_time": "2026-03-23T11:45:29Z"
+  },
+  {
+    "item": {
+      "uuid": "1tGGAAUJIADSEIYExnChUW",
+      "title": "新长征路上的摇滚",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/126d54f931-04bc-43e4-ad51-e6c30341b933.jpg",
+      "category": "music",
+      "-": "崔健曾代表中国的摇滚音乐，曾几何时我们大家都在唱着“一无所有”，崔健老了吗？离我们远了吗？不！崔健还在！让我们重新享受他的音乐！\n崔健首张个人专辑。中国有史以来的第一张原创摇滚乐专辑。奠定了其在中国摇滚乐历史上的开山鼻祖之地位。【一无所有】、【新长征路上的摇滚】、【花房姑娘】、【不是我不明白】等名曲即有反映时代大背景的HARD ROCK风格作品，也不乏温婉流畅民谣情歌，并且包含了在当时鲜为人知的RAP元素。成为80年代中国年轻人的最佳代言，并且多年来传唱不衰，是当之无愧的传世经典之作。",
+      "url": "/album/1tGGAAUJIADSEIYExnChUW",
+      "rating": 9.5,
+      "release_date": "1989-01-01"
+    },
+    "created_time": "2026-03-21T14:02:21Z"
   },
   {
     "item": {
@@ -1537,6 +1723,19 @@
       "release_date": "2019-09-20"
     },
     "created_time": "2026-03-12T14:00:00Z"
+  },
+  {
+    "item": {
+      "uuid": "4iQvWtkGQ2JiH7EybOrBgh",
+      "title": "生命因你而火热",
+      "cover_image_url": "https://neodb.social/m/item/spotify_album/2023/06/08/4dfa12d4-decb-4062-9049-853b67282e42.jpg",
+      "category": "music",
+      "-": "新裤子新专辑《生命因你而火热》：“用不一样的音乐对抗这无情的生活”\n时隔五年，新裤子终于推出了乐队的第八张正式专辑，《生命因你而火热》，一张第一眼就会让人倍感意外的新专辑。\n可新裤子不正是“意外”的近义词么？不跟风，才有意外出现。从音乐到审美，他们总能独辟蹊径，以最敏锐的感受力为外来形式赋予本土灵魂，焕发旧时代遗物的生机，将一次次意外连缀成一个独立而自足的体系。而这次，潮流的创造者将亲手截断自己掀起的浪潮，最大的意外就此发生。\n上周发布的预热单曲《你要跳舞吗》以这样一句开头：“每当浪潮来临的时候，你会不会也伤心”，彭磊更在微博上发言：“虽然当时每一个浪潮都让人兴奋不已，但过后都是落寞。”对于如今的新裤子而言，无论随波逐流还是“兴风作浪”，似乎都中了时髦的圈套，终归受限，不如索性返璞归真，用最朴素的方式，做最真诚的表达。\n如果说新裤子的近几张专辑是意识先行、节奏抢镜，那么《生命因你而火热》便可谓旋律承载下的情感领衔。Synth-Pop、New Wave、Disco等等标签成为急欲打破的枷锁，传统摇滚语汇就够了，甚至摇滚与否也可忽略不计。告别了一度最顺手的玩儿法，新裤子也一样能写出无比动听而迷人的歌。\n在《你要跳舞吗》对早年的雷蒙斯时代短暂一瞥之后，新专辑沿着近年所发单曲的线索展开，爱与痛的体验在音乐的药水中渐次显影，而日常生活作为一切的背景和舞台，从未在新裤子的音乐里如此真实可触。之前你已在《关于夜晚和失眠的世界》和《生活因你而火热》中目睹了都市游魂的出走和归宿，却未曾料掉《每一次我们开始争吵》用木吉他速写出的二人世界情景喜剧，竟有如此纯净美好的质地；而同样作为一首慢板谣曲，《难过时 把舞跳》则为茕茕孑立的身影剪裁出独立优雅的姿态。\n当然还有《我们最好的时光 就是现在》和《没有你的旅途 没有意义》这般炽热的倾诉和追索，浓烈抑或清澈，都经由心脏的搏动，进入听者的血液，流遍全身。意识和概念是大脑的诡计，而情感则往往被形容为由心而发，溶于血液并维持我们恒定的体温——《生命因你而火热》中的“你”，或许便是指这种属性的音乐。\n既然风格和潮流已成枷锁，也就没有必要再把新裤子锁死为永远长不大的顽童恶少，正如彭磊自况，“那个曾经漂浮在半空的理想主义者，平凡地站在了这里。”他们不屑于跟风，也不屑于做旗手，成军二十年，“不变的还是舞台下那些年轻炙热的眼神”，所以彭磊还说：“我们需要不一样的音乐来对抗这无情的生活。”\n不用怀疑，他们仍是你最好的那条新裤子。\n收缩",
+      "url": "/album/4iQvWtkGQ2JiH7EybOrBgh",
+      "rating": 7.9,
+      "release_date": "2016-04-01"
+    },
+    "created_time": "2026-03-08T08:28:40Z"
   },
   {
     "item": {
@@ -1625,6 +1824,19 @@
   },
   {
     "item": {
+      "uuid": "4o9DXx13uD1QROqH9x03CX",
+      "title": "瓦合",
+      "cover_image_url": "https://neodb.social/m/item/doubanmusic/2023/04/16/5c11901b-15cd-41a6-a44a-397628b21d1e.jpg",
+      "category": "music",
+      "-": "草东2023年新专辑",
+      "url": "/album/4o9DXx13uD1QROqH9x03CX",
+      "rating": 6.9,
+      "release_date": "2023-05-20"
+    },
+    "created_time": "2026-02-23T06:53:34Z"
+  },
+  {
+    "item": {
       "uuid": "0yCMkmnPjfHzYYXdaQPgAc",
       "title": "华丽的冒险",
       "cover_image_url": "https://neodb.social/m/item/apple_music/2025/02/17/9e30749f-bf4b-4d3b-af10-a8d41e85b198.jpg",
@@ -1647,6 +1859,17 @@
       "release_date": "2020-07-24"
     },
     "created_time": "2026-02-23T02:11:58Z"
+  },
+  {
+    "item": {
+      "uuid": "69DfJZjMXemwE3k94rEEbJ",
+      "title": "喝彩之前",
+      "cover_image_url": "https://neodb.social/m/album/2022/08/07af9933aa-964b-456c-8055-c100d5c9fd29.jpg",
+      "category": "music",
+      "url": "/album/69DfJZjMXemwE3k94rEEbJ",
+      "release_date": "2017-09-01"
+    },
+    "created_time": "2026-02-13T08:52:35Z"
   },
   {
     "item": {
@@ -1715,6 +1938,30 @@
   },
   {
     "item": {
+      "uuid": "0FU0J0VdS0AJ0oYtYxrGpW",
+      "title": "Hail to the Thief",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/16af2a7594-6ce2-4b34-92e0-23a34300d8bf.jpg",
+      "category": "music",
+      "-": "2003年，Radiohead发行了乐队的第六张录音室专辑《Hail To The Thief》。主唱Thom Yorke那近乎病态的呻吟声，游离的吉它和弦，迷幻而缥缈的电子合成音，一直以来都是radiohead音乐的基调，也是radiohead立足于另类音乐歌坛的杀手锏。在相继推出了几张颇受欢迎的专辑以后，radiohead也在经受着考验，同时他们也在不断的变革与创新当中。融合了部分R.E.M. 和Nirvana身上的音乐元素。不仅有R.E.M.的迷幻和假声，而且在高潮部分还有Nirvana般简单的释放。\n“2+2=5”和“Sit Down. Stand Up.”创作于两年前，开始阶段如慢慢上涨的洪水，并没有感官上的宣泄，在一阵低沉的压抑之后Thom Yorke终于爆发。“Sail to the Moon”加入了钢琴的伴奏，灵魂乐渗透了整首歌曲。专辑中的破碎，游离，迷幻和挑战性等方面与乐队上一张专辑“Amnesiac”几乎没有什么变化。 “A Wolf at the Door”前奏清新，但从Thom Yorke发声的那一刻起，其连续不断的呻吟使人产生了头晕目眩、半睡半醒的感觉。Thom Yorke运用自如的假声和迷幻的音乐风格，可以深刻的感受到Pink Floyd和R.E.M.对radiohead的影响。\n这张RadioHead发行于2003年的唱片有个我喜欢的中文名字-\u003c贼鹊篇\u003e,我想这是因为我喜欢村上的缘故.实际上,这个奇怪的名字的确来自于村上春树的小说.乐队的贝司手Colin　Greenwood说:\"我看过村上春树的\u003c发条鸟年代记—鹊贼篇\u003e.书里的概念是我一直想传达的:黑暗会笼罩人类,而人们根本不自觉,他们觉得自己正在伸张正义,但这就是法西斯和无知的开端.这对我而言,才是真的'贼'.\"2003年的春天,这张唱片的原名在战火纷飞的日子里诞生.当时全球一片反战的声浪,\"Hail　to　the　thief\"是在布什胜出选举后美国群众反对呼声中的一个口号,讽刺暴君的诞生.\n作为RadioHead十年来的地6张大碟,虽然有一个颇具反抗意味的标题,但在音乐上却与十年前\"爬行\"时的狂燥血和少年心气相去甚远.气质上,似乎更加接近于上张专辑\u003cKid A\u003e的电子迷幻.温和,阴暗,荒凉的实验色彩依然弥漫在整张唱片中.微细的电子噪音不断冲击着耳膜,声音悠远,色彩暗淡.虽然在有的曲目里,比如\"There There\",还能听出些依稀的力度,然而,也全都笼罩在一层迷雾般的电子糖衣之中了.主音Thom　Yorke的声线如古堡幽灵般游荡,更是把抑郁发挥到了极致.另一首\"Myxomatosis\"作为整张唱片中最为\"摇滚\"的曲目,其中充斥着变形的Fuzzed　bass声效,宛如那剂众多摇滚乐手都尝试过的致幻药-LSD.\n而在歌词上,则也是写得精致而充满隐喻.虽然相较于之前的\u003cKid A\u003e,好象是正常了许多.但是却都出奇的冗长.由于外语水平的限制,至今没能看懂一首完整的歌词.在每首歌的标题之后,还有个奇怪的副标题,更是显示出神秘的实验主义色彩.\n实际上，或许你会认为我并不了解真正的RadioHead.在2000年那张迷幻又迷幻的\u003cKid A\u003e问世之后,许多人带着失望离开了RadioHead.而我却恰好是那个时候认识了这支异质的乐队.是在某本杂志上看到\u003cKid A\u003e的介绍,唱片的封面让我印象深刻.然后,第二天,就在音像店里看到了这张唱片.还是高中生的我居然想也没想就花N十大元买下了,奇怪.于是坠入 RadioHead编织的电幻深渊,无可抑止.\n我想我只是喜欢这样的RadioHead.抑郁的,阴暗的,迷乱的RadioHead.虽然很多曾经喜欢他们的人因为这样的转变而离他们而去.然而我却是喜欢的.我觉得,他们就是这样一群神经质的孩子,纤细,敏感,抑郁.引用一个已经离开 RadioHead的网友说的：(他们的)音乐极尽压抑郁闷之能,让你在这样的听觉效果中自残!仿佛是面对着那永远无法征服的黑暗,你所能做的,唯有睡着或是死亡.",
+      "url": "/album/0FU0J0VdS0AJ0oYtYxrGpW",
+      "rating": 9,
+      "release_date": "2003-06-09"
+    },
+    "created_time": "2026-01-20T17:27:01Z"
+  },
+  {
+    "item": {
+      "uuid": "4NZLYsqU0edaQPFQkfFDCZ",
+      "title": "Trio Grande",
+      "cover_image_url": "https://neodb.social/m/item/doubanmusic/2025/07/20/7b65431b-c5e7-4e3c-8dfb-0cb252b17185.jpg",
+      "category": "music",
+      "url": "/album/4NZLYsqU0edaQPFQkfFDCZ",
+      "release_date": "2020-12-18"
+    },
+    "created_time": "2026-01-18T19:19:25Z"
+  },
+  {
+    "item": {
       "uuid": "4cO772xpjsnAhHnWed27nX",
       "title": "The Rise and Fall of Ziggy Stardust and the Spiders From Mars",
       "cover_image_url": "https://neodb.social/m/album/2021/09/1527d726d8-685b-4869-8d7d-dfe1c4f83f4d.jpg",
@@ -1741,6 +1988,17 @@
   },
   {
     "item": {
+      "uuid": "08sOvY3ZOLPRLnI4WM86QI",
+      "title": "Coyote, You're My Star",
+      "cover_image_url": "https://neodb.social/m/item/doubanmusic/2025/06/19/5f8de19c-ad21-43fe-a242-d1e09fb8d164.jpg",
+      "category": "music",
+      "url": "/album/08sOvY3ZOLPRLnI4WM86QI",
+      "release_date": "2024-06-21"
+    },
+    "created_time": "2026-01-16T10:31:23Z"
+  },
+  {
+    "item": {
       "uuid": "10ueUE2zpXEN9WYsleoGyr",
       "title": "Home:Revolution",
       "cover_image_url": "https://neodb.social/m/item/spotify_album/2023/03/09/f97b9391-1cd7-447c-93c7-b66b9f100e28.jpg",
@@ -1760,6 +2018,19 @@
       "release_date": "2019-10-18"
     },
     "created_time": "2026-01-07T13:54:00Z"
+  },
+  {
+    "item": {
+      "uuid": "5arlZ0T3MNKnxK2KKK7GuE",
+      "title": "Good Time",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/16fdd2e8d9-4342-4f6e-aae4-6093f22e8004.jpg",
+      "category": "music",
+      "-": "不仅仅是末世纪最后一张.",
+      "url": "/album/5arlZ0T3MNKnxK2KKK7GuE",
+      "rating": 8,
+      "release_date": "1999-11-01"
+    },
+    "created_time": "2026-01-04T15:05:57Z"
   },
   {
     "item": {
@@ -1849,6 +2120,19 @@
   },
   {
     "item": {
+      "uuid": "2PF7QtN1bJCbaRNuSRFAJi",
+      "title": "The Eraser",
+      "cover_image_url": "https://neodb.social/m/item/musicbrainz_release/2026/05/25/a33f2911-5818-419b-a5c1-4aeb20ccd744.jpg",
+      "category": "music",
+      "-": "The Eraser is a solo album by Radiohead frontman Thom Yorke.   It was produced by Nigel Godrich and comprises of 9 songs written and  played by Yorke.  The album art was created by Stanley Donwood, who has  worked with Radiohead since 1994.",
+      "url": "/album/2PF7QtN1bJCbaRNuSRFAJi",
+      "rating": 7.9,
+      "release_date": "2006-07-10"
+    },
+    "created_time": "2025-12-19T13:43:56Z"
+  },
+  {
+    "item": {
       "uuid": "4SU011cZRGcBhzJc8nX2v3",
       "title": "新的挑战",
       "cover_image_url": "https://neodb.social/m/album/2021/12/0440edfc3d-0a79-4187-b9f1-112f0d9797e1.jpg",
@@ -1915,6 +2199,41 @@
   },
   {
     "item": {
+      "uuid": "51R8HoT6EY8u8Cu0oPOoCM",
+      "title": "Who Are You",
+      "cover_image_url": "https://neodb.social/m/album/2021/12/1141376f5e-94b8-4a88-9ce4-dc3fd8be9261.jpg",
+      "category": "music",
+      "-": "《Who Are You》被认为是The Who最具份量的激进摇滚作品之一，它在美国上到了排行榜亚军，销量达多白金。然而祸不单行，9月7日，专辑发行不过数月，Keith Moon因服毒品过量去世。因为Moon是乐队保持完整的重要因素，其余三人为是否要将The Who坚持下去争论了很久。他们承认，此后很长一阵，虽然仍有演出，但每个人心里都认为The Who已经随着Moon的去世而结束了。",
+      "url": "/album/51R8HoT6EY8u8Cu0oPOoCM",
+      "rating": 7.6,
+      "release_date": "1978-01-01"
+    },
+    "created_time": "2025-11-29T21:02:41Z"
+  },
+  {
+    "item": {
+      "uuid": "45ZWVOtE4ZaGXahuLLMT4r",
+      "title": "A Collection of Songs",
+      "cover_image_url": "https://neodb.social/m/item/apple_music/2026/12/31/00650687-f870-4bb5-8741-faa6fb3aeb1a.jpg",
+      "category": "music",
+      "url": "/album/45ZWVOtE4ZaGXahuLLMT4r",
+      "release_date": "2021-12-03"
+    },
+    "created_time": "2025-11-19T14:00:00Z"
+  },
+  {
+    "item": {
+      "uuid": "264g5fr84bLfKp3l27XkwM",
+      "title": "Beanpole",
+      "cover_image_url": "https://neodb.social/m/item/apple_music/2027/01/01/56f86306-a09a-46e9-853d-0a85da3fd2ba.jpg",
+      "category": "music",
+      "url": "/album/264g5fr84bLfKp3l27XkwM",
+      "release_date": "2026-02-20"
+    },
+    "created_time": "2025-11-12T08:17:59Z"
+  },
+  {
+    "item": {
       "uuid": "34lYpMxUXPJBo5gnDH5ANH",
       "title": "跟著感覺走",
       "cover_image_url": "https://neodb.social/m/item/musicbrainz_releasegroup/2026/05/24/89f8f62f-4f3e-405b-b206-01a1e7254afc.png",
@@ -1928,6 +2247,17 @@
   },
   {
     "item": {
+      "uuid": "6PbvxrnsTwgfdSC22ivdf9",
+      "title": "Pearl",
+      "cover_image_url": "https://neodb.social/m/item/apple_music/2027/01/01/7b65c585-8538-4c36-b396-c986c920494c.jpg",
+      "category": "music",
+      "url": "/album/6PbvxrnsTwgfdSC22ivdf9",
+      "release_date": "2023-08-25"
+    },
+    "created_time": "2025-11-10T14:00:00Z"
+  },
+  {
+    "item": {
       "uuid": "1kuiN0moh7A5noue6TJjoM",
       "title": "In Rainbows",
       "cover_image_url": "https://neodb.social/m/album/2021/09/15a70aae17-70d4-4b7a-8163-d532f99cf79f.jpg",
@@ -1938,6 +2268,53 @@
       "release_date": "2007-10-10"
     },
     "created_time": "2025-11-02T14:00:00Z"
+  },
+  {
+    "item": {
+      "uuid": "4NIa4VC5SoLiX5VfInd49J",
+      "title": "Joy To The World - Single",
+      "cover_image_url": "https://neodb.social/m/item/apple_music/2026/12/31/53db87f3-50c8-4bcc-b82c-46c33781ed7a.jpg",
+      "category": "music",
+      "url": "/album/4NIa4VC5SoLiX5VfInd49J",
+      "release_date": "2025-11-20"
+    },
+    "created_time": "2025-11-01T14:00:00Z"
+  },
+  {
+    "item": {
+      "uuid": "3jxKeg2qigzFnpmNqjRZHy",
+      "title": "Frances the Mute",
+      "cover_image_url": "https://neodb.social/m/album/2021/12/11949f40b4-08dd-4164-95d2-610d0cab687b.jpg",
+      "category": "music",
+      "-": "Frances the Mute is the second studio album by American progressive rock band The Mars Volta released in February 2005 on Gold Standard Laboratories and Universal.",
+      "url": "/album/3jxKeg2qigzFnpmNqjRZHy",
+      "rating": 7.5,
+      "release_date": "2005-03-01"
+    },
+    "created_time": "2025-11-01T09:10:38Z"
+  },
+  {
+    "item": {
+      "uuid": "4dHYwQ2xbtkmXlVlPrJpP6",
+      "title": "二十八天失眠日记",
+      "cover_image_url": "https://neodb.social/m/album/2021/09/166493bdee-a8fa-49bc-8015-87a28e54dcee.jpg",
+      "category": "music",
+      "url": "/album/4dHYwQ2xbtkmXlVlPrJpP6",
+      "rating": 8,
+      "release_date": "2003-08-01"
+    },
+    "created_time": "2025-10-31T06:39:27Z"
+  },
+  {
+    "item": {
+      "uuid": "3tp2kz1l0PNxT2rvrBpDcJ",
+      "title": "Radio K.A.O.S.",
+      "cover_image_url": "https://neodb.social/m/album/2022/04/286fee025c-bfac-4cfb-b0bc-cc7aea1f815b.jpg",
+      "category": "music",
+      "url": "/album/3tp2kz1l0PNxT2rvrBpDcJ",
+      "release_date": "1987-01-01"
+    },
+    "created_time": "2025-10-31T04:12:22Z"
   },
   {
     "item": {
@@ -1962,6 +2339,19 @@
       "release_date": "2024-05-03"
     },
     "created_time": "2025-10-17T12:01:23Z"
+  },
+  {
+    "item": {
+      "uuid": "5HztXM33MHzszk3Q938omW",
+      "title": "A Decade Of Dreams 1995-2005",
+      "cover_image_url": "https://neodb.social/m/album/2021/12/04bb59fe67-9d3e-43a8-8b30-bc0a392b2463.jpg",
+      "category": "music",
+      "-": "从1995年以一曲“Always You”开始，来自瑞典这个北方国度的甜美清新邻家女孩Sophie Zelmani，便以其生活化、发自内心真诚的诗意词句，简单乾净透澈却能直接触摸隐藏在心灵深处纤纤情感的音乐，而征服了瑞典、欧陆乃至亚洲的广大歌迷。。\n8e6Sophie Zelmani的音乐之所以能像她的人一样，情感纤细、纯净亲切而动人，那是因为她的歌直接纪录了她的成长心路历程。这张精选辑包括GOING HOME(王菲的 乘客原曲)、Always You等。\n从收录“Always You”、“A Thousand s”等单曲，甜美羞涩的首张同名专辑，到走红之后面对漫长的巡回演出与数不尽的访谈而感到痛苦，继而使其创作呈现出苦涩与深沉黑暗气氛的第二张专辑《Precious Burden》，再到即将迎向曙光、向伤感告别的第三张专辑《 To Kill》，以及如今的最新作品“Sing And Dance”－彷佛用音乐来回忆着过去那个在情感或生理上正要愈合\n然而一旦触碰到还是会带来疼痛的伤口－Sophie Zelmani就像个挚友般分享着她的情感与心情变化，唯一不变的是她的音乐表现方式，依然是清脆的吉他合弦衬托着她温暖甜美的歌声，恰如其分不喧宾夺主的鼓与贝斯，陪衬上彷如远方传来的萨克司风及逐渐贴近的长笛或小提琴悠扬旋律，传递出彷佛在冷飕飕的秋天夜晚漫步走在瑞典已然结霜的路上，脚底还不时传出嘎吱细碎声响，那沁凉萧瑟绝美的意境，让人愈听愈沉醉其中难以自拔。",
+      "url": "/album/5HztXM33MHzszk3Q938omW",
+      "rating": 9,
+      "release_date": "2005-01-01"
+    },
+    "created_time": "2025-10-10T04:59:43Z"
   },
   {
     "item": {
@@ -2083,6 +2473,17 @@
   },
   {
     "item": {
+      "uuid": "1yTagAZeCxRxh3Jynfasi9",
+      "title": "Carte mère",
+      "cover_image_url": "https://neodb.social/m/item/apple_music/2026/12/31/d474ab00-cb69-4404-8d0f-be1cd7db301d.jpg",
+      "category": "music",
+      "url": "/album/1yTagAZeCxRxh3Jynfasi9",
+      "release_date": "2020-05-15"
+    },
+    "created_time": "2025-09-09T14:00:00Z"
+  },
+  {
+    "item": {
       "uuid": "05JJgUqNYl7OTeJ8VyZJfT",
       "title": "把光芒洒向更开阔的地方",
       "cover_image_url": "https://neodb.social/m/album/2021/09/13131b24a2-4c28-4361-aefe-f5fe05cc83a5.jpg",
@@ -2104,6 +2505,18 @@
       "release_date": "2024-07-05"
     },
     "created_time": "2025-09-07T14:00:00Z"
+  },
+  {
+    "item": {
+      "uuid": "0aGDldf1NwtKbS9SXL64l2",
+      "title": "El Tiempo De La Revolucion",
+      "cover_image_url": "https://neodb.social/m/album/2021/12/0691305a3c-6534-440c-925a-b57ca7e1787b.jpg",
+      "category": "music",
+      "url": "/album/0aGDldf1NwtKbS9SXL64l2",
+      "rating": 9,
+      "release_date": "2012-10-29"
+    },
+    "created_time": "2025-09-04T01:09:21Z"
   },
   {
     "item": {
@@ -2252,6 +2665,17 @@
     },
     "created_time": "2025-07-02T13:54:00Z",
     "rating_grade": 8
+  },
+  {
+    "item": {
+      "uuid": "5UCoglf97pTXcIHXrCt7ng",
+      "title": "Our Roots Run Deep",
+      "cover_image_url": "https://neodb.social/m/item/apple_music/2026/12/31/a2df94ec-f2af-4c1c-9c69-25f43dff6a78.jpg",
+      "category": "music",
+      "url": "/album/5UCoglf97pTXcIHXrCt7ng",
+      "release_date": "2023-09-22"
+    },
+    "created_time": "2025-01-17T14:00:00Z"
   },
   {
     "item": {
